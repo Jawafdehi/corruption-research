@@ -126,13 +126,13 @@ INSTITUTIONS = {
 D = {
     "tracking": dict(
         stage="complaint",
-        big={"value": "0", "en": "ways to look up a complaint's status on the CIAA website (checked {{checked}})",
-             "ne": "अख्तियारको वेबसाइटमा उजुरीको स्थिति हेर्ने उपाय ({{checked}} मा जाँच गरिएको)"},
-        viz={"type": "absent", "en": "No complaint number. No status lookup. Portal offline.",
-             "ne": "उजुरी नम्बर छैन। स्थिति हेर्ने सुविधा छैन। पोर्टल बन्द।"},
-        ne="उजुरी गर्ने व्यक्तिले आफ्नो उजुरीको के भयो भनेर पछ्याउन सक्दैन",
-        short_en="No complaint number, no status lookup, and the complaint portal was offline.",
-        short_ne="उजुरी नम्बर छैन, स्थिति हेर्ने उपाय छैन, र उजुरी पोर्टल बन्द थियो।",
+        big={"value": "0", "en": "ways to see a complaint's final outcome on the CIAA website (checked {{checked}})",
+             "ne": "अख्तियारको वेबसाइटमा उजुरीको अन्तिम नतिजा हेर्ने उपाय ({{checked}} मा जाँच गरिएको)"},
+        viz={"type": "absent", "en": "Files online. Issues a reference number. Looks up status (found/not found). No outcome page.",
+             "ne": "अनलाइन दर्ता हुन्छ। सन्दर्भ नम्बर दिन्छ। स्थिति खोज्न मिल्छ (भेटियो/भेटिएन)। नतिजा हेर्ने पाना छैन।"},
+        ne="पोर्टलबाट उजुरी दर्ता र खोजी गर्न मिल्छ, तर नतिजा हेर्न मिल्दैन",
+        short_en="A reference-number lookup exists and works, but no page shows a complaint's final outcome.",
+        short_ne="सन्दर्भ नम्बरले खोज्ने सुविधा छ र चल्छ, तर उजुरीको अन्तिम नतिजा देखाउने कुनै पाना छैन।",
     ),
     "shelved": dict(
         stage="screening",
@@ -468,8 +468,8 @@ def build_funnel():
             "method": [
                 T("No public record lets anyone follow one complaint all the way to the Supreme Court. That is one of the gaps. So we take one year's complaints and apply each stage's measured rate.",
                   "कुनै एक उजुरीलाई सर्वोच्च अदालतसम्म पछ्याउन मिल्ने सार्वजनिक अभिलेख छैन। यो आफैंमा एउटा कमी हो। त्यसैले हामीले एक वर्षका उजुरी लिएर हरेक चरणको नापिएको दर लागू गरेका छौं।"),
-                T("{{complaints}} new complaints, {{investigated}} full investigations finished and {{filed}} cases taken to court are the CIAA's own figures for {{fy}} (35th annual report).",
-                  "{{complaints}} नयाँ उजुरी, {{investigated}} सकिएका विस्तृत अनुसन्धान र अदालत लगिएका {{filed}} मुद्दा अख्तियारकै {{fy}} का तथ्यांक हुन् (३५औं वार्षिक प्रतिवेदन)।"),
+                T("{{complaints}} new complaints, {{investigated}} full investigations finished and {{filed}} cases taken to court are the CIAA's own figures for {{fy}} (36th annual report / press release).",
+                  "{{complaints}} नयाँ उजुरी, {{investigated}} सकिएका विस्तृत अनुसन्धान र अदालत लगिएका {{filed}} मुद्दा अख्तियारकै {{fy}} का तथ्यांक हुन् (३६औं वार्षिक प्रतिवेदन/प्रेस विज्ञप्ति)।"),
                 T("Special Court: {{lrConv}} of {{lrDec}} decided CIAA cases ({{convRate}}) ended with at least one person convicted. Supreme Court: when a convicted person appealed, the conviction stood in {{apStand}} of {{apDec}} decided appeals ({{standRate}}). Both come from the court record over many years.",
                   "विशेष अदालत: फैसला भएका अख्तियारका {{lrDec}} मुद्दामध्ये {{lrConv}} ({{convRate}}) मा कम्तीमा एक जना दोषी ठहरिए। सर्वोच्च अदालत: दोषीले पुनरावेदन गर्दा फैसला भएका {{apDec}} मध्ये {{apStand}} ({{standRate}}) मा ठहर कायम रह्यो। दुवै धेरै वर्षको अदालती अभिलेखबाट।"),
                 T("So this shows the system's odds, not one group of complaints followed through: complaints and finished investigations in a year are different events, and the court rates come from earlier cases. Court stages count cases, not people. If every conviction that nobody appealed also stands (about {{appealedShare}} convictions have an appeal on record), the end figure is about {{endHiPct}}.",
@@ -482,7 +482,7 @@ def build_funnel():
 # Two-to-five-word names for the funnel's side cards; `pill` overrides the big number
 # where it would mislead out of context (recovery's 1 in 9 is the all-case fine ledger).
 TAGS = {
-    "tracking": ("No way to track a complaint", "उजुरी पछ्याउने उपाय छैन"),
+    "tracking": ("No outcome lookup", "नतिजा हेर्ने उपाय छैन"),
     "shelved": ("Closed with no reason given", "कारण नखुलाई तामेली"),
     "backlog": ("Waiting, nobody says how long", "कति समयदेखि पर्खिरहेका, कसैले भन्दैन"),
     "afterInvestigation": ("Closed even after a full investigation", "पूर्ण अनुसन्धानपछि पनि तामेली"),

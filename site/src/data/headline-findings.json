@@ -52,14 +52,13 @@
         },
         {
           "key": "tracking",
-          "headline": "A person who complains cannot follow what happens to the complaint",
-          "explain": "When we checked the CIAA's website on {{checked}}, and again on {{rechecked}}, it gave no complaint number and no way to look up a complaint's status. A CIAA notice dated 17 Kartik 2083 says its online complaint portal is being upgraded, and asks people to complain by email, phone, post or in person.",
+          "headline": "The portal lets you file and look up a complaint, but not see its outcome",
+          "explain": "Checked live on {{checked}}: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found,\" confirming the lookup queries a real backend. What a valid, existing reference number returns (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No page anywhere on the site shows a complaint's final decision. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
           "figures": {
-            "checked": "7 November 2026",
-            "rechecked": "10 November 2026"
+            "checked": "3 December 2026"
           },
           "gap": "A",
-          "source": "stages/public-view/PUBLIC-VIEW.md, check 2 (screenshots)",
+          "source": "work/2026-12-03-research-site-legal-timing/COMPLAINTS-AND-VIGILANCE.md (live check, 3 December 2026)",
           "href": "/report#complaints"
         }
       ]

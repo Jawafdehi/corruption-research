@@ -2,6 +2,8 @@
 
 A Special Court verdict reaches the Supreme Court only if someone appeals. For the state, the CIAA decides whether to appeal an acquittal (or to seek a heavier sentence). The CIAA publishes how many such decisions it takes each year, but not which cases they concern or why.
 
+**What the law provides.** Special Court Act 2059, s.17: a party dissatisfied with a Special Court judgment or final order may appeal to the Supreme Court within 35 days of it ("विशेष अदालतको फैसला वा अन्तिम आदेश उपर चित्त नबुझ्ने पक्षले त्यस्तो फैसला वा अन्तिम आदेश भएको मितिले पैंतीस दिनभित्र सर्वोच्च अदालतमा पुनरावेदन गर्न सक्नेछ"), extendable once by up to 15 more days under s.11 for circumstances beyond the party's control. Section 16 sets directory (non-mandatory, "सामान्यतया"/generally) disposal targets of six months at the Special Court and three months, as a priority matter, at the Supreme Court — targets the measured appeal-duration data (stage 8) shows are routinely missed by years, not months.
+
 ## About one Special Court acquittal in five has no government appeal anywhere on record
 
 Of the Special Court acquittals that are old enough to judge, about one in five (219 of 1,010, 21.7%) has no government appeal in any record this research could find. These are concentrated in small cases: fake-credential cases, cases with no amount claimed, and cases with one defendant. Not one of the 10 acquittals where the amount claimed was Rs 10 crore or more went unappealed. No public record gives a case number or a reason for any decision not to appeal.

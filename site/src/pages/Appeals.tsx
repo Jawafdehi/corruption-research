@@ -7,7 +7,9 @@ import {
   type AppealSide,
 } from "@/components/research/AppealAsymmetry";
 import { AppealDecisions } from "@/components/research/AppealDecisions";
+import { DataNote } from "@/components/research/DataNote";
 import { GapCallout } from "@/components/research/GapCallout";
+import { LegalNote, Statute } from "@/components/research/LegalNote";
 import {
   Block,
   Body,
@@ -460,6 +462,94 @@ export default function Appeals() {
             },
           )}
         </Caveat>
+
+        <LegalNote label={t("research.corruption.legal.label", "What the law says")}>
+          <Statute
+            cite="Special Court Act 2059, s.17"
+            nepali="विशेष अदालतको फैसला वा अन्तिम आदेश उपर चित्त नबुझ्ने पक्षले त्यस्तो फैसला वा अन्तिम आदेश भएको मितिले पैंतीस दिनभित्र सर्वोच्च अदालतमा पुनरावेदन गर्न सक्नेछ।"
+            english="A party dissatisfied with a Special Court judgment or final order may appeal to the Supreme Court within 35 days of it, extendable once by up to 15 more days for circumstances beyond the party's control (s.11)."
+          />
+          <Statute
+            cite="Special Court Act 2059, s.16"
+            english="The Special Court should generally dispose of a filed case within six months; the Supreme Court should generally dispose of an appeal, as a priority, within three months of receiving the file. Both are directory (“सामान्यतया”, generally) deadlines, not hard limits — and the measured wait on this page, a median of several years, is far past either target."
+          />
+        </LegalNote>
+
+        <DataNote
+          label={t(
+            "research.corruption.fulltext.label",
+            "A related measured lag: the full written judgment",
+          )}
+        >
+          <p>
+            {t(
+              "research.corruption.fulltext.body",
+              "Once the Supreme Court announces a decision, the reasoned written judgment (पूर्णपाठ) that actually names which defendant was convicted and which acquitted is not published the same day. Our own crawl of the Supreme Court's public full-text portal, covering 77,552 decisions from 2016 to 2026, finds a median of 159 days from decision to publication — a typical spread of roughly three to nine months, and a tail running past 2,000 days in a meaningful minority of cases. More than a third of the decisions the portal lists as decided (29,079 of 77,552) carry no published full text at all as of this check, by the court's own \"upload pending\" flag. This figure covers the Supreme Court only; no equivalent portal publishes a decided/uploaded date pair for the Special Court.",
+            )}
+          </p>
+          <p>
+            {t(
+              "research.corruption.fulltext.legal",
+              "The Supreme Court's own Rules set a target: the full judgment should generally be ready within seven days of the oral decision, or fifteen for a case of public interest or new precedent (Supreme Court Rules 2074, Rule 91); the Special Court's own Rules point to the general criminal procedure code's 21-working-day deadline (Criminal Procedure Code 2074, s.131(5)–(6)). Both are directory targets with an escape hatch — a short-form judgment can be issued on request if the full text will be late — and both are missed by months to years in practice, a gap the judiciary's own Fifth Strategic Plan (2081/82–2085/86) names as a long-standing, unresolved problem.",
+            )}
+          </p>
+        </DataNote>
+      </Block>
+
+      <Block id="review-delay">
+        <Eyebrow>
+          {t("research.corruption.reviewDelay.eyebrow", "Meanwhile")}
+        </Eyebrow>
+        <SectionHeading>
+          {t(
+            "research.corruption.reviewDelay.title",
+            "What happens to a convicted person during a multi-year wait for appeal",
+          )}
+        </SectionHeading>
+        <Body>
+          {t(
+            "research.corruption.reviewDelay.lede",
+            "If a Special Court conviction takes three to six years to reach a Supreme Court decision, what happens to the convicted person in the meantime? Neither the Special Court Act nor the Prevention of Corruption Act addresses this directly — the Supreme Court has said so itself — so the answer comes from the general criminal procedure code.",
+          )}
+        </Body>
+        <LegalNote label={t("research.corruption.legal.label", "What the law says")}>
+          <Statute
+            cite="Supreme Court precedent, NKP decision no. 11354"
+            nepali="भ्रष्टाचार मुद्दामा विशेष अदालतले प्रतिवादीलाई कसुरदार ठहर्‍याई फैसला गरेउपर यस अदालतमा पुनरावेदन गर्दा कैदमा बसी वा धरौट जमानत दिई पुनरावेदन गर्न सक्ने नसक्ने सम्बन्धमा विशेष अदालत ऐन, २०५९ वा भ्रष्टाचार निवारण ऐन, २०५९ मा कुनै कार्यविधिगत व्यवस्था गरेको देखिँदैन।"
+            english="The Supreme Court itself holds that neither the Special Court Act nor the Prevention of Corruption Act has any procedure on whether a Special-Court-convicted person may appeal in custody or on bail/deposit. The general Criminal Procedure Code fills the gap."
+          />
+          <Statute
+            cite="Criminal Procedure Code 2074, s.137"
+            english="A sentence of more than 10 years or life must be appealed from custody. For 10 years or less, the convict may apply to appeal without custody, and the court may grant this against bail/deposit — discretionary, not automatic. If bail cannot be furnished and the appeal remains undecided six months after registration, s.137(6) requires release pending the case's continuation."
+          />
+          <Statute
+            cite="Prevention of Corruption Act 2059, s.54"
+            english="Requires custody for a person sentenced under the Act — but the Supreme Court's own reading (NKP 11354) holds this applies once the judgment is final, not during the pendency of the appeal itself."
+          />
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.noCompensation",
+              "If the conviction is later overturned after time was served, Nepali law has no dedicated compensation right for the person. The nearest mechanism, the Crime Victim Protection Act 2075's relief fund, compensates victims of the underlying crime, not a wrongly-held defendant. Where courts have ordered compensation at all, it has been a case-by-case directive order, not a statutory entitlement — and in at least one documented case it took eight years for such an order to actually be paid.",
+            )}
+          </p>
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.onUpheld",
+              "If the conviction is upheld years later and the person was free on bail, custody resumes essentially at once (Criminal Procedure Code s.151). Time already spent in pre-trial detention is credited against the sentence (s.161); genuine time spent free on bail is not, since it was liberty, not custody.",
+            )}
+          </p>
+        </LegalNote>
+
+        <DataNote
+          label={t("research.corruption.reviewDelay.analysisLabel", "Our own analysis — not law")}
+        >
+          <p>
+            {t(
+              "research.corruption.reviewDelay.analysisBody",
+              "A years-long appeal wait can cost the convicted person years of actual custody, or years of bail restrictions, before any court has reviewed the trial verdict — and if ultimately cleared, there is currently no legal entitlement to be made whole for it. The same delay also costs the public: Nepal's corruption-specific rules bar suspension, parole and pardon once a sentence is final precisely because public trust is at stake, yet for years beforehand the question of guilt itself stays open. Both harms point to the same fix — a faster appeal, not a looser or stricter custody rule in either direction.",
+            )}
+          </p>
+        </DataNote>
       </Block>
 
       <Block id="appeal-decisions">
@@ -650,6 +740,57 @@ export default function Appeals() {
             </p>
           </GapCallout>
         </div>
+      </Block>
+
+      <Block id="others">
+        <Eyebrow>{t("research.corruption.others.eyebrow", "Beyond the CIAA and the courts")}</Eyebrow>
+        <SectionHeading>
+          {t("research.corruption.others.title", "Others: what the public record shows, and what it doesn't")}
+        </SectionHeading>
+
+        <Body>
+          {t(
+            "research.corruption.others.visibilityLede",
+            "A journalist or a judge can often say who was convicted in a case the same day it is decided. The public, reading only what the courts publish online, usually cannot follow the same case in the same detail. The gap is not secrecy — it is which of four separate, unlinked publications carries which piece of information.",
+          )}
+        </Body>
+        <DataNote
+          label={t("research.corruption.others.visibilityLabel", "What each published list shows")}
+        >
+          <p>
+            {t(
+              "research.corruption.others.visibilityBody",
+              "The cause list (पेशी सूची) shows, the same day, that a case is listed and — once decided — a one-word case-level result (e.g. “सफाई”, acquittal); it is how a reporter at the court reports the verdict immediately. The case-detail page (मुद्दाको बिस्तृत विवरण) adds the full named list of every defendant and the judges on each hearing, also the same day. The decided-cases index adds nothing beyond that. None of these three pages ever gives a defendant-by-defendant result: in a multi-defendant case, “convicted” or “acquitted” attaches to the case as a whole, not to each name. Only the full written judgment — which, as measured on this page, lags the decision by a median of about five months and sometimes years — contains who among the defendants was convicted, the court's reasoning, and the amount each must repay. There is also no subscription or alert service anywhere on the court's site: the Special Court's own FAQ tells a litigant to re-check the website, ask their lawyer, or ask the bench officer in person.",
+            )}
+          </p>
+        </DataNote>
+
+        <Body>
+          {t(
+            "research.corruption.others.vigilanceLede",
+            "Two other bodies sit alongside the CIAA and the courts in Nepal's corruption-accountability system. Both publish their own annual reports, and both name their own gaps in their own words.",
+          )}
+        </Body>
+        <DataNote
+          label={t("research.corruption.others.vigilanceLabel", "National Vigilance Centre (राष्ट्रिय सतर्कता केन्द्र)")}
+        >
+          <p>
+            {t(
+              "research.corruption.others.vigilanceBody",
+              "NVC works under the Prevention of Corruption Act's ss.37, 38, 50 and 64 and the Good Governance Act 2064 — it has no dedicated Act of its own, a gap it states in its own 24th annual report (FY2081/82): “the Centre lacks its own dedicated Act to run its work effectively.” In FY2081/82 it had 1,936 complaints on its books (606 carried in, 1,330 new) and disposed of 1,452 (75%). Against its own long-term target of resolving 90% of Hello Sarkar complaints with complainant feedback by FY2085/86, it reported a current rate of 43.29% — under half the target. Its own report lists sixteen further gaps in its own words: no law of its own, a centralised structure outgrown by rising complaint volume, no mechanism to coordinate with other anti-corruption bodies, private-sector corruption still outside its legal reach despite Nepal's UNCAC membership, and shortages of specialist and IT staff, among others.",
+            )}
+          </p>
+        </DataNote>
+        <DataNote
+          label={t("research.corruption.others.agLabel", "Office of the Attorney General")}
+        >
+          <p>
+            {t(
+              "research.corruption.others.agBody",
+              "The Attorney General's Office (Constitution art. 158–159) reported, for FY2080/81, 68,917 case/writ/application disposals at a 68.29% success rate, out of 132,577 total matters pleaded that year — but the public summary does not break this figure out by offence type, so no corruption-specific success rate is published. At the report's own presentation, the President of Nepal publicly pressed the Attorney General to raise the success rate and make investigation and prosecution “more scientific, effective and fact-based” — the head of state using the occasion to flag the same weakness this research documents elsewhere.",
+            )}
+          </p>
+        </DataNote>
       </Block>
     </>
   );

@@ -81,3 +81,35 @@ A corruption appeal is put on the Supreme Court's hearing list many times. In 77
 - Whether an adjournment request was justified. Every adjournment is granted by the court.
 - Whether the listing history is complete. Decision dates match the court record for all 1,669 appeals that carry both; earlier rows cannot be checked.
 - How corruption appeals compare with other appeals. Only corruption appeals were read.
+
+## The reasoned judgment (पूर्णपाठ) lags the decision by a median of 159 days
+
+Announcing a decision is not the same as publishing the reasoning. A crawl of the Supreme Court's public full-text portal, covering 77,552 decisions from 2016 to 2026, finds a median lag of 159 days from decision to the full text being uploaded — a typical spread of roughly three to nine months (p25–p75), and a tail running past 2,000 days (over five years) for a meaningful minority. As of this check, 29,079 of 77,552 listed decisions (37.5%) carried no published full text at all, flagged by the portal itself as "अपलोड हुन बाँकी" (upload pending). This measurement covers the Supreme Court only; no equivalent portal publishes a decided/uploaded date pair for the Special Court, so the same lag cannot be measured there directly.
+
+**What the rules provide, and how far practice departs from it.** Supreme Court Rules 2074, Rule 91 sets a target: the full judgment should generally be ready within seven days of the oral decision, or fifteen days for a case of public interest or new precedent. The Special Court's own Rules point to the general Criminal Procedure Code's deadline (2074, s.131(5)–(6)), twenty-one working days. Both are directory targets, not hard deadlines — a short-form judgment can be issued if the full text will be late — and the measured 159-day median is roughly twenty-two times the Supreme Court's own seven-day target. The judiciary's Fifth Strategic Plan (2081/82–2085/86) names late full-text publication as a long-standing, unresolved problem in its own words.
+
+**Gap type: A, measured.** (A) The lag is measured from the court's own portal's own decided-date and published-date fields. (B) The 37.5% with no published text at all are censored observations — their eventual lag, if any, is unknown and likely longer than the measured median, so 159 days understates the true population median.
+
+**Key figures** (unit: Supreme Court decisions with a published decided date, 2016–2026; source: `work/2026-11-02-sc-judges/cp_dates/`, `compute_fulltext_lag.py`, recomputed with real BS→AD date conversion):
+- n = 77,552 decisions with a decided date; 48,473 (62.5%) have a published full-text date.
+- Median lag: 159 days. Interquartile range: roughly 3–9 months.
+- 37.5% (29,079) have no full text published as of the check date — the court's own "upload pending" flag.
+- A minority tail runs past 2,000 days.
+
+**What this cannot establish.**
+- The true median including never-published judgments, since their eventual (or non-existent) publication date is unknown.
+- The equivalent lag at the Special Court, for which no portal publishes both a decision date and a publication date.
+- Why any individual judgment is late.
+
+## What happens to a convicted person during the multi-year wait for appeal
+
+If a Special Court conviction takes three to six years to reach a Supreme Court decision (the measured median above), what happens to the person in the meantime? Neither the Special Court Act 2059 nor the Prevention of Corruption Act 2059 addresses this directly — the Supreme Court has said so itself, in a precedent (NKP decision no. 11354): *"भ्रष्टाचार मुद्दामा विशेष अदालतले प्रतिवादीलाई कसुरदार ठहर्‍याई फैसला गरेउपर यस अदालतमा पुनरावेदन गर्दा कैदमा बसी वा धरौट जमानत दिई पुनरावेदन गर्न सक्ने नसक्ने सम्बन्धमा विशेष अदालत ऐन, २०५९ वा भ्रष्टाचार निवारण ऐन, २०५९ मा कुनै कार्यविधिगत व्यवस्था गरेको देखिँदैन"* — neither Act has a procedure on whether a convicted person may appeal in custody or on bail/deposit. The general Criminal Procedure Code 2074 fills the gap: s.137 requires custody for a sentence over 10 years or life; for 10 years or less, the convict may apply for release pending appeal, which the court may grant against bail/deposit at its discretion; if bail cannot be furnished and the appeal remains undecided six months after registration, s.137(6) requires release pending the case's continuation. The Prevention of Corruption Act's own s.54 custody requirement, per the same precedent, applies once the judgment is final, not during the appeal's pendency.
+
+If the conviction is later overturned after time was served, Nepali law provides no dedicated compensation right for the wrongly-held person — the nearest mechanism, the Crime Victim Protection Act 2075's relief fund, compensates victims of the underlying offence, not a wrongly-convicted defendant. Where courts have ordered compensation, it has been case-by-case, not a statutory entitlement; in at least one documented case such an order took eight years to actually be paid. If the conviction is instead upheld years later and the person was free on bail, custody resumes essentially at once (Criminal Procedure Code s.151); time already spent in pre-trial detention counts against the sentence (s.161), but time spent free on bail does not, since it was liberty, not custody.
+
+**Analysis (not law).** A years-long appeal wait can cost a convicted person years of actual custody, or years of bail restrictions, before any court has reviewed the trial verdict — and if ultimately cleared, there is no legal entitlement to be made whole for it. The same delay also costs the public interest: Nepal's corruption-specific rules bar suspension, parole and pardon once a sentence is final, precisely because public trust in the outcome is at stake — yet for years before that point the question of guilt itself stays open. Both harms point to the same fix: a faster appeal, not a looser or stricter custody rule in either direction.
+
+**What this cannot establish.**
+- How many Special-Court-convicted people are actually in custody versus free on bail during their appeal; no public record was found tracking this.
+- How often the s.137(6) six-month release-pending-appeal provision is actually invoked in corruption cases specifically.
+- The frequency of case-by-case compensation orders for wrongly-held defendants, beyond the one documented eight-year payment delay.

@@ -57,11 +57,11 @@
   },
   "tracking": {
    "headline": {
-    "en": "A person who complains cannot follow what happens to the complaint",
-    "ne": "उजुरी गर्ने व्यक्तिले आफ्नो उजुरीको के भयो भनेर पछ्याउन सक्दैन।"
+    "en": "The portal lets you file and look up a complaint, but not see its outcome",
+    "ne": "पोर्टलबाट उजुरी दर्ता र खोजी गर्न मिल्छ, तर नतिजा हेर्न मिल्दैन।"
    },
    "explain": {
-    "en": "When we checked the CIAA's website on 7 November 2026, and again on 10 November 2026, it gave no complaint number and no way to look up a complaint's status. A CIAA notice dated 17 Kartik 2083 says its online complaint portal is being upgraded, and asks people to complain by email, phone, post or in person.",
+    "en": "Checked live on 3 December 2026: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned “this reference number was not found,” confirming the lookup queries a real backend. What a valid, existing reference number returns (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No page anywhere on the site shows a complaint's final decision. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
     "ne": "हामीले २०८३ कार्तिक २१ मा र फेरि कार्तिक २४ मा अख्तियारको वेबसाइट जाँच्दा त्यहाँ उजुरी नम्बर दिइँदैनथ्यो, र उजुरीको स्थिति हेर्ने कुनै उपाय थिएन। २०८३ कार्तिक १७ को अख्तियारको एक सूचनाले अनलाइन उजुरी पोर्टल स्तरोन्नति भइरहेको जनाउँदै इमेल, फोन, हुलाक वा प्रत्यक्ष उपस्थित भई उजुरी दिन आग्रह गरेको छ।"
    },
    "caveat": null

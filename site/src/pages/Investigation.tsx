@@ -14,6 +14,7 @@ import {
 } from "@/components/layout/Prose";
 import { ClosingAnalysis } from "@/components/research/ClosingAnalysis";
 import { GapCallout } from "@/components/research/GapCallout";
+import { LegalNote, Statute } from "@/components/research/LegalNote";
 import { TameliTrend } from "@/components/research/TameliTrend";
 import { REPORT, tameliPct } from "@/data/research-corruption";
 import { useFormat } from "@/lib/format";
@@ -351,6 +352,45 @@ export default function Investigation() {
             </dl>
           </div>
         </div>
+
+        <GapCallout
+          label={t("research.corruption.gap.label", "Where the trail goes cold")}
+          title={t(
+            "research.corruption.investigation.handoverGapTitle",
+            "What happens after CIAA refers or advises another body?",
+          )}
+          questionLabel={t("research.corruption.gap.question", "Open question")}
+          question={t(
+            "research.corruption.investigation.handoverGapQuestion",
+            "Does the receiving body act on what CIAA sends it?",
+          )}
+        >
+          <p>
+            {t(
+              "research.corruption.investigation.handoverGap",
+              "Of {{n}} decisions after a full investigation in {{fy}}, {{advice}} were advice written to the relevant agency and {{referred}} were referred elsewhere for required action — together about one in ten of all decisions. The 35th annual report lists each individual referral case-by-case (Table 2.27: the receiving body, a one-line summary, and what CIAA told them), but never totals how many went to any one body, so there is no single count of how many referrals Nepal Police received, how many went to a given ministry, and so on. Beyond that, nothing in CIAA's own report, or in the annual reports of the bodies it refers to, tracks what the receiving body then did with a handed-over complaint. The trail runs case-by-case out of CIAA and does not resume anywhere else.",
+              { n: n(last.total), fy: last.fy, advice: n(last.advice), referred: n(last.referred) },
+            )}
+          </p>
+        </GapCallout>
+
+        <LegalNote label={t("research.corruption.legal.label", "What the law says")}>
+          <Statute
+            cite="CIAA Act 2048, s.19(12)–(13)"
+            nepali="यस ऐनबमोजिम अनुसन्धान र तहकिकात गर्दै जाँदा सङ्कलित प्रमाणका आधारमा आरोप प्रमाणित हुन नसक्ने भएमा आयोगले तत्सम्बन्धी उजुरीलाई कारण सहितको पर्चा खडा गरी तामेलीमा राख्न सक्नेछ। तर पछि कुनै नयाँ प्रमाण फेला परेमा त्यस्तो उजुरीका सम्बन्धमा पुनः अनुसन्धान र तहकिकातको कारबाही अगाडि बढाउन यस दफाले कुनै बाधा पुर्‍याएको मानिने छैन।"
+            english="This is the statutory basis for Tameli, in the Act itself rather than the Commission's internal procedure: if the evidence gathered does not establish the alleged offence, the Commission may close the complaint by a written, reasoned order — but new evidence can reopen it at any time. Subsection (13) requires the Commission to notify both the accused official and the complainant of a Tameli decision."
+          />
+          <Statute
+            cite="CIAA Procedure 2078 (कार्यविधि), §21(3)(ख), §22(3)(छ), §25(ग)"
+            english="The Commission's own internal workflow implements the Act's power at three points: a consolidated Tameli recommendation after initial screening (§21(3)(ख)), a reasoned Tameli submission if the preliminary inquiry finds no corruption (§22(3)(छ)), and a Tameli order after a full investigation report (§25(ग), which also requires notice within seven days). This कार्यविधि is the Commission's own internal procedure under its rule-making power — its own §1(3) states it binds the Commission internally and is not a matter courts will adjudicate; it is not Gazette-published subordinate legislation."
+          />
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.tameliNoDeadline",
+              "No fixed deadline. Neither the Act, the 2078 procedure, nor the CIAA Regulation 2059 sets an outer time limit on screening or investigation. Regulation 12(1), (3)–(4) instead has the Commission set a deadline case by case for each investigating officer, which the officer can ask to extend — with no statutory ceiling on how many extensions, or how long.",
+            )}
+          </p>
+        </LegalNote>
       </Block>
 
       <Block id="tameli">

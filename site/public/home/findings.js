@@ -282,12 +282,12 @@ window.JW = {
    "inst": "ciaa",
    "gap": "A",
    "headline": {
-    "en": "A person who complains cannot follow what happens to the complaint",
-    "ne": "उजुरी गर्ने व्यक्तिले आफ्नो उजुरीको के भयो भनेर पछ्याउन सक्दैन"
+    "en": "The portal lets you file and look up a complaint, but not see its outcome",
+    "ne": "पोर्टलबाट उजुरी दर्ता र खोजी गर्न मिल्छ, तर नतिजा हेर्न मिल्दैन"
    },
    "short": {
-    "en": "No complaint number, no status lookup, and the complaint portal was offline.",
-    "ne": "उजुरी नम्बर छैन, स्थिति हेर्ने उपाय छैन, र उजुरी पोर्टल बन्द थियो।"
+    "en": "A reference-number lookup exists and works, but no page shows a complaint's final outcome.",
+    "ne": "सन्दर्भ नम्बरले खोज्ने सुविधा छ र चल्छ, तर उजुरीको अन्तिम नतिजा देखाउने कुनै पाना छैन।"
    },
    "big": {
     "value": {
@@ -299,22 +299,22 @@ window.JW = {
      "ne": ""
     },
     "label": {
-     "en": "ways to look up a complaint's status on the CIAA website (checked 7 November 2026)",
-     "ne": "अख्तियारको वेबसाइटमा उजुरीको स्थिति हेर्ने उपाय (७ नोभेम्बर २०२६ मा जाँच गरिएको)"
+     "en": "ways to see a complaint's final outcome on the CIAA website (checked 3 December 2026)",
+     "ne": "अख्तियारको वेबसाइटमा उजुरीको अन्तिम नतिजा हेर्ने उपाय (३ December २०२६ मा जाँच गरिएको)"
     }
    },
    "viz": {
     "type": "absent",
-    "en": "No complaint number. No status lookup. Portal offline.",
-    "ne": "उजुरी नम्बर छैन। स्थिति हेर्ने सुविधा छैन। पोर्टल बन्द।"
+    "en": "Files online. Issues a reference number. Looks up status (found/not found). No outcome page.",
+    "ne": "अनलाइन दर्ता हुन्छ। सन्दर्भ नम्बर दिन्छ। स्थिति खोज्न मिल्छ (भेटियो/भेटिएन)। नतिजा हेर्ने पाना छैन।"
    },
-   "explain": "When we checked the CIAA's website on 7 November 2026, and again on 10 November 2026, it gave no complaint number and no way to look up a complaint's status. A CIAA notice dated 17 Kartik 2083 says its online complaint portal is being upgraded, and asks people to complain by email, phone, post or in person.",
+   "explain": "Checked live on 3 December 2026: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found,\" confirming the lookup queries a real backend. What a valid, existing reference number returns (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No page anywhere on the site shows a complaint's final decision. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
    "caveat": "",
-   "source": "stages/public-view/PUBLIC-VIEW.md, check 2 (screenshots)",
+   "source": "work/2026-12-03-research-site-legal-timing/COMPLAINTS-AND-VIGILANCE.md (live check, 3 December 2026)",
    "href": "https://research.jawafdehi.org/report#complaints",
    "tag": {
-    "en": "No way to track a complaint",
-    "ne": "उजुरी पछ्याउने उपाय छैन"
+    "en": "No outcome lookup",
+    "ne": "नतिजा हेर्ने उपाय छैन"
    }
   },
   {
@@ -1276,8 +1276,8 @@ window.JW = {
      "ne": "कुनै एक उजुरीलाई सर्वोच्च अदालतसम्म पछ्याउन मिल्ने सार्वजनिक अभिलेख छैन। यो आफैंमा एउटा कमी हो। त्यसैले हामीले एक वर्षका उजुरी लिएर हरेक चरणको नापिएको दर लागू गरेका छौं।"
     },
     {
-     "en": "33,519 new complaints, 722 full investigations finished and 175 cases taken to court are the CIAA's own figures for 2082/83 (35th annual report).",
-     "ne": "३३,५१९ नयाँ उजुरी, ७२२ सकिएका विस्तृत अनुसन्धान र अदालत लगिएका १७५ मुद्दा अख्तियारकै २०८२/८३ का तथ्यांक हुन् (३५औं वार्षिक प्रतिवेदन)।"
+     "en": "33,519 new complaints, 722 full investigations finished and 175 cases taken to court are the CIAA's own figures for 2082/83 (36th annual report / press release).",
+     "ne": "३३,५१९ नयाँ उजुरी, ७२२ सकिएका विस्तृत अनुसन्धान र अदालत लगिएका १७५ मुद्दा अख्तियारकै २०८२/८३ का तथ्यांक हुन् (३६औं वार्षिक प्रतिवेदन/प्रेस विज्ञप्ति)।"
     },
     {
      "en": "Special Court: 1,614 of 2,649 decided CIAA cases (61%) ended with at least one person convicted. Supreme Court: when a convicted person appealed, the conviction stood in 337 of 567 decided appeals (59%). Both come from the court record over many years.",

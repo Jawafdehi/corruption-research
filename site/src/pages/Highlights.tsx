@@ -290,18 +290,22 @@ export default function Highlights() {
           insight: {
             kind: "gap",
             title: t(
-              // TODO(claims): R006 unverified — 'cannot track' is an absence claim; check whether the
-              // ciaa.gov.np online complaint portal issues a tracking number before publishing.
               "research.corruption.route.i1Title4",
-              "Complainants cannot track the status of their complaints",
+              "The portal lets you file and look up a complaint, but not see its outcome",
             ),
             body: (
               <p>
                 {t(
                   "research.corruption.route.i1Body4",
-                  "The Commission receives complaints online, by phone and by email. In {{fy}}, it had {{all}} complaints on record. But a person who files a complaint cannot publicly check what happened to it through a complaint-tracking system. The Commission publishes the total number of complaints received each year, not the status of individual complaints. Those seeking information can file a right-to-information request, but this is a general legal process, not a way to track a complaint. Public records do not show whether complainants receive updates through other means.",
+                  "The Commission receives complaints online, by phone and by email. In {{fy}}, it had {{all}} complaints on record. Checked live on 3 December 2026: ciaa.gov.np's online form takes a full complaint, and a separate reference-number lookup page confirms whether a given number exists — tested with a dummy number, which correctly came back not found. But no page anywhere on the site shows a complaint's final outcome: pending, under investigation, disposed, or filed in court. What a real, existing reference number's status page actually shows could not be tested without filing a live complaint.",
                   { all: n(cd.total_complaints), fy: cd.fy },
                 )}
+                <span className="mt-2 block text-[0.68rem] text-muted-foreground">
+                  {t(
+                    "research.corruption.route.i1Cite",
+                    "Right to Information Act 2064, s.7: a public body must answer within 15 days. Section 3(3)(ख) lets it withhold information that would directly affect an investigation or prosecution — the one exemption that could cover a pending CIAA case — but the courts read this narrowly: a body must point to a specific, reasoned basis, not a blanket refusal (NKP decisions 9521, 10474).",
+                  )}
+                </span>
               </p>
             ),
             href: "/investigation#tameli-by-year",

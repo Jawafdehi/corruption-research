@@ -4,6 +4,7 @@ import { AccusedPerCase } from "@/components/research/AccusedPerCase";
 import { FiledByMonth } from "@/components/research/FiledByMonth";
 import { DataNote } from "@/components/research/DataNote";
 import { GapCallout } from "@/components/research/GapCallout";
+import { LegalNote, Statute } from "@/components/research/LegalNote";
 import { FigureTable } from "@/components/research/FigureTable";
 import {
   GapBody,
@@ -249,6 +250,25 @@ export default function Prosecution() {
             )}
           />
         </Figure>
+
+        <LegalNote label={t("research.corruption.legal.label", "What the law says")}>
+          <Statute
+            cite="Prevention of Corruption Act 2059, s.3"
+            nepali="राष्ट्रसेवक वा राष्ट्रसेवक हुन लागेको कुनै व्यक्तिले आफ्नो ओहदाको वा सोसम्बन्धी कुनै काम गर्न वा गरिदिएबापत, नगर्न वा नगरिदिएबापत ... कुनै किसिमको रकम, जायजेथा वा अरु कुनै फाइदा लिएमा वा लिन मञ्जुर गरेमा वा लिन खोजेमा वा त्यस्तो रकम, जायजेथा वा फाइदा दिने वा दिलाउने वा दिन वा दिलाउन मञ्जुर गर्ने वा दिने प्रयत्न गर्नेलाई देहायबमोजिम सजाय हुनेछ।"
+            english="The core bribery offence (रिसवत/घुस): a civil servant who takes, agrees to take, or solicits money, property or any benefit for doing or not doing an official act — and whoever offers or gives one — is punished on a sliding scale of fine and imprisonment that rises with the sum, from short terms up to 10–14 years for amounts over Rs 100 million."
+          />
+          <Statute
+            cite="Prevention of Corruption Act 2059, s.17"
+            nepali="कुनै राष्ट्रसेवकले आफ्नो ओहदाको वा सो सम्बन्धी कर्तव्य पालन गर्दा नेपाल सरकार वा सार्वजनिक संस्थाको सम्पत्तिको लापरबाही वा बदनियत गरी हिनामिना, हानि नोक्सानी वा दुरूपयोग गरे गराएमा वा मासेमा वा निजी प्रयोगमा लगाएमा निजलाई कसुरको मात्रा अनुसार दफा ३ बमोजिमको सजाय हुनेछ र त्यसरी हिनामिना, हानि नोक्सानी वा दुरूपयोग गरेको वा मासेको वा मास्न दिएको सम्पत्ति पनि निजबाट असूल उपर गरिनेछ।"
+            english="The offence behind हानिनोक्सानी (loss/damage to public property): a civil servant who negligently or in bad faith misappropriates, damages, misuses or diverts government or public-body property to private use is punished on the same scale as bribery, and the amount is additionally recovered from them."
+          />
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.bigo",
+              "बिगो (the amount proven lost or gained) drives the sentencing band under s.3's tiered table, which is why CIAA charge sheets routinely fix a बिगो figure and cite a specific sub-clause of s.3(1). Section 47 separately provides for confiscation of cash or property connected to the offence.",
+            )}
+          </p>
+        </LegalNote>
 
         <DataNote
           label={t("research.corruption.note.shows", "What the figures show")}
