@@ -47,8 +47,10 @@ export default function Highlights() {
     overTime,
     rates,
   } = REPORT;
-  /** The 35th annual report's own screening table — the only year it is published. */
-  const cd = REPORT.complaintDisposal[0];
+  /** Same fiscal year the home-page funnel headline uses (33,519 → 722, FY2082/83,
+   *  36th report press release), so this page's breakdown matches the headline card
+   *  end to end rather than mixing years (damo's correction, 2026-12-03). */
+  const cd = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
   const supremeDelay = REPORT.supremeDelay;
   /** All-case district-court fine ledger, latest year (Supreme Court annual report). */
   const fineLast = REPORT.fineLedger[REPORT.fineLedger.length - 1];
@@ -320,7 +322,7 @@ export default function Highlights() {
           n: 2,
           title: t(
             "research.corruption.flow.s23Title",
-            "The CIAA screens the complaint and makes a preliminary inquiry",
+            "Layer 1 — प्रारम्भिक छानबिन: the CIAA screens the complaint and makes a preliminary inquiry",
           ),
           /*
            * The split sits HERE, not on screening. तालिका २.१४ of the 35th report
@@ -373,8 +375,8 @@ export default function Highlights() {
               },
             ],
             caption: t(
-              "research.corruption.route.splitCaption4",
-              "Screening and the preliminary inquiry are drawn here as one stage because the Commission reports them as one. Table 2.14 of its 35th annual report counts everything disposed of before a detailed investigation together, and does not say which complaints were closed at screening and which after an inquiry. Of the {{n}} complaints it dealt with that way in {{fy}}, nearly six in ten were placed in Tameli, while only about three in every hundred moved to a detailed investigation.",
+              "research.corruption.route.splitCaption5",
+              "Screening and the preliminary inquiry are drawn here as one stage because the Commission reports them as one. CIAA's 36th annual report press release ({{fy}}) counts everything disposed of before a detailed investigation together, and does not say which complaints were closed at screening and which after an inquiry. Of the {{n}} complaints it dealt with that way in {{fy}}, nearly six in ten were placed in Tameli, while only about two in every hundred moved to a detailed investigation.",
               { n: n(cd.disposed), fy: cd.fy },
             ),
           },
@@ -437,7 +439,7 @@ export default function Highlights() {
           n: 3,
           title: t(
             "research.corruption.flow.s4Title2",
-            "The CIAA carries out a detailed investigation",
+            "Layer 2 — विस्तृत अनुसन्धान: the CIAA carries out a detailed investigation",
           ),
           insight: {
             kind: "finding",

@@ -66,7 +66,7 @@ export default function Prosecution() {
     0,
   );
 
-  const cdz = REPORT.complaintDisposal[0];
+  const cdz = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
   const bigoDemanded = REPORT.bigoDemanded;
   const bigoTotalBn = bigoDemanded.reduce((a, r) => a + r.rs, 0) / 1e9;
 

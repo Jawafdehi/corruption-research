@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "generatedAt": "2026-11-07T20:26:44+00:00",
-    "commit": "2c0eb85",
+    "generatedAt": "2026-12-03T14:28:18+00:00",
+    "commit": "b420906",
     "dataset": {
       "cases": {
         "rows": 2949,
@@ -1216,6 +1216,24 @@
       "inv_held": 10,
       "source_url": "https://ciaa.gov.np/uploads/publicationsAndReports/g5a7AK.pdf",
       "note": "35th annual report. Screening/preliminary figures from तालिका २.१४ (जम्मा row): 927+17130+586+11060 = 29703 disposed, leaving 7323 carried forward. The detailed-investigation outcome is from बुँदा १३ of the summary: 947 investigations COMPLETED in the year, of which 137 filed, 794 tameli, 10 held. Note that `to_investigation` (927, sent) and `investigations_completed` (947, finished) are different events in the same year and must not be differenced."
+    },
+    {
+      "fy": "2082/83",
+      "total_complaints": 40842,
+      "carried_in": 7323,
+      "registered_new": 33519,
+      "to_investigation": 722,
+      "tameli": 18210,
+      "tameli_with_advice": 623,
+      "other_action": 13268,
+      "disposed": 32823,
+      "pending_out": 8019,
+      "investigations_completed": null,
+      "inv_filed": 175,
+      "inv_tameli": null,
+      "inv_held": null,
+      "source_url": "https://ciaa.gov.np/storage/pressRelease/q8S7dv.pdf",
+      "note": "36th annual report press release (full report PDF not separately posted as of 2026-12-03; 2083-06-01 / 2026-09-17). Screening-stage figures (33,519 new + 7,323 carried = 40,842 on the books; 722 sent to full investigation, 18,210 tameli, 623 tameli-with-advice, 13,268 other action, 32,823 disposed, 8,019 carried forward) match tables 1-7 of the press release exactly. `inv_filed`=175 is the press release's own count of cases filed at the Special Court in the year. `investigations_completed`/`inv_tameli`/`inv_held` are left blank: the press release's one post-investigation-decision figure (1,130 total Commission decisions split 585/90/7/17/101/31/3/109/99) does not reconcile to 175+other categories (parts sum to 1,217, not 1,130) and mixes what look like two different tables (complaint decisions and appeal/review decisions) -- a gap in CIAA's own press release, not something to force a number into."
     }
   ],
   "stingRuling": {

@@ -119,7 +119,7 @@
     investigated: {
       name: { en: "Sent for full investigation", ne: "विस्तृत अनुसन्धानमा पठाइएका" },
       label: { en: "complaints the CIAA sent on for full investigation that year", ne: "सो वर्ष अख्तियारले विस्तृत अनुसन्धानका लागि पठाएका उजुरी" },
-      note: { en: "Most complaints are closed at screening or sent elsewhere.", ne: "धेरैजसो उजुरी स्क्रिनिङ र प्रारम्भिक छानबिनमै तामेलीमा राखिन्छन् वा अन्यत्र पठाइन्छन्।" },
+      note: { en: "Most complaints are closed at screening (\"तामेली\" — put aside, not closed for good) or sent elsewhere.", ne: "धेरैजसो उजुरी स्क्रिनिङ र प्रारम्भिक छानबिनमै तामेली (अर्थात् अस्थायी रूपमा थाँती, सदाका लागि बन्द होइन) मा राखिन्छन् वा अन्यत्र पठाइन्छन्।" },
       how: { en: "Complaints the CIAA sent on for a full investigation during {fy}, from the screening table in the summary of its 36th annual report. The summary does not give the number of full investigations completed that year, so this stage counts the complaints sent on: the same year and the same report as the other two CIAA figures.",
         ne: "{fy} मा अख्तियारले विस्तृत अनुसन्धानका लागि पठाएका उजुरी, ३६औं वार्षिक प्रतिवेदनको सारांशको प्रारम्भिक छानबिन तालिकाबाट। सारांशमा सो वर्ष सम्पन्न विस्तृत अनुसन्धानको संख्या दिइएको छैन, त्यसैले यस चरणले पठाइएका उजुरी गन्छ: अख्तियारका अरू दुई अंककै वर्ष र प्रतिवेदन।" },
       src: { en: "CIAA 36th annual report, summary ({fy}), screening table, page 7", ne: "अख्तियारको ३६औं वार्षिक प्रतिवेदनको सारांश ({fy}), प्रारम्भिक छानबिन तालिका, पृष्ठ ७" },

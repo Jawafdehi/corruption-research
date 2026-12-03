@@ -519,8 +519,9 @@ export default function Appeals() {
             english="The Supreme Court itself holds that neither the Special Court Act nor the Prevention of Corruption Act has any procedure on whether a Special-Court-convicted person may appeal in custody or on bail/deposit. The general Criminal Procedure Code fills the gap."
           />
           <Statute
-            cite="Criminal Procedure Code 2074, s.137"
-            english="A sentence of more than 10 years or life must be appealed from custody. For 10 years or less, the convict may apply to appeal without custody, and the court may grant this against bail/deposit — discretionary, not automatic. If bail cannot be furnished and the appeal remains undecided six months after registration, s.137(6) requires release pending the case's continuation."
+            cite="Criminal Procedure Code 2074, s.137(1)-(2), (6)"
+            nepali="(१) देहायको कुनै व्यक्तिले पुनरावेदन दिँदा कैदमा बसेर दिनु पर्नेछः– (क) जन्मकैदको सजाय भएको व्यक्ति, (ख) दश वर्षभन्दा बढी कैद सजाय भएको व्यक्ति ... (२) ... दश वर्षसम्म कैद सजाय भएको कसूरदारले थुनामा नबसी पुनरावेदन दिने अनुमतिको लागि कारण खुलाई निवेदन गरेमा र त्यस्तो कारण मनासिब देखिएमा पुनरावेदन सुन्ने अदालतले निजसँग धरौट वा जमानत लिई पुनरावेदन गर्ने अनुमति दिन सक्नेछ। ... (६) उपदफा (२) वा (४) बमोजिमको धरौट वा जमानत दिन नसकी कैदमा बसी पुनरावेदन दिने व्यक्तिको पुनरावेदनउपर त्यस्तो पुनरावेदन दर्ता भएको मितिले छ महिनाभित्र फैसला हुन नसकेमा सम्बन्धित पुनरावेदन सुन्ने अदालतले निजलाई त्यस्तो अवधिपछि कैदबाट छाडी तारिखमा राखी पुर्पक्ष गर्नु पर्नेछ।"
+            english="A sentence of more than 10 years or life must be appealed from custody. For 10 years or less, the convict may apply to appeal without custody, and the appellate court may grant this against bail/deposit if the reason given is sound — discretionary, not automatic. If bail cannot be furnished and the appeal remains undecided six months after registration, s.137(6) requires the appellate court to release the person from custody and continue the case on date (तारिख)."
           />
           <Statute
             cite="Prevention of Corruption Act 2059, s.54"
@@ -532,12 +533,11 @@ export default function Appeals() {
               "If the conviction is later overturned after time was served, Nepali law has no dedicated compensation right for the person. The nearest mechanism, the Crime Victim Protection Act 2075's relief fund, compensates victims of the underlying crime, not a wrongly-held defendant. Where courts have ordered compensation at all, it has been a case-by-case directive order, not a statutory entitlement — and in at least one documented case it took eight years for such an order to actually be paid.",
             )}
           </p>
-          <p className="text-foreground/75">
-            {t(
-              "research.corruption.legal.onUpheld",
-              "If the conviction is upheld years later and the person was free on bail, custody resumes essentially at once (Criminal Procedure Code s.151). Time already spent in pre-trial detention is credited against the sentence (s.161); genuine time spent free on bail is not, since it was liberty, not custody.",
-            )}
-          </p>
+          <Statute
+            cite="Criminal Procedure Code 2074, s.151(2),(4) and s.161(1)"
+            nepali="१५१(२) पुनरावेदन सुन्ने अदालतबाट कुनै व्यक्ति कसूरदार ठहरी वा तल्लो अदालतको फैसला उल्टी भई वा बदर भई कसूरदार ठहरेकोमा त्यसको लगत खडा गरी कार्यान्वयन गर्न सम्बन्धित जिल्ला अदालतमा फैसलाको प्रतिलिपि पठाउनु पर्नेछ। (४) ...कैद सजाय पाउने व्यक्ति अदालतमा उपस्थित रहेको भए निजलाई अदालतले कारागारमा चलान गरी पठाउनु पर्नेछ र उपस्थित भएको रहेनछ वा थुना वा कैदमा पनि बसेको रहेनछ भने निजलाई पक्राउ गरी कारागारमा बुझाउने गरी ... १६१(१) अदालतबाट फैसला हुँदा कसूरदार ठहरी कैदको सजाय पाएको व्यक्ति अनुसन्धानको सिलसिलामा हिरासत वा थुनामा बसेको भए निजलाई त्यसरी थुनामा बसेको अवधि फैसला बमोजिमको कैदमा कटाई बाँकी अवधिको लागि मात्र कैद गर्नु पर्नेछ।"
+            english="If the Supreme Court affirms the conviction, the file goes to the District Court for execution; a person present in court is taken to prison at once, and a person not present or not already held is arrested and handed to prison — so freedom on bail does not survive an adverse ruling. Separately, time already spent in pre-trial detention/custody is credited against the final sentence (s.161(1)); time spent free on bail, not being custody, is not."
+          />
         </LegalNote>
 
         <DataNote
