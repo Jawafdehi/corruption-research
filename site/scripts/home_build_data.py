@@ -325,7 +325,8 @@ D = {
 # Plain Nepali for the fraction-style figures, so "6 in 10" reads naturally.
 NE_PHRASE = {"6 in 10": "१० मा ६", "3 in 100": "१०० मा ३", "1 in 5": "५ मा १", "1 in 4": "४ मा १",
              "1 in 2": "२ मा १", "1 in 3": "३ मा १", "3 in 4": "४ मा ३", "1 in 9": "९ मा १",
-             "two months": "दुई महिना", "7 November 2026": "७ नोभेम्बर २०२६", "865 crore": "८६५ करोड"}
+             "two months": "दुई महिना", "7 November 2026": "७ नोभेम्बर २०२६", "865 crore": "८६५ करोड",
+             "3 December 2026": "३ डिसेम्बर २०२६"}
 
 DEV = str.maketrans("0123456789", "०१२३४५६७८९")
 

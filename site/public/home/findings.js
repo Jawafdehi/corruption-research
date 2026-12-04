@@ -300,7 +300,7 @@ window.JW = {
     },
     "label": {
      "en": "ways to see a complaint's final outcome on the CIAA website (checked 3 December 2026)",
-     "ne": "अख्तियारको वेबसाइटमा उजुरीको अन्तिम नतिजा हेर्ने उपाय (३ December २०२६ मा जाँच गरिएको)"
+     "ne": "अख्तियारको वेबसाइटमा उजुरीको अन्तिम नतिजा हेर्ने उपाय (३ डिसेम्बर २०२६ मा जाँच गरिएको)"
     }
    },
    "viz": {
@@ -308,7 +308,7 @@ window.JW = {
     "en": "Files online. Issues a reference number. Looks up status (found/not found). No outcome page.",
     "ne": "अनलाइन दर्ता हुन्छ। सन्दर्भ नम्बर दिन्छ। स्थिति खोज्न मिल्छ (भेटियो/भेटिएन)। नतिजा हेर्ने पाना छैन।"
    },
-   "explain": "Checked live on 3 December 2026: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found,\" confirming the lookup queries a real backend. What a valid, existing reference number returns (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No page anywhere on the site shows a complaint's final decision. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
+   "explain": "Checked live on 3 December 2026: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found.\" That response alone does not prove the lookup queries a real backend record rather than returning a generic not-found message for any unrecognised input; what a valid, existing reference number's status page actually shows (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No separate outcome page was found anywhere on the site during this check — but since that valid-reference result was never tested, and the tracking page itself may display a disposition, this does not rule out the tracking page showing a final outcome for a real complaint. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
    "caveat": "",
    "source": "work/2026-12-03-research-site-legal-timing/COMPLAINTS-AND-VIGILANCE.md (live check, 3 December 2026)",
    "href": "https://research.jawafdehi.org/report#complaints",
