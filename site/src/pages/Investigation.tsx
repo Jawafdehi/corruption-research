@@ -14,6 +14,7 @@ import {
 } from "@/components/layout/Prose";
 import { ClosingAnalysis } from "@/components/research/ClosingAnalysis";
 import { GapCallout } from "@/components/research/GapCallout";
+import { LegalNote, Statute } from "@/components/research/LegalNote";
 import { TameliTrend } from "@/components/research/TameliTrend";
 import { REPORT, tameliPct } from "@/data/research-corruption";
 import { useFormat } from "@/lib/format";
@@ -40,7 +41,16 @@ export default function Investigation() {
   const fakeBefore = chargeMixByYear[peakIdx];
   const fakeAfter = chargeMixByYear[peakIdx + 1] ?? fakeBefore;
   const sting = REPORT.stingRuling;
-  const cd = REPORT.complaintDisposal[0];
+  // The year used here must match the home page's headline card end to end
+  // (damo's correction, 2026-12-03): both the 33,519 → 722 headline AND this
+  // page's तामेली/referred/other-action breakdown are now the SAME fiscal
+  // year, FY2082/83 (the 36th report's press release), not a 2082/83 headline
+  // over a 2081/82 breakdown.
+  const cd = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
+  // (FY2082/83's press release does not give investigations-completed as a
+  // separate figure from complaints sent to investigation -- see the CSV
+  // note and the "Taken to court" tile below, which labels this gap instead
+  // of guessing at a completed-investigations count.)
 
   // Shares at the screening stage are over the complaints DISPOSED OF in the year
   // (तालिका २.१४), never over the year's whole workload: 7,323 of the 37,026 were
@@ -61,6 +71,13 @@ export default function Investigation() {
   // the reports do not support that. The base is named instead.
 
   const last = disposals[disposals.length - 1];
+  // The SECOND (post-investigation-decision) card uses `last` (FY2081/82, the
+  // only year that breakdown is published for) -- its own investigations-
+  // completed figure, from the FY2081/82 complaintDisposal row, never the
+  // first card's year (cd, now FY2082/83).
+  const lastInvestigationsCompleted =
+    REPORT.complaintDisposal.find((r) => r.fy === last.fy)
+      ?.investigations_completed ?? last.total;
   // The turn is the finding, so it is derived rather than written down: the year the
   // Commission decided to prosecute most, and the year right after it. Taking the peak
   // from the data means the copy cannot drift when another report is added.
@@ -93,6 +110,12 @@ export default function Investigation() {
             },
           )}
         </Lede>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {t(
+            "research.corruption.investigation.tameliDefInline",
+            "तामेली (Tameli) means the Commission puts a complaint aside for now rather than closing it for good: the file is kept, and the complaint can be reopened if new evidence turns up.",
+          )}
+        </p>
 
         <StatRow>
           <StatTile
@@ -129,27 +152,34 @@ export default function Investigation() {
           <StatTile
             value={n(cd.inv_filed)}
             label={t("research.corruption.tile.filed", "Taken to court")}
-            note={t(
-              "research.corruption.tile.filedNote",
-              "of the {{done}} investigations completed that year",
-              {
-                done: n(cd.investigations_completed),
-              },
-            )}
+            note={
+              cd.investigations_completed != null
+                ? t(
+                    "research.corruption.tile.filedNote",
+                    "of the {{done}} investigations completed that year",
+                    { done: n(cd.investigations_completed) },
+                  )
+                : t(
+                    "research.corruption.tile.filedNoteUnavailable",
+                    "the {{fy}} summary does not give a separate completed-investigations count",
+                    { fy: cd.fy },
+                  )
+            }
           />
           <StatTile
             tone="accent"
-            value={n(last.tameli)}
+            value={n(cd.tameli + cd.tameli_with_advice)}
             label={t(
-              "research.corruption.investigation.tileTameli",
-              "Investigated, then kept in Tameli",
+              "research.corruption.investigation.tileTameli2",
+              "Closed at screening, kept in Tameli",
             )}
             note={t(
-              "research.corruption.investigation.tileTameliNote",
-              "{{pct}} of the decisions taken after a full investigation, {{fy}}",
+              "research.corruption.investigation.tileTameliNote2",
+              "{{pct}} of the {{disposed}} complaints disposed of, {{fy}}",
               {
-                pct: pct1(tameliPct(last)),
-                fy: last.fy,
+                pct: pct1((cd.tameli + cd.tameli_with_advice) / cd.disposed * 100),
+                disposed: n(cd.disposed),
+                fy: cd.fy,
               },
             )}
           />
@@ -166,6 +196,12 @@ export default function Investigation() {
             that year (बुँदा १३). They are separate events and are kept apart.
           */}
           <div className="rounded-lg border border-border bg-[hsl(var(--surface))] p-4">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-accent">
+              {t(
+                "research.corruption.investigation.layer1Label",
+                "Layer 1 · प्रारम्भिक छानबिन (preliminary inquiry) — CIAA Act s.14",
+              )}
+            </p>
             <h3 className="font-display text-lg font-bold leading-snug text-foreground md:text-xl">
               {t(
                 "research.corruption.hl.cdTitle2",
@@ -297,6 +333,12 @@ export default function Investigation() {
             gave 83.8% and contradicted both (claims ledger M038, M045).
           */}
           <div className="rounded-lg border border-border bg-[hsl(var(--surface))] p-4">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-accent">
+              {t(
+                "research.corruption.investigation.layer2Label",
+                "Layer 2 · विस्तृत अनुसन्धान (detailed investigation) — CIAA Act s.20",
+              )}
+            </p>
             <h3 className="font-display text-lg font-bold leading-snug text-foreground md:text-xl">
               {t(
                 "research.corruption.hl.cdInvTitle2",
@@ -308,7 +350,7 @@ export default function Investigation() {
               {t(
                 "research.corruption.hl.cdInvNote",
                 "{{done}} investigations were completed that year. One investigation can lead to more than one decision, so the decisions outnumber them.",
-                { done: n(cd.investigations_completed) },
+                { done: n(lastInvestigationsCompleted) },
               )}
             </p>
             <dl className="mt-4 grid grid-cols-3 gap-3">
@@ -351,6 +393,67 @@ export default function Investigation() {
             </dl>
           </div>
         </div>
+
+        <GapCallout
+          label={t("research.corruption.gap.label", "Where the trail goes cold")}
+          title={t(
+            "research.corruption.investigation.handoverGapTitle",
+            "What happens after CIAA refers or advises another body?",
+          )}
+          questionLabel={t("research.corruption.gap.question", "Open question")}
+          question={t(
+            "research.corruption.investigation.handoverGapQuestion",
+            "Does the receiving body act on what CIAA sends it?",
+          )}
+        >
+          <p>
+            {t(
+              "research.corruption.investigation.handoverGap",
+              "Of {{n}} decisions after a full investigation in {{fy}}, {{advice}} were advice written to the relevant agency and {{referred}} were referred elsewhere for required action — together about one in ten of all decisions. The 35th annual report lists each individual referral case-by-case (Table 2.27: the receiving body, a one-line summary, and what CIAA told them), but never totals how many went to any one body, so there is no single count of how many referrals Nepal Police received, how many went to a given ministry, and so on. Beyond that, nothing in CIAA's own report, or in the annual reports of the bodies it refers to, tracks what the receiving body then did with a handed-over complaint. The trail runs case-by-case out of CIAA and does not resume anywhere else.",
+              { n: n(last.total), fy: last.fy, advice: n(last.advice), referred: n(last.referred) },
+            )}
+          </p>
+        </GapCallout>
+
+        <LegalNote label={t("research.corruption.legal.label", "What the law says")}>
+          <Statute
+            cite="CIAA Act 2048, s.14(1)–(2)"
+            nepali="(१) कुनै उजुरी वा प्रतिवेदन परी वा अन्य कुनै श्रोतबाट आयोगलाई कुनै जानकारी प्राप्त भै सार्वजनिक पद धारण गरेको व्यक्तिले भ्रष्टाचारको अपराध गरेको छ भन्ने विश्वास गर्नु पर्ने मनासिव कारण भएमा आयोगले त्यसको प्रारम्भिक छानबिन गोप्य रूपमा गर्नेछ। (२) उपदफा (१) बमोजिम भ्रष्टाचारको अपराधको प्रारम्भिक छानबिन गर्दा आयोगले यस ऐन अन्तर्गत अनुसन्धान र तहकीकातको सम्बन्धमा आयोगलाई प्राप्त अधिकारको प्रयोग गर्न सक्नेछ।"
+            english={t(
+              "research.corruption.legal.s14Layer1",
+              "This is the statutory basis for the FIRST layer, प्रारम्भिक छानबिन (preliminary inquiry): on receiving a complaint or report, the Commission conducts a confidential preliminary inquiry, and may use its full investigation powers (s.19) even at this stage. The CIAA Procedure 2078's screening committee (§21) and division-head review (§22) are the Commission's own internal workflow for carrying this out — not a separate legal layer.",
+            )}
+          />
+          <Statute
+            cite="CIAA Act 2048, s.20(1)"
+            nepali="यस ऐन बमोजिम अनुचित कार्य वा भ्रष्टाचारको अपराधको प्रारम्भिक छानबिन वा अनुसन्धान र तहकीकात गर्न आयोगले आवश्यकतानुसार कुनै आयुक्त वा आयोगको कुनै कर्मचारी वा नेपाल सरकारको वा सार्वजनिक संस्थाको कुनै कर्मचारीलाई अनुसन्धान अधिकृत नियुक्त गर्न वा तोक्न सक्नेछ।"
+            english={t(
+              "research.corruption.legal.s20Layer2",
+              "This is the statutory basis for the SECOND layer, विस्तृत अनुसन्धान (detailed investigation): the Commission appoints an investigating officer — a Commissioner, its own staff, or a government/public-body employee — to carry out the investigation and report back. The CIAA Procedure's §25 (the Commission's decision on the investigation report) and CIAA Regulation 2059's rule 12 (case-by-case deadlines) govern this second layer's internal workflow.",
+            )}
+          />
+          <Statute
+            cite="CIAA Act 2048, s.19(12)–(13)"
+            nepali="यस ऐनबमोजिम अनुसन्धान र तहकिकात गर्दै जाँदा सङ्कलित प्रमाणका आधारमा आरोप प्रमाणित हुन नसक्ने भएमा आयोगले तत्सम्बन्धी उजुरीलाई कारण सहितको पर्चा खडा गरी तामेलीमा राख्न सक्नेछ। तर पछि कुनै नयाँ प्रमाण फेला परेमा त्यस्तो उजुरीका सम्बन्धमा पुनः अनुसन्धान र तहकिकातको कारबाही अगाडि बढाउन यस दफाले कुनै बाधा पुर्‍याएको मानिने छैन।"
+            english={t(
+              "research.corruption.legal.s19Tameli",
+              "This is the statutory basis for Tameli, usable at EITHER layer: if the evidence gathered does not establish the alleged offence, the Commission may close the complaint by a written, reasoned order — but new evidence can reopen it at any time. Subsection (13) requires the Commission to notify both the accused official and the complainant of a Tameli decision.",
+            )}
+          />
+          <Statute
+            cite="CIAA Procedure 2078 (कार्यविधि), §21(3)(ख), §22(3)(छ), §25(ग)"
+            english={t(
+              "research.corruption.legal.procedureThreePoints",
+              "The Commission's own internal workflow implements the Act's two layers at three points: a consolidated Tameli recommendation during the preliminary-inquiry layer's initial screening (§21(3)(ख)), a reasoned Tameli submission if the preliminary inquiry itself finds no corruption (§22(3)(छ)), and a Tameli order after the detailed-investigation layer's report (§25(ग), which also requires notice within seven days). This कार्यविधि is the Commission's own internal procedure under its rule-making power — its own §1(3) states it binds the Commission internally and is not a matter courts will adjudicate; it is not Gazette-published subordinate legislation.",
+            )}
+          />
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.tameliNoDeadline",
+              "No fixed deadline at either layer. Neither the Act, the 2078 procedure, nor the CIAA Regulation 2059 sets an outer time limit on preliminary inquiry or detailed investigation. Regulation 12(1), (3)–(4) instead has the Commission set a deadline case by case for each investigating officer at the detailed-investigation layer, which the officer can ask to extend — with no statutory ceiling on how many extensions, or how long.",
+            )}
+          </p>
+        </LegalNote>
       </Block>
 
       <Block id="tameli">

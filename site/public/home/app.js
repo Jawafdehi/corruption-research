@@ -44,7 +44,7 @@
   };
 
   const C = {
-    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौं उजुरी दर्ता हुन्छन्। तीमध्ये कतिमा अन्तिमसम्म कायम रहने कसुर ठहर हुन्छ?" },
+    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौँ उजुरी दर्ता हुन्छन्। अनुसन्धान र अदालतको फैसलापछि तीमध्ये कतिमा दोषी ठहरिन्छन्?" },
     sub: { en: "We follow the seven steps of a corruption case and show where the pipeline leaks.", ne: "हामी भ्रष्टाचारको मुद्दाका सात चरण पछ्याउँछौं, र यो प्रक्रिया कहाँ कहाँ चुहिन्छ भन्ने देखाउँछौं।" },
     cue: { en: "Scroll down", ne: "तल स्क्रोल गर्नुहोस्" },
     // The main message in one sentence, from the funnel's data; then the period of the court data.
@@ -67,14 +67,14 @@
     endEyebrow: { en: "Where it ends", ne: "अन्त्यमा" },
     estLine: { en: "An estimate: each stage's rate applied in turn to one year's complaints, not one group of complaints followed to the end.", ne: "अनुमान: एक वर्षका उजुरीमा हरेक चरणको दर क्रमशः लागू गरेर निकालिएको, उजुरीको एउटै समूहलाई अन्त्यसम्म पछ्याएर होइन।" },
     squares: { en: "The squares show the {complaints} complaints of {fy} in proportion. Tap or point at a square to see where it dropped out.", ne: "वर्गहरूले {fy} का {complaints} उजुरीलाई अनुपातमा देखाउँछन्। कुन चरणमा छुट्यो भनेर हेर्न कुनै वर्गमा थिच्नुहोस्।" },
-    stands: { en: "End in a conviction that stands", ne: "अन्तिमसम्म कसुर ठहर कायम रहने" },
+    stands: { en: "End in a conviction that stands", ne: "सर्वोच्च अदालतसम्म कसुर ठहर कायम" },
     // Where the year's complaints drop out (F.split, from the funnel's chain): real counts.
     split: {
       never: { en: "Never sent for full investigation", ne: "विस्तृत अनुसन्धानमा नपठाइएका" },
       noCase: { en: "Sent for full investigation, but no case filed", ne: "विस्तृत अनुसन्धानमा पठाइए, तर मुद्दा दायर भएन" },
       trial: { en: "Lost at the Special Court trial: every defendant acquitted", ne: "विशेष अदालतमा सबै प्रतिवादीले सफाइ पाएका" },
       overturned: { en: "Conviction overturned on appeal", ne: "पुनरावेदनमा कसुर ठहर उल्टिएका" },
-      stands: { en: "Conviction that stands", ne: "कायम रहने कसुर ठहर" },
+      stands: { en: "Conviction that stands", ne: "अन्तिम फैसलामा कसुर ठहर कायम" },
     },
     tipOf: { en: "{n} of {complaints} complaints", ne: "{complaints} उजुरीमध्ये {n}" },
     replay: { en: "Play again", ne: "फेरि हेर्नुहोस्" },
@@ -119,7 +119,7 @@
     investigated: {
       name: { en: "Sent for full investigation", ne: "विस्तृत अनुसन्धानमा पठाइएका" },
       label: { en: "complaints the CIAA sent on for full investigation that year", ne: "सो वर्ष अख्तियारले विस्तृत अनुसन्धानका लागि पठाएका उजुरी" },
-      note: { en: "Most complaints are closed at screening or sent elsewhere.", ne: "धेरैजसो उजुरी स्क्रिनिङ र प्रारम्भिक छानबिनमै तामेलीमा राखिन्छन् वा अन्यत्र पठाइन्छन्।" },
+      note: { en: "Most complaints are closed at screening (\"तामेली\" — put aside, not closed for good) or sent elsewhere.", ne: "धेरैजसो उजुरी स्क्रिनिङ र प्रारम्भिक छानबिनमै तामेली (अर्थात् अस्थायी रूपमा थाँती, सदाका लागि बन्द होइन) मा राखिन्छन् वा अन्यत्र पठाइन्छन्।" },
       how: { en: "Complaints the CIAA sent on for a full investigation during {fy}, from the screening table in the summary of its 36th annual report. The summary does not give the number of full investigations completed that year, so this stage counts the complaints sent on: the same year and the same report as the other two CIAA figures.",
         ne: "{fy} मा अख्तियारले विस्तृत अनुसन्धानका लागि पठाएका उजुरी, ३६औं वार्षिक प्रतिवेदनको सारांशको प्रारम्भिक छानबिन तालिकाबाट। सारांशमा सो वर्ष सम्पन्न विस्तृत अनुसन्धानको संख्या दिइएको छैन, त्यसैले यस चरणले पठाइएका उजुरी गन्छ: अख्तियारका अरू दुई अंककै वर्ष र प्रतिवेदन।" },
       src: { en: "CIAA 36th annual report, summary ({fy}), screening table, page 7", ne: "अख्तियारको ३६औं वार्षिक प्रतिवेदनको सारांश ({fy}), प्रारम्भिक छानबिन तालिका, पृष्ठ ७" },

@@ -47,8 +47,10 @@ export default function Highlights() {
     overTime,
     rates,
   } = REPORT;
-  /** The 35th annual report's own screening table — the only year it is published. */
-  const cd = REPORT.complaintDisposal[0];
+  /** Same fiscal year the home-page funnel headline uses (33,519 → 722, FY2082/83,
+   *  36th report press release), so this page's breakdown matches the headline card
+   *  end to end rather than mixing years (damo's correction, 2026-12-03). */
+  const cd = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
   const supremeDelay = REPORT.supremeDelay;
   /** All-case district-court fine ledger, latest year (Supreme Court annual report). */
   const fineLast = REPORT.fineLedger[REPORT.fineLedger.length - 1];
@@ -290,18 +292,22 @@ export default function Highlights() {
           insight: {
             kind: "gap",
             title: t(
-              // TODO(claims): R006 unverified — 'cannot track' is an absence claim; check whether the
-              // ciaa.gov.np online complaint portal issues a tracking number before publishing.
               "research.corruption.route.i1Title4",
-              "Complainants cannot track the status of their complaints",
+              "The portal lets you file and look up a complaint, but not see its outcome",
             ),
             body: (
               <p>
                 {t(
                   "research.corruption.route.i1Body4",
-                  "The Commission receives complaints online, by phone and by email. In {{fy}}, it had {{all}} complaints on record. But a person who files a complaint cannot publicly check what happened to it through a complaint-tracking system. The Commission publishes the total number of complaints received each year, not the status of individual complaints. Those seeking information can file a right-to-information request, but this is a general legal process, not a way to track a complaint. Public records do not show whether complainants receive updates through other means.",
+                  "The Commission receives complaints online, by phone and by email. In {{fy}}, it had {{all}} complaints on record. Checked live on 3 December 2026: ciaa.gov.np's online form takes a full complaint, and a separate reference-number lookup page confirms whether a given number exists — tested with a dummy number, which correctly came back not found. But no page anywhere on the site shows a complaint's final outcome: pending, under investigation, disposed, or filed in court. What a real, existing reference number's status page actually shows could not be tested without filing a live complaint.",
                   { all: n(cd.total_complaints), fy: cd.fy },
                 )}
+                <span className="mt-2 block text-[0.68rem] text-muted-foreground">
+                  {t(
+                    "research.corruption.route.i1Cite",
+                    "Right to Information Act 2064, s.7: a public body must answer within 15 days. Section 3(3)(ख) lets it withhold information that would directly affect an investigation or prosecution — the one exemption that could cover a pending CIAA case — but the courts read this narrowly: a body must point to a specific, reasoned basis, not a blanket refusal (NKP decisions 9521, 10474).",
+                  )}
+                </span>
               </p>
             ),
             href: "/investigation#tameli-by-year",
@@ -316,7 +322,7 @@ export default function Highlights() {
           n: 2,
           title: t(
             "research.corruption.flow.s23Title",
-            "The CIAA screens the complaint and makes a preliminary inquiry",
+            "Layer 1 — प्रारम्भिक छानबिन: the CIAA screens the complaint and makes a preliminary inquiry",
           ),
           /*
            * The split sits HERE, not on screening. तालिका २.१४ of the 35th report
@@ -369,8 +375,8 @@ export default function Highlights() {
               },
             ],
             caption: t(
-              "research.corruption.route.splitCaption4",
-              "Screening and the preliminary inquiry are drawn here as one stage because the Commission reports them as one. Table 2.14 of its 35th annual report counts everything disposed of before a detailed investigation together, and does not say which complaints were closed at screening and which after an inquiry. Of the {{n}} complaints it dealt with that way in {{fy}}, nearly six in ten were placed in Tameli, while only about three in every hundred moved to a detailed investigation.",
+              "research.corruption.route.splitCaption5",
+              "Screening and the preliminary inquiry are drawn here as one stage because the Commission reports them as one. CIAA's 36th annual report press release ({{fy}}) counts everything disposed of before a detailed investigation together, and does not say which complaints were closed at screening and which after an inquiry. Of the {{n}} complaints it dealt with that way in {{fy}}, nearly six in ten were placed in Tameli, while only about two in every hundred moved to a detailed investigation.",
               { n: n(cd.disposed), fy: cd.fy },
             ),
           },
@@ -433,7 +439,7 @@ export default function Highlights() {
           n: 3,
           title: t(
             "research.corruption.flow.s4Title2",
-            "The CIAA carries out a detailed investigation",
+            "Layer 2 — विस्तृत अनुसन्धान: the CIAA carries out a detailed investigation",
           ),
           insight: {
             kind: "finding",

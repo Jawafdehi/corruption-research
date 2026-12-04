@@ -52,14 +52,13 @@
         },
         {
           "key": "tracking",
-          "headline": "A person who complains cannot follow what happens to the complaint",
-          "explain": "When we checked the CIAA's website on {{checked}}, and again on {{rechecked}}, it gave no complaint number and no way to look up a complaint's status. A CIAA notice dated 17 Kartik 2083 says its online complaint portal is being upgraded, and asks people to complain by email, phone, post or in person.",
+          "headline": "The portal lets you file and look up a complaint, but not see its outcome",
+          "explain": "Checked live on {{checked}}: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found.\" That response alone does not prove the lookup queries a real backend record rather than returning a generic not-found message for any unrecognised input; what a valid, existing reference number's status page actually shows (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No separate outcome page was found anywhere on the site during this check — but since that valid-reference result was never tested, and the tracking page itself may display a disposition, this does not rule out the tracking page showing a final outcome for a real complaint. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
           "figures": {
-            "checked": "7 November 2026",
-            "rechecked": "10 November 2026"
+            "checked": "3 December 2026"
           },
           "gap": "A",
-          "source": "stages/public-view/PUBLIC-VIEW.md, check 2 (screenshots)",
+          "source": "work/2026-12-03-research-site-legal-timing/COMPLAINTS-AND-VIGILANCE.md (live check, 3 December 2026)",
           "href": "/report#complaints"
         }
       ]
@@ -230,8 +229,8 @@
         },
         {
           "key": "noLink",
-          "headline": "The public cannot follow a case from trial to appeal",
-          "explain": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial.",
+          "headline": "The public cannot follow a corruption case from the Special Court to appeal",
+          "explain": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial. Ordinary cases are different: since FY 2078 a Supreme Court appeal from a district or High Court carries the earlier court's registration number (र.नं.), so it can be traced. A Special Court appeal always gets a new number.",
           "figures": {
             "unlinked": "726",
             "all": "4,430"
