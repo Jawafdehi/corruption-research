@@ -467,11 +467,17 @@ export default function Appeals() {
           <Statute
             cite="Special Court Act 2059, s.17"
             nepali="विशेष अदालतको फैसला वा अन्तिम आदेश उपर चित्त नबुझ्ने पक्षले त्यस्तो फैसला वा अन्तिम आदेश भएको मितिले पैंतीस दिनभित्र सर्वोच्च अदालतमा पुनरावेदन गर्न सक्नेछ।"
-            english="A party dissatisfied with a Special Court judgment or final order may appeal to the Supreme Court within 35 days of it, extendable once by up to 15 more days for circumstances beyond the party's control (s.11)."
+            english={t(
+              "research.corruption.legal.sc17AppealWindow",
+              "A party dissatisfied with a Special Court judgment or final order may appeal to the Supreme Court within 35 days of it, extendable once by up to 15 more days for circumstances beyond the party's control (s.11).",
+            )}
           />
           <Statute
             cite="Special Court Act 2059, s.16"
-            english="The Special Court should generally dispose of a filed case within six months; the Supreme Court should generally dispose of an appeal, as a priority, within three months of receiving the file. Both are directory (“सामान्यतया”, generally) deadlines, not hard limits — and the measured wait on this page, a median of several years, is far past either target."
+            english={t(
+              "research.corruption.legal.sc16DisposalTargets",
+              "The Special Court should generally dispose of a filed case within six months; the Supreme Court should generally dispose of an appeal, as a priority, within three months of receiving the file. Both are directory (“सामान्यतया”, generally) deadlines, not hard limits — and the measured wait on this page, a median of several years, is far past either target.",
+            )}
           />
         </LegalNote>
 
@@ -484,13 +490,13 @@ export default function Appeals() {
           <p>
             {t(
               "research.corruption.fulltext.body",
-              "Once the Supreme Court announces a decision, the reasoned written judgment (पूर्णपाठ) that actually names which defendant was convicted and which acquitted is not published the same day. Our own crawl of the Supreme Court's public full-text portal, covering 77,552 decisions from 2016 to 2026, finds a median of 159 days from decision to publication — a typical spread of roughly three to nine months, and a tail running past 2,000 days in a meaningful minority of cases. More than a third of the decisions the portal lists as decided (29,079 of 77,552) carry no published full text at all as of this check, by the court's own \"upload pending\" flag. This figure covers the Supreme Court only; no equivalent portal publishes a decided/uploaded date pair for the Special Court.",
+              "Once the Supreme Court announces a decision, the reasoned written judgment (पूर्णपाठ) that actually names which defendant was convicted and which acquitted is not published the same day. Our own crawl of the Supreme Court's public full-text portal, covering 77,552 decisions from 2016 to 2026, finds a median of 159 days from decision to publication among judgments with published text — a typical spread of roughly three to nine months, and a tail running past 2,000 days in a meaningful minority of cases. This is the median among what is published, not a proven floor on every decision's eventual lag: a recently decided, still-unpublished judgment could in principle be published quickly, and if enough such judgments existed they could pull the true population median below 159 days. More than a third of the decisions the portal lists as decided (29,079 of 77,552) carry no published full text at all as of this check, by the court's own \"upload pending\" flag. This figure, and the 159-day measurement, cover the Supreme Court only; no equivalent portal publishes a decided/uploaded date pair for the Special Court, so its own publication lag is unmeasured here.",
             )}
           </p>
           <p>
             {t(
               "research.corruption.fulltext.legal",
-              "The Supreme Court's own Rules set a target: the full judgment should generally be ready within seven days of the oral decision, or fifteen for a case of public interest or new precedent (Supreme Court Rules 2074, Rule 91); the Special Court's own Rules point to the general criminal procedure code's 21-working-day deadline (Criminal Procedure Code 2074, s.131(5)–(6)). Both are directory targets with an escape hatch — a short-form judgment can be issued on request if the full text will be late — and both are missed by months to years in practice, a gap the judiciary's own Fifth Strategic Plan (2081/82–2085/86) names as a long-standing, unresolved problem.",
+              "The Supreme Court's own Rules set a target: the full judgment should generally be ready within seven days of the oral decision, or fifteen for a case of public interest or new precedent (Supreme Court Rules 2074, Rule 91); the Special Court's own Rules point to the general criminal procedure code's 21-working-day deadline (Criminal Procedure Code 2074, s.131(5)–(6)). Both are directory targets with an escape hatch — a short-form judgment can be issued on request if the full text will be late. The measured Supreme Court figure above misses its own 7/15-day target by months to years in practice, a gap the judiciary's own Fifth Strategic Plan (2081/82–2085/86) names as a long-standing, unresolved problem; the Special Court's own compliance with its 21-day target is not measured here.",
             )}
           </p>
         </DataNote>
@@ -516,16 +522,31 @@ export default function Appeals() {
           <Statute
             cite="Supreme Court precedent, NKP decision no. 11354"
             nepali="भ्रष्टाचार मुद्दामा विशेष अदालतले प्रतिवादीलाई कसुरदार ठहर्‍याई फैसला गरेउपर यस अदालतमा पुनरावेदन गर्दा कैदमा बसी वा धरौट जमानत दिई पुनरावेदन गर्न सक्ने नसक्ने सम्बन्धमा विशेष अदालत ऐन, २०५९ वा भ्रष्टाचार निवारण ऐन, २०५९ मा कुनै कार्यविधिगत व्यवस्था गरेको देखिँदैन।"
-            english="The Supreme Court itself holds that neither the Special Court Act nor the Prevention of Corruption Act has any procedure on whether a Special-Court-convicted person may appeal in custody or on bail/deposit. The general Criminal Procedure Code fills the gap."
+            english={t(
+              "research.corruption.legal.nkp11354Gap",
+              "The Supreme Court itself holds that neither the Special Court Act nor the Prevention of Corruption Act has any procedure on whether a Special-Court-convicted person may appeal in custody or on bail/deposit. The general Criminal Procedure Code fills the gap.",
+            )}
           />
           <Statute
-            cite="Criminal Procedure Code 2074, s.137(1)-(2), (6)"
-            nepali="(१) देहायको कुनै व्यक्तिले पुनरावेदन दिँदा कैदमा बसेर दिनु पर्नेछः– (क) जन्मकैदको सजाय भएको व्यक्ति, (ख) दश वर्षभन्दा बढी कैद सजाय भएको व्यक्ति ... (२) ... दश वर्षसम्म कैद सजाय भएको कसूरदारले थुनामा नबसी पुनरावेदन दिने अनुमतिको लागि कारण खुलाई निवेदन गरेमा र त्यस्तो कारण मनासिब देखिएमा पुनरावेदन सुन्ने अदालतले निजसँग धरौट वा जमानत लिई पुनरावेदन गर्ने अनुमति दिन सक्नेछ। ... (६) उपदफा (२) वा (४) बमोजिमको धरौट वा जमानत दिन नसकी कैदमा बसी पुनरावेदन दिने व्यक्तिको पुनरावेदनउपर त्यस्तो पुनरावेदन दर्ता भएको मितिले छ महिनाभित्र फैसला हुन नसकेमा सम्बन्धित पुनरावेदन सुन्ने अदालतले निजलाई त्यस्तो अवधिपछि कैदबाट छाडी तारिखमा राखी पुर्पक्ष गर्नु पर्नेछ।"
-            english="A sentence of more than 10 years or life must be appealed from custody. For 10 years or less, the convict may apply to appeal without custody, and the appellate court may grant this against bail/deposit if the reason given is sound — discretionary, not automatic. If bail cannot be furnished and the appeal remains undecided six months after registration, s.137(6) requires the appellate court to release the person from custody and continue the case on date (तारिख)."
+            cite="Criminal Procedure Code 2074, s.137(1)-(2), (4), (6)"
+            nepali="(१) देहायको कुनै व्यक्तिले पुनरावेदन दिँदा कैदमा बसेर दिनु पर्नेछः– (क) जन्मकैदको सजाय भएको व्यक्ति, (ख) दश वर्षभन्दा बढी कैद सजाय भएको व्यक्ति, (ग) अनुसूची–१ वा अनुसूची–२ अन्तर्गतको कसूरमा कसूरदार ठहरी तीन वर्षभन्दा बढी कैदको सजाय पाएको व्यक्ति, (घ) पुर्पक्षको लागि थुनामा वसेकोमा कसूरदार ठहरी कैद सजाय पाएको व्यक्ति, (ङ) कैदको सजाय पाएको र नेपालभित्र स्थायी बसोबास नभएको व्यक्ति। (२) उपदफा (१) मा जुनसुकै कुरा लेखिएको भए तापनि पचहत्तर वर्षमाथिको व्यक्ति वा निको नहुने वा अत्यन्त कडा रोग लागी थुनामा बस्न नसक्ने भनी नेपाल सरकारले गठन गरेको मेडिकल बोर्डबाट सिफारिस भएको व्यक्ति वा अदालतबाट पुर्पक्षको लागि थुनामा राख्न नपर्ने आदेश भई थुनामा नबसेको अवस्थामा दश वर्षसम्म कैद सजाय भएको कसूरदारले थुनामा नबसी पुनरावेदन दिने अनुमतिको लागि कारण खुलाई निवेदन गरेमा र त्यस्तो कारण मनासिब देखिएमा पुनरावेदन सुन्ने अदालतले निजसँग धरौट वा जमानत लिई पुनरावेदन गर्ने अनुमति दिन सक्नेछ। (४) उपदफा (१) र (२) मा लेखिएको व्यक्ति बाहेक अन्य व्यक्तिले फैसला बमोजिम आफूलाई भएको सजाय बापत फैसला गर्ने वा पुनरावेदन सुन्ने अदालतमा धरौट वा जमानत दिई पुनरावेदन गर्न सक्नेछ। ... (६, संशोधित २०८१) उपदफा (२) वा (४) बमोजिमको धरौट वा जमानत दिन नसकी कैदमा बसी पुनरावेदन दिने व्यक्तिको पुनरावेदनउपर त्यस्तो पुनरावेदन दर्ता भएको मितिले एक वर्षभित्र फैसला हुन सक्नेछ।"
+            english={t(
+              "research.corruption.legal.s137CustodyRules",
+              "Appealing from custody is mandatory, not optional, for: a life sentence (a); more than 10 years (b); more than 3 years under Schedule 1/2 offences (c); ANYONE convicted after pre-trial detention, regardless of the length of the sentence (d) — a four-year sentence after pre-trial custody still requires custody on appeal; and anyone with no permanent residence in Nepal (e). The no-custody route under s.137(2) applies only to a sentence of 10 years or less, and only if the applicant is over 75, is medical-board-certified too ill for custody, or was never held pending trial by court order — and even then, release against bail/deposit is the appellate court's discretion, not automatic. Everyone else (s.137(4)) may appeal on bail/deposit as of right. s.137(6) was amended in 2081 (2024): the original required release after six months if bail/deposit could not be furnished; the amendment changed this to a permissive one year (\"सक्नेछ\", may, not \"पर्नेछ\", must) at the appellate court's discretion.",
+            )}
           />
+          <p className="text-foreground/75">
+            {t(
+              "research.corruption.legal.s137NkpNote",
+              "NKP decision no. 11354 (decided 2081/09/26) applies the pre-amendment six-month/mandatory-release version of s.137(6); the 2081 amendment to the Criminal Procedure Code (certified 2081/12/18, after that decision) changed it to the permissive one-year version quoted above. A ten-year-or-less convict applying under s.137(2) today has no entitlement to automatic release after any fixed period if bail cannot be furnished — only a discretionary one after a year.",
+            )}
+          </p>
           <Statute
             cite="Prevention of Corruption Act 2059, s.54"
-            english="Requires custody for a person sentenced under the Act — but the Supreme Court's own reading (NKP 11354) holds this applies once the judgment is final, not during the pendency of the appeal itself."
+            english={t(
+              "research.corruption.legal.s54Custody",
+              "Requires custody for a person sentenced under the Act — but the Supreme Court's own reading (NKP 11354) holds this applies once the judgment is final, not during the pendency of the appeal itself. (Not separately re-verified against the primary text this round; the s.137 citations above were.)",
+            )}
           />
           <p className="text-foreground/75">
             {t(
@@ -536,7 +557,10 @@ export default function Appeals() {
           <Statute
             cite="Criminal Procedure Code 2074, s.151(2),(4) and s.161(1)"
             nepali="१५१(२) पुनरावेदन सुन्ने अदालतबाट कुनै व्यक्ति कसूरदार ठहरी वा तल्लो अदालतको फैसला उल्टी भई वा बदर भई कसूरदार ठहरेकोमा त्यसको लगत खडा गरी कार्यान्वयन गर्न सम्बन्धित जिल्ला अदालतमा फैसलाको प्रतिलिपि पठाउनु पर्नेछ। (४) ...कैद सजाय पाउने व्यक्ति अदालतमा उपस्थित रहेको भए निजलाई अदालतले कारागारमा चलान गरी पठाउनु पर्नेछ र उपस्थित भएको रहेनछ वा थुना वा कैदमा पनि बसेको रहेनछ भने निजलाई पक्राउ गरी कारागारमा बुझाउने गरी ... १६१(१) अदालतबाट फैसला हुँदा कसूरदार ठहरी कैदको सजाय पाएको व्यक्ति अनुसन्धानको सिलसिलामा हिरासत वा थुनामा बसेको भए निजलाई त्यसरी थुनामा बसेको अवधि फैसला बमोजिमको कैदमा कटाई बाँकी अवधिको लागि मात्र कैद गर्नु पर्नेछ।"
-            english="If the Supreme Court affirms the conviction, the file goes to the District Court for execution; a person present in court is taken to prison at once, and a person not present or not already held is arrested and handed to prison — so freedom on bail does not survive an adverse ruling. Separately, time already spent in pre-trial detention/custody is credited against the final sentence (s.161(1)); time spent free on bail, not being custody, is not."
+            english={t(
+              "research.corruption.legal.s151s161Execution",
+              "If the Supreme Court affirms the conviction, the file goes to the District Court for execution; a person present in court is taken to prison at once, and a person not present or not already held is arrested and handed to prison — so freedom on bail does not survive an adverse ruling, provided a sentence remains to be served. Pre-trial detention/custody time is credited against the sentence first (s.161(1)); if that credit already equals or exceeds the final sentence, no further imprisonment follows — there is no term left to resume. Time spent free on bail, not being custody, earns no such credit.",
+            )}
           />
         </LegalNote>
 
@@ -760,7 +784,7 @@ export default function Appeals() {
           <p>
             {t(
               "research.corruption.others.visibilityBody",
-              "The cause list (पेशी सूची) shows, the same day, that a case is listed and — once decided — a one-word case-level result (e.g. “सफाई”, acquittal); it is how a reporter at the court reports the verdict immediately. The case-detail page (मुद्दाको बिस्तृत विवरण) adds the full named list of every defendant and the judges on each hearing, also the same day. The decided-cases index adds nothing beyond that. None of these three pages ever gives a defendant-by-defendant result: in a multi-defendant case, “convicted” or “acquitted” attaches to the case as a whole, not to each name. Only the full written judgment — which, as measured on this page, lags the decision by a median of about five months and sometimes years — contains who among the defendants was convicted, the court's reasoning, and the amount each must repay. There is also no subscription or alert service anywhere on the court's site: the Special Court's own FAQ tells a litigant to re-check the website, ask their lawyer, or ask the bench officer in person.",
+              "The cause list (पेशी सूची) shows, the same day, that a case is listed and — once decided — a one-word case-level result (e.g. “सफाई”, acquittal); it is how a reporter at the court reports the verdict immediately. The case-detail page (मुद्दाको बिस्तृत विवरण) adds the full named list of every defendant and the judges on each hearing, also the same day. The decided-cases index adds nothing beyond that. None of these three pages ever gives a defendant-by-defendant result: in a multi-defendant case, “convicted” or “acquitted” attaches to the case as a whole, not to each name. Only the full written judgment contains who among the defendants was convicted, the court's reasoning, and the amount each must repay — and, for the Supreme Court specifically, that full text lags the decision by a measured median of about five months (see above); the Special Court's own publication lag is not separately measured here. There is also no subscription or alert service anywhere on the court's site: the Special Court's own FAQ tells a litigant to re-check the website, ask their lawyer, or ask the bench officer in person.",
             )}
           </p>
         </DataNote>

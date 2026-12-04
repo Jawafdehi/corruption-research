@@ -47,12 +47,10 @@ export default function Investigation() {
   // year, FY2082/83 (the 36th report's press release), not a 2082/83 headline
   // over a 2081/82 breakdown.
   const cd = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
-  // FY2082/83's press release does not give investigations-completed as a
-  // separate figure from complaints sent to investigation (see the CSV note);
-  // fall back to `to_investigation` rather than show a blank, matching the
-  // same fallback already used in home_build_data.py. This is for the FIRST
-  // (screening/preliminary-inquiry) card, which uses `cd` (FY2082/83).
-  const investigationsCompleted = cd.investigations_completed ?? cd.to_investigation;
+  // (FY2082/83's press release does not give investigations-completed as a
+  // separate figure from complaints sent to investigation -- see the CSV
+  // note and the "Taken to court" tile below, which labels this gap instead
+  // of guessing at a completed-investigations count.)
 
   // Shares at the screening stage are over the complaints DISPOSED OF in the year
   // (तालिका २.१४), never over the year's whole workload: 7,323 of the 37,026 were
@@ -154,13 +152,19 @@ export default function Investigation() {
           <StatTile
             value={n(cd.inv_filed)}
             label={t("research.corruption.tile.filed", "Taken to court")}
-            note={t(
-              "research.corruption.tile.filedNote",
-              "of the {{done}} investigations completed that year",
-              {
-                done: n(investigationsCompleted),
-              },
-            )}
+            note={
+              cd.investigations_completed != null
+                ? t(
+                    "research.corruption.tile.filedNote",
+                    "of the {{done}} investigations completed that year",
+                    { done: n(cd.investigations_completed) },
+                  )
+                : t(
+                    "research.corruption.tile.filedNoteUnavailable",
+                    "the {{fy}} summary does not give a separate completed-investigations count",
+                    { fy: cd.fy },
+                  )
+            }
           />
           <StatTile
             tone="accent"
@@ -415,21 +419,33 @@ export default function Investigation() {
           <Statute
             cite="CIAA Act 2048, s.14(1)–(2)"
             nepali="(१) कुनै उजुरी वा प्रतिवेदन परी वा अन्य कुनै श्रोतबाट आयोगलाई कुनै जानकारी प्राप्त भै सार्वजनिक पद धारण गरेको व्यक्तिले भ्रष्टाचारको अपराध गरेको छ भन्ने विश्वास गर्नु पर्ने मनासिव कारण भएमा आयोगले त्यसको प्रारम्भिक छानबिन गोप्य रूपमा गर्नेछ। (२) उपदफा (१) बमोजिम भ्रष्टाचारको अपराधको प्रारम्भिक छानबिन गर्दा आयोगले यस ऐन अन्तर्गत अनुसन्धान र तहकीकातको सम्बन्धमा आयोगलाई प्राप्त अधिकारको प्रयोग गर्न सक्नेछ।"
-            english="This is the statutory basis for the FIRST layer, प्रारम्भिक छानबिन (preliminary inquiry): on receiving a complaint or report, the Commission conducts a confidential preliminary inquiry, and may use its full investigation powers (s.19) even at this stage. The CIAA Procedure 2078's screening committee (§21) and division-head review (§22) are the Commission's own internal workflow for carrying this out — not a separate legal layer."
+            english={t(
+              "research.corruption.legal.s14Layer1",
+              "This is the statutory basis for the FIRST layer, प्रारम्भिक छानबिन (preliminary inquiry): on receiving a complaint or report, the Commission conducts a confidential preliminary inquiry, and may use its full investigation powers (s.19) even at this stage. The CIAA Procedure 2078's screening committee (§21) and division-head review (§22) are the Commission's own internal workflow for carrying this out — not a separate legal layer.",
+            )}
           />
           <Statute
             cite="CIAA Act 2048, s.20(1)"
             nepali="यस ऐन बमोजिम अनुचित कार्य वा भ्रष्टाचारको अपराधको प्रारम्भिक छानबिन वा अनुसन्धान र तहकीकात गर्न आयोगले आवश्यकतानुसार कुनै आयुक्त वा आयोगको कुनै कर्मचारी वा नेपाल सरकारको वा सार्वजनिक संस्थाको कुनै कर्मचारीलाई अनुसन्धान अधिकृत नियुक्त गर्न वा तोक्न सक्नेछ।"
-            english="This is the statutory basis for the SECOND layer, विस्तृत अनुसन्धान (detailed investigation): the Commission appoints an investigating officer — a Commissioner, its own staff, or a government/public-body employee — to carry out the investigation and report back. The CIAA Procedure's §25 (the Commission's decision on the investigation report) and CIAA Regulation 2059's rule 12 (case-by-case deadlines) govern this second layer's internal workflow."
+            english={t(
+              "research.corruption.legal.s20Layer2",
+              "This is the statutory basis for the SECOND layer, विस्तृत अनुसन्धान (detailed investigation): the Commission appoints an investigating officer — a Commissioner, its own staff, or a government/public-body employee — to carry out the investigation and report back. The CIAA Procedure's §25 (the Commission's decision on the investigation report) and CIAA Regulation 2059's rule 12 (case-by-case deadlines) govern this second layer's internal workflow.",
+            )}
           />
           <Statute
             cite="CIAA Act 2048, s.19(12)–(13)"
             nepali="यस ऐनबमोजिम अनुसन्धान र तहकिकात गर्दै जाँदा सङ्कलित प्रमाणका आधारमा आरोप प्रमाणित हुन नसक्ने भएमा आयोगले तत्सम्बन्धी उजुरीलाई कारण सहितको पर्चा खडा गरी तामेलीमा राख्न सक्नेछ। तर पछि कुनै नयाँ प्रमाण फेला परेमा त्यस्तो उजुरीका सम्बन्धमा पुनः अनुसन्धान र तहकिकातको कारबाही अगाडि बढाउन यस दफाले कुनै बाधा पुर्‍याएको मानिने छैन।"
-            english="This is the statutory basis for Tameli, usable at EITHER layer: if the evidence gathered does not establish the alleged offence, the Commission may close the complaint by a written, reasoned order — but new evidence can reopen it at any time. Subsection (13) requires the Commission to notify both the accused official and the complainant of a Tameli decision."
+            english={t(
+              "research.corruption.legal.s19Tameli",
+              "This is the statutory basis for Tameli, usable at EITHER layer: if the evidence gathered does not establish the alleged offence, the Commission may close the complaint by a written, reasoned order — but new evidence can reopen it at any time. Subsection (13) requires the Commission to notify both the accused official and the complainant of a Tameli decision.",
+            )}
           />
           <Statute
             cite="CIAA Procedure 2078 (कार्यविधि), §21(3)(ख), §22(3)(छ), §25(ग)"
-            english="The Commission's own internal workflow implements the Act's two layers at three points: a consolidated Tameli recommendation during the preliminary-inquiry layer's initial screening (§21(3)(ख)), a reasoned Tameli submission if the preliminary inquiry itself finds no corruption (§22(3)(छ)), and a Tameli order after the detailed-investigation layer's report (§25(ग), which also requires notice within seven days). This कार्यविधि is the Commission's own internal procedure under its rule-making power — its own §1(3) states it binds the Commission internally and is not a matter courts will adjudicate; it is not Gazette-published subordinate legislation."
+            english={t(
+              "research.corruption.legal.procedureThreePoints",
+              "The Commission's own internal workflow implements the Act's two layers at three points: a consolidated Tameli recommendation during the preliminary-inquiry layer's initial screening (§21(3)(ख)), a reasoned Tameli submission if the preliminary inquiry itself finds no corruption (§22(3)(छ)), and a Tameli order after the detailed-investigation layer's report (§25(ग), which also requires notice within seven days). This कार्यविधि is the Commission's own internal procedure under its rule-making power — its own §1(3) states it binds the Commission internally and is not a matter courts will adjudicate; it is not Gazette-published subordinate legislation.",
+            )}
           />
           <p className="text-foreground/75">
             {t(

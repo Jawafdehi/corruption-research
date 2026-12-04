@@ -255,12 +255,26 @@ export default function Prosecution() {
           <Statute
             cite="Prevention of Corruption Act 2059, s.3"
             nepali="राष्ट्रसेवक वा राष्ट्रसेवक हुन लागेको कुनै व्यक्तिले आफ्नो ओहदाको वा सोसम्बन्धी कुनै काम गर्न वा गरिदिएबापत, नगर्न वा नगरिदिएबापत ... कुनै किसिमको रकम, जायजेथा वा अरु कुनै फाइदा लिएमा वा लिन मञ्जुर गरेमा वा लिन खोजेमा वा त्यस्तो रकम, जायजेथा वा फाइदा दिने वा दिलाउने वा दिन वा दिलाउन मञ्जुर गर्ने वा दिने प्रयत्न गर्नेलाई देहायबमोजिम सजाय हुनेछ।"
-            english="The core bribery offence (रिसवत/घुस): a civil servant who takes, agrees to take, or solicits money, property or any benefit for doing or not doing an official act — and whoever offers or gives one — is punished on a sliding scale of fine and imprisonment that rises with the sum, from short terms up to 10–14 years for amounts over Rs 100 million."
+            english={t(
+              "research.corruption.legal.s3Bribery",
+              "The core bribery offence (रिसवत/घुस): a civil servant who takes, agrees to take, or solicits money, property or any benefit for doing or not doing an official act — and whoever offers or gives one — is punished on a sliding scale of fine and imprisonment that rises with the sum, from short terms up to 10–14 years for amounts over Rs 100 million.",
+            )}
           />
           <Statute
-            cite="Prevention of Corruption Act 2059, s.17"
+            cite="Prevention of Corruption Act 2059, original s.17 (in force until the 2081 amendment)"
             nepali="कुनै राष्ट्रसेवकले आफ्नो ओहदाको वा सो सम्बन्धी कर्तव्य पालन गर्दा नेपाल सरकार वा सार्वजनिक संस्थाको सम्पत्तिको लापरबाही वा बदनियत गरी हिनामिना, हानि नोक्सानी वा दुरूपयोग गरे गराएमा वा मासेमा वा निजी प्रयोगमा लगाएमा निजलाई कसुरको मात्रा अनुसार दफा ३ बमोजिमको सजाय हुनेछ र त्यसरी हिनामिना, हानि नोक्सानी वा दुरूपयोग गरेको वा मासेको वा मास्न दिएको सम्पत्ति पनि निजबाट असूल उपर गरिनेछ।"
-            english="The offence behind हानिनोक्सानी (loss/damage to public property): a civil servant who negligently or in bad faith misappropriates, damages, misuses or diverts government or public-body property to private use is punished on the same scale as bribery, and the amount is additionally recovered from them."
+            english={t(
+              "research.corruption.legal.s17Original",
+              "The offence behind हानिनोक्सानी (loss/damage to public property), as it read before the 2081 (2024) amendment replaced it: a civil servant who negligently OR in bad faith misappropriates, damages, misuses or diverts government or public-body property to private use is punished on the same scale as bribery, and the amount is additionally recovered from them. Negligence alone was enough under this version.",
+            )}
+          />
+          <Statute
+            cite="Prevention of Corruption Act 2059, s.17 (as replaced by the Prevention of Corruption (First Amendment) Act, 2081, s.8)"
+            nepali="सम्पत्तिको हिनामिना वा दुरुपयोग गर्नेलाई सजाय: कुनै राष्ट्रसेवकले आफ्नो जिम्मामा रहेको सार्वजनिक, सरकारी वा कसैको निजी सम्पत्ति बदनियतपूर्वक आफू वा अन्य कुनै व्यक्ति वा निकायलाई लाभ हुने गरी हिनामिना वा दुरुपयोग गरेमा वा मासेमा वा रूपान्तरण वा हस्तान्तरण गरेमा निज र निजसँग मिली कसूर गर्ने अन्य व्यक्तिबाट त्यस्तो सम्पत्ति वा सोको बिगो असुल उपर गरी कसूरको मात्रा अनुसार दफा ३ बमोजिम सजाय हुनेछ।"
+            english={t(
+              "research.corruption.legal.s17Amended",
+              "The current s.17, in force since the 2081 amendment, is narrower and broader in different ways than the version above: narrower because negligence is no longer enough — it now requires बदनियतपूर्वक (bad faith) misappropriation, misuse, destruction, conversion or transfer of property, for the benefit of oneself or another; broader because it now reaches a राष्ट्रसेवक's handling of PRIVATE property in their custody as well as public/government property, not just public-body property, and it extends recovery to any co-offender who conspired in it, not only the official themself.",
+            )}
           />
           <p className="text-foreground/75">
             {t(
