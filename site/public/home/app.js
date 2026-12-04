@@ -44,7 +44,7 @@
   };
 
   const C = {
-    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौं उजुरी दर्ता हुन्छन्। तीमध्ये कति उजुरीमा अन्ततः कोही दोषी ठहरिन्छ, र त्यो फैसला सर्वोच्च अदालतमा पनि टिक्छ?" },
+    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौँ उजुरी दर्ता हुन्छन्। अनुसन्धान र अदालतको फैसलापछि तीमध्ये कतिमा दोषी ठहरिन्छन्?" },
     sub: { en: "We follow the seven steps of a corruption case and show where the pipeline leaks.", ne: "हामी भ्रष्टाचारको मुद्दाका सात चरण पछ्याउँछौं, र यो प्रक्रिया कहाँ कहाँ चुहिन्छ भन्ने देखाउँछौं।" },
     cue: { en: "Scroll down", ne: "तल स्क्रोल गर्नुहोस्" },
     // The main message in one sentence, from the funnel's data; then the period of the court data.
