@@ -45,7 +45,7 @@ const L = {
     investigated: { en: "sent for full investigation", ne: "विस्तृत अनुसन्धानमा पठाइएका" },
     charged: { en: "cases filed in court", ne: "अदालतमा दायर मुद्दा" },
     special: { en: "cases with a conviction", ne: "कसुर ठहर भएका मुद्दा" },
-    supreme: { en: "convictions that stand", ne: "कायम रहने कसुर ठहर" },
+    supreme: { en: "convictions that stand", ne: "अन्तिम फैसलामा कसुर ठहर कायम" },
   },
   // The end figure sits alone in the centre, so it still reads when a feed crops the card to a square.
   end: { en: "of complaints end in a conviction that stands after the Supreme Court", ne: "उजुरीमा मात्र सर्वोच्च अदालतपछि पनि कसुर ठहर कायम रहन्छ।" },
@@ -186,7 +186,7 @@ const cards = [
   { file: "home.png", html: homeCard(false), path: "/", title: `${L.title.en} · Jawafdehi Initiative`, description: homeDesc,
     alt: `Jawafdehi Initiative, “Where accountability leaks”: a funnel from ${N(S[0].count)} complaints to the CIAA in ${V.fy} down to about ${N(stands.count)} convictions that stand, ${F.end.pct.en}.` },
   { file: "home-ne.png", html: homeCard(true), path: null, lang: "ne", title: `${L.title.ne} · जवाफदेही इनिशिएटिभ`, description: fill(tpl("आ.व. {fy} मा अख्तियारमा दर्ता भएका {complaints} उजुरीमध्ये"), true),
-    alt: `जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: ${dev(V.fy)} मा अख्तियारमा परेका ${N(S[0].count, 1)} उजुरीदेखि करिब ${N(stands.count, 1)} कायम रहने कसुर ठहरसम्मको फनेल, ${dev(F.end.pct.en)}।` },
+    alt: `जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: ${dev(V.fy)} मा अख्तियारमा परेका ${N(S[0].count, 1)} उजुरीदेखि सर्वोच्च अदालतमा कसुर ठहर कायम रहने करिब ${N(stands.count, 1)} सम्मको फनेल, ${dev(F.end.pct.en)}।` },
   ...PAGES.map((p) => ({ file: p.path.slice(1) + ".png", html: pageCard(p), path: p.path,
     title: `${p.section[0]} · ${L.title.en} · Jawafdehi Initiative`, description: p.line,
     alt: `Jawafdehi Initiative, “${L.title.en}”, ${p.section[0]}: ${p.title}.${p.fig ? " " + p.line : ""}` })),

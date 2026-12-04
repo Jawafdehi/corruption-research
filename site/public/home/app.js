@@ -44,7 +44,7 @@
   };
 
   const C = {
-    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौं उजुरी दर्ता हुन्छन्। तीमध्ये कति उजुरीमा अन्तिम फैसलासम्म पनि सजाय कायम रहन्छ?" },
+    q: { en: "Every year, thousands of corruption complaints are filed with the CIAA. How many end in a conviction that stands?", ne: "हरेक वर्ष अख्तियारमा भ्रष्टाचारका हजारौं उजुरी दर्ता हुन्छन्। तीमध्ये कति उजुरीमा सर्वोच्च अदालतसम्म पुग्दा पनि कसुर ठहर कायम रहन्छ?" },
     sub: { en: "We follow the seven steps of a corruption case and show where the pipeline leaks.", ne: "हामी भ्रष्टाचारको मुद्दाका सात चरण पछ्याउँछौं, र यो प्रक्रिया कहाँ कहाँ चुहिन्छ भन्ने देखाउँछौं।" },
     cue: { en: "Scroll down", ne: "तल स्क्रोल गर्नुहोस्" },
     // The main message in one sentence, from the funnel's data; then the period of the court data.
@@ -67,14 +67,14 @@
     endEyebrow: { en: "Where it ends", ne: "अन्त्यमा" },
     estLine: { en: "An estimate: each stage's rate applied in turn to one year's complaints, not one group of complaints followed to the end.", ne: "अनुमान: एक वर्षका उजुरीमा हरेक चरणको दर क्रमशः लागू गरेर निकालिएको, उजुरीको एउटै समूहलाई अन्त्यसम्म पछ्याएर होइन।" },
     squares: { en: "The squares show the {complaints} complaints of {fy} in proportion. Tap or point at a square to see where it dropped out.", ne: "वर्गहरूले {fy} का {complaints} उजुरीलाई अनुपातमा देखाउँछन्। कुन चरणमा छुट्यो भनेर हेर्न कुनै वर्गमा थिच्नुहोस्।" },
-    stands: { en: "End in a conviction that stands", ne: "अन्तिमसम्म कसुर ठहर कायम रहने" },
+    stands: { en: "End in a conviction that stands", ne: "सर्वोच्च अदालतसम्म कसुर ठहर कायम" },
     // Where the year's complaints drop out (F.split, from the funnel's chain): real counts.
     split: {
       never: { en: "Never sent for full investigation", ne: "विस्तृत अनुसन्धानमा नपठाइएका" },
       noCase: { en: "Sent for full investigation, but no case filed", ne: "विस्तृत अनुसन्धानमा पठाइए, तर मुद्दा दायर भएन" },
       trial: { en: "Lost at the Special Court trial: every defendant acquitted", ne: "विशेष अदालतमा सबै प्रतिवादीले सफाइ पाएका" },
       overturned: { en: "Conviction overturned on appeal", ne: "पुनरावेदनमा कसुर ठहर उल्टिएका" },
-      stands: { en: "Conviction that stands", ne: "कायम रहने कसुर ठहर" },
+      stands: { en: "Conviction that stands", ne: "अन्तिम फैसलामा कसुर ठहर कायम" },
     },
     tipOf: { en: "{n} of {complaints} complaints", ne: "{complaints} उजुरीमध्ये {n}" },
     replay: { en: "Play again", ne: "फेरि हेर्नुहोस्" },
