@@ -229,8 +229,8 @@
         },
         {
           "key": "noLink",
-          "headline": "The public cannot follow a case from trial to appeal",
-          "explain": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial.",
+          "headline": "The public cannot follow a corruption case from the Special Court to appeal",
+          "explain": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial. Ordinary cases are different: since FY 2078 a Supreme Court appeal from a district or High Court carries the earlier court's registration number (र.नं.), so it can be traced. A Special Court appeal always gets a new number.",
           "figures": {
             "unlinked": "726",
             "all": "4,430"

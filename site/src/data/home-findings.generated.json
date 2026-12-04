@@ -190,12 +190,12 @@
   },
   "noLink": {
    "headline": {
-    "en": "The public cannot follow a case from trial to appeal",
-    "ne": "सर्वसाधारणले कुनै मुद्दालाई विशेष अदालतदेखि पुनरावेदनसम्म पछ्याउन सक्दैनन्।"
+    "en": "The public cannot follow a corruption case from the Special Court to appeal",
+    "ne": "भ्रष्टाचार मुद्दा विशेष अदालतबाट पुनरावेदनमा पुगेपछि सर्वसाधारणले त्यसलाई पछ्याउन सक्दैनन्।"
    },
    "explain": {
-    "en": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; 726 of 4,430 appeals still could not be linked to any trial.",
-    "ne": "कुन पुनरावेदन विशेष अदालतको कुन मुद्दाबाट आएको हो भन्ने कुरा अदालतको कुनै पनि सार्वजनिक अभिलेखमा हुँदैन। हामीले फैसला, अख्तियारको मुद्दा दर्ता अभिलेख र नामका आधारमा यी सम्बन्ध हातैले पुनः जोड्यौं; तैपनि ४,४३० मध्ये ७२६ पुनरावेदन कुनै पनि मुद्दासँग जोड्न सकिएन।"
+    "en": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; 726 of 4,430 appeals still could not be linked to any trial. Ordinary cases are different: since FY 2078 a Supreme Court appeal from a district or High Court carries the earlier court's registration number (र.नं.), so it can be traced. A Special Court appeal always gets a new number.",
+    "ne": "कुन पुनरावेदन विशेष अदालतको कुन मुद्दाबाट आएको हो भन्ने कुरा अदालतको कुनै पनि सार्वजनिक अभिलेखमा हुँदैन। हामीले फैसला, अख्तियारको मुद्दा दर्ता अभिलेख र नामका आधारमा यी सम्बन्ध हातैले पुनः जोड्यौं; तैपनि ४,४३० मध्ये ७२६ पुनरावेदन कुनै पनि मुद्दासँग जोड्न सकिएन। साधारण मुद्दामा भने यस्तो हुँदैन: आर्थिक वर्ष २०७८ देखि जिल्ला वा उच्च अदालतबाट सर्वोच्चमा पुगेको पुनरावेदनले अघिल्लो अदालतकै दर्ता नम्बर (र.नं.) बोक्छ, त्यसैले पछ्याउन सकिन्छ। विशेष अदालतको पुनरावेदनले भने सधैं नयाँ नम्बर पाउँछ।"
    },
    "caveat": null
   },
