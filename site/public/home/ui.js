@@ -9,7 +9,16 @@
   const params = new URLSearchParams(location.search);
   const pick = (v, ok, d) => (ok.includes(v) ? v : d);
   let lang = pick(params.get("lang") || localStorage.getItem("jw-lang"), ["en", "ne"], "en");
-  let view = pick(params.get("view") || localStorage.getItem("jw7-view"), ["funnel", "pipe"], "funnel");
+  // Each source is validated on its own: an invalid ?view= must not hide a saved choice.
+  let view = pick(
+    params.get("view"),
+    ["funnel", "pipe"],
+    pick(localStorage.getItem("jw7-view"), ["funnel", "pipe"], null) ||
+    // Mobile default: Pipeline, not Funnel (damo, 2026-12-03). Same 599px breakpoint
+    // app.js already uses for its own NARROW check. Only the no-saved-choice case is
+    // affected -- an explicit ?view= or a previously saved jw7-view always wins.
+    (matchMedia("(max-width: 599px)").matches ? "pipe" : "funnel"),
+  );
   const renderers = [];
   // Closing the drawer goes back one history entry; the browser must not restore an old
   // scroll position when it does (Firefox jumped to the top).
