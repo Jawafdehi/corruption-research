@@ -411,7 +411,7 @@ only the 35th report publishes the table in a form that parses, so there is no s
 | **Stage** | Court outcomes |
 | **Where** | Court outcomes tab, after the per-justice chart |
 | **Confidence** | Established as a gap — the measurement itself is **not currently possible** |
-| **Gap type** | **B.** The block is in this project's own published data: `dataset/appeals.csv` is an aggregate, and the rebuilt per-appeal links (entry 8) have not yet been joined to benches. Whether the court's public record carries the trial number on each appeal has not been checked at source, so this is not labelled A. |
+| **Gap type** | **B.** The block is in this project's own published data: `dataset/appeals.csv` is an aggregate, and the rebuilt per-appeal links (entry 8) have not yet been joined to benches. *Checked 2026-12-19 (A):* the saved Supreme Court case pages (`work/2026-11-01-research/appeal-linking/sc_detail/`) of the 1,567 appeals by convicted people with a firm trial link carry the trial number on none of them, in Latin or Devanagari digits. This is the figure quoted in the Appeals-page gap "The public can't track appeals filed by convicted people"; it is a check on saved pages, not a count generated from `dataset/`. |
 
 **The better question.** Comparing Special Court justices by their own conviction and
 acquittal rates is weak: a bench hearing mostly documentary fake-certificate cases

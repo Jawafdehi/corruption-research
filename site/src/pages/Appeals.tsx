@@ -723,13 +723,13 @@ export default function Appeals() {
           )}
           shows={t(
             "research.corruption.gap.traceShows",
-            "People found guilty can appeal to the Supreme Court, and many do. But the Supreme Court website does not say which case an appeal comes from. We checked {{checked}} appeals that we could match to their case. Not one shows the original case number.",
+            "People found guilty can appeal to the Supreme Court, and many do. But the Supreme Court's case page for an appeal does not say which case it comes from. We checked {{checked}} appeals that we could match to their case. Not one shows the original case number.",
             { checked: n(1567) },
           )}
         >
           {t(
             "research.corruption.gap.traceBody",
-            "Each person appeals separately, so one case can turn into dozens of appeals. One forest case (069-CR-0025) has 85. The CIAA lists its own appeals, but nobody lists the appeals filed by convicted people. For example, appeal 079-CR-0158 overturned the conviction in case 077-CR-0078 in March 2026, but the appeal's page never mentions 077-CR-0078. We only found the link by reading the full judgment.",
+            "Each person appeals separately, so one case can turn into dozens of appeals. One forest case (069-CR-0025) has 87. The CIAA lists its own appeals, but nobody lists the appeals filed by convicted people. For example, appeal 079-CR-0158 overturned the conviction in case 077-CR-0078 in March 2026, but the appeal's page never mentions 077-CR-0078. We only found the link by reading the full judgment.",
           )}
           <p>
             {t(
