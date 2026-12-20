@@ -706,6 +706,39 @@ export default function Appeals() {
           </p>
         </GapCallout>
 
+        {/* Checked 2026-12-19 on the saved Supreme Court case pages
+            (work/2026-11-01-research/appeal-linking/sc_detail): 1,567 appeals by
+            convicted people with a firm trial link; the trial number is on none. */}
+        <GapCallout
+          label={t("research.corruption.gap.dLabel", "Accountability gap · Appeals")}
+          title={t(
+            "research.corruption.gap.traceTitle",
+            "You can't tell which case a convicted person's appeal belongs to",
+          )}
+          showsLabel={t("research.corruption.gap.shows", "What the record shows")}
+          questionLabel={t("research.corruption.gap.open", "The open question")}
+          question={t(
+            "research.corruption.gap.traceQuestion",
+            "Did the Supreme Court uphold this corruption conviction, or overturn it?",
+          )}
+          shows={t(
+            "research.corruption.gap.traceShows",
+            "People found guilty can appeal to the Supreme Court, and many do. But the Supreme Court website does not say which case an appeal comes from. We checked {{checked}} appeals that we could match to their case. Not one shows the original case number.",
+            { checked: n(1567) },
+          )}
+        >
+          {t(
+            "research.corruption.gap.traceBody",
+            "Each person appeals separately, so one case can turn into dozens of appeals. One forest case (069-CR-0025) has 85. The CIAA lists its own appeals, but nobody lists the appeals filed by convicted people. For example, appeal 079-CR-0158 overturned the conviction in case 077-CR-0078 in March 2026, but the appeal's page never mentions 077-CR-0078. We only found the link by reading the full judgment.",
+          )}
+          <p>
+            {t(
+              "research.corruption.gap.traceNeeded",
+              "Every appeal page should show the original case number.",
+            )}
+          </p>
+        </GapCallout>
+
         <div id="recovery-gap" className="scroll-mt-6">
           <GapCallout
             label={t(
