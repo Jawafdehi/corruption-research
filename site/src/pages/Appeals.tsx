@@ -713,7 +713,7 @@ export default function Appeals() {
           label={t("research.corruption.gap.dLabel", "Accountability gap · Appeals")}
           title={t(
             "research.corruption.gap.traceTitle",
-            "You can't tell which case a convicted person's appeal belongs to",
+            "The public can't track appeals filed by convicted people",
           )}
           showsLabel={t("research.corruption.gap.shows", "What the record shows")}
           questionLabel={t("research.corruption.gap.open", "The open question")}
