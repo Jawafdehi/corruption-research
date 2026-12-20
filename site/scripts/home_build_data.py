@@ -431,7 +431,7 @@ def build_funnel():
          "Special Court", "विशेष अदालत",
          "cases end with at least one person convicted", "मुद्दामा कम्तीमा एक जना दोषी ठहर",
          "{{convRate}} of decided CIAA cases ({{lrConv}} of {{lrDec}}) end with a conviction.", "फैसला भएका अख्तियारका मुद्दामध्ये {{convRate}} ({{lrDec}} मध्ये {{lrConv}}) मा ठहर हुन्छ।"),
-        ("supreme", "supreme", c4, True, ["notAppealed", "noLink", "oneWay", "whyLost", "duration", "hearings", "neverListed", "arson"],
+        ("supreme", "supreme", c4, True, ["notAppealed", "oneWay", "whyLost", "duration", "hearings", "neverListed", "arson", "noLink"],
          "Supreme Court", "सर्वोच्च अदालत",
          "convictions still stand after appeal", "ठहर पुनरावेदनपछि पनि कायम",
          "When the convicted person appeals, the conviction stands in {{standRate}} ({{apStand}} of {{apDec}}).", "दोषीले पुनरावेदन गर्दा {{standRate}} ({{apDec}} मध्ये {{apStand}}) मा ठहर कायम रहन्छ।"),

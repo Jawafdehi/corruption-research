@@ -1,0 +1,66 @@
+name: Preview dashboard
+
+# Uploads each PR's build as a Cloudflare Worker *version* with a preview alias
+# (pr-<number>). `versions upload` never deploys: research.jawafdehi.org keeps
+# serving the production version. Same build as deploy.yml, minus analytics and
+# with the "draft for review" line on.
+
+on:
+  pull_request:
+    paths:
+      - "dataset/**"
+      - "ciaa-vs-register/data/**"
+      - "corpus_data.py"
+      - "gen_site_data.py"
+      - "site/**"
+      - ".github/workflows/preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Fork PRs get no secrets, so they cannot upload.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+      - run: pip install -r site/requirements.txt
+      - run: python gen_site_data.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - working-directory: site
+        run: npm ci
+      - working-directory: site
+        env:
+          VITE_JW_NE_REVIEWED: "1"
+        run: npm run build
+
+      - name: Upload preview version
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler versions upload --preview-alias "pr-${{ github.event.pull_request.number }}" | tee upload.log
+          url=$(grep -oE 'https://pr-[^ ]+\.workers\.dev' upload.log | head -1)
+          test -n "$url" || { echo "no preview URL in wrangler output" >&2; exit 1; }
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"

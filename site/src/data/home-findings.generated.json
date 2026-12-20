@@ -80,20 +80,6 @@
     "ne": "मुद्दा गनिएको हो, व्यक्ति होइन। वर्ष नेपाली आर्थिक वर्ष हुन्। बिगो फैसलाबाट पढिएको न्यूनतम रकम हो।"
    }
   },
-  "whoConvicted": {
-   "headline": {
-    "en": "The public cannot see which defendants were convicted and which were cleared",
-    "ne": "सर्वसाधारणले कुन प्रतिवादी कसुरदार ठहरिए र कसले सफाइ पाए भन्ने हेर्न सक्दैनन्।"
-   },
-   "explain": {
-    "en": "For CIAA cases filed from 2069/70 to 2082/83 and decided by 8 October 2026, the court's case page on its website gives one outcome for the whole case. When a case is “partly upheld”, it does not say who was convicted. That is only in the full judgment, on a separate page, and some judgments are never uploaded. This affects 3,038 of the 8,846 defendant records (about 1 in 3). A person charged in two cases counts twice.",
-    "ne": "२०६९/७० देखि २०८२/८३ सम्म दायर भई २०८३ असोज २२ सम्म फैसला भएका अख्तियारका मुद्दाको हकमा, अदालतको वेबसाइटको मुद्दा विवरण पानाले पूरै मुद्दाको एउटै नतिजा देखाउँछ। मुद्दा “आंशिक ठहर” भएमा कुन प्रतिवादीलाई कसुर ठहर भयो भन्ने त्यहाँ खुल्दैन। त्यो कुरा छुट्टै पानामा रहने पूर्ण फैसलामा मात्र हुन्छ, र कतिपय फैसला कहिल्यै अपलोड नै गरिँदैनन्। यसले ८,८४६ प्रतिवादी अभिलेखमध्ये ३,०३८ (करिब ३ मा १) लाई असर गर्छ। दुई मुद्दामा प्रतिवादी बनाइएको व्यक्ति दुई पटक गनिएको छ।"
-   },
-   "caveat": {
-    "en": "Counts defendant entries in the court record, not identified people.",
-    "ne": "अदालतको अभिलेखमा प्रतिवादीका प्रविष्टि गनिएको हो, पहिचान भएका व्यक्ति होइन।"
-   }
-  },
   "whyAcquitted": {
    "headline": {
     "en": "When the court acquits, it usually says the charge was not proved, or was not a crime; it sometimes says the CIAA charged selectively",
@@ -106,6 +92,20 @@
    "caveat": {
     "en": "These readings of court judgments were made with AI software and have not yet been checked by a lawyer. They may contain errors; the judgment itself is the authority. A sample: 42 judgments drawn, 31 could be used. Not a national rate.",
     "ne": "अदालतका फैसलाको यो पढाइ एआई सफ्टवेयरको सहायताले गरिएको हो; कानुन व्यवसायीले अझै जाँच गरेका छैनन्। यसमा त्रुटि हुन सक्छ; आधिकारिक कुरा फैसला आफैं हो। नमुना: ४२ फैसला लिइयो, ३१ प्रयोग गर्न सकियो। राष्ट्रिय दर होइन।"
+   }
+  },
+  "whoConvicted": {
+   "headline": {
+    "en": "The public cannot see which defendants were convicted and which were cleared",
+    "ne": "सर्वसाधारणले कुन प्रतिवादी कसुरदार ठहरिए र कसले सफाइ पाए भन्ने हेर्न सक्दैनन्।"
+   },
+   "explain": {
+    "en": "For CIAA cases filed from 2069/70 to 2082/83 and decided by 8 October 2026, the court's case page on its website gives one outcome for the whole case. When a case is “partly upheld”, it does not say who was convicted. That is only in the full judgment, on a separate page, and some judgments are never uploaded. This affects 3,038 of the 8,846 defendant records (about 1 in 3). A person charged in two cases counts twice.",
+    "ne": "२०६९/७० देखि २०८२/८३ सम्म दायर भई २०८३ असोज २२ सम्म फैसला भएका अख्तियारका मुद्दाको हकमा, अदालतको वेबसाइटको मुद्दा विवरण पानाले पूरै मुद्दाको एउटै नतिजा देखाउँछ। मुद्दा “आंशिक ठहर” भएमा कुन प्रतिवादीलाई कसुर ठहर भयो भन्ने त्यहाँ खुल्दैन। त्यो कुरा छुट्टै पानामा रहने पूर्ण फैसलामा मात्र हुन्छ, र कतिपय फैसला कहिल्यै अपलोड नै गरिँदैनन्। यसले ८,८४६ प्रतिवादी अभिलेखमध्ये ३,०३८ (करिब ३ मा १) लाई असर गर्छ। दुई मुद्दामा प्रतिवादी बनाइएको व्यक्ति दुई पटक गनिएको छ।"
+   },
+   "caveat": {
+    "en": "Counts defendant entries in the court record, not identified people.",
+    "ne": "अदालतको अभिलेखमा प्रतिवादीका प्रविष्टि गनिएको हो, पहिचान भएका व्यक्ति होइन।"
    }
   },
   "oneWay": {

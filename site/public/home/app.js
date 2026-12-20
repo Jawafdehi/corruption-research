@@ -161,7 +161,7 @@
   // The report's ranking of the leaks (report/02-ranked-leaks.md: size × how sure we are).
   // Each finding takes the rank of the ranked leak it supports; findings the ranking does not
   // cover come last. The same order runs inside each stage and in "All the leaks".
-  const RANK = { afterInvestigation: 1, oneWay: 2, whyLost: 2, notAppealed: 3, duration: 4, hearings: 4, neverListed: 4, shelved: 5, recovery: 6, whoConvicted: 7, lossRate: 8, whyAcquitted: 8 };
+  const RANK = { afterInvestigation: 1, oneWay: 2, whyLost: 2, notAppealed: 3, duration: 4, hearings: 4, neverListed: 4, shelved: 5, recovery: 6, lossRate: 8, whyAcquitted: 8, whoConvicted: 9 };
   const rankOf = (k) => RANK[k] || 99;
   const byRank = (a, b) => rankOf(a) - rankOf(b) || JW.findings.findIndex((f) => f.key === a) - JW.findings.findIndex((f) => f.key === b);
   // Tier 1: the leading finding of ranks 1–5; tier 2: the rest of the ranking; tier 3: not ranked.

@@ -380,64 +380,6 @@ window.JW = {
    }
   },
   {
-   "key": "whoConvicted",
-   "stage": "trial",
-   "inst": "special",
-   "gap": "A→B",
-   "headline": {
-    "en": "The public cannot see which defendants were convicted and which were cleared",
-    "ne": "कुन प्रतिवादी दोषी ठहरिए र कुन सफाइ पाए, जनताले हेर्न सक्दैनन्"
-   },
-   "short": {
-    "en": "For 3,038 of 8,846 people prosecuted (1 in 3), the court's public page gives one outcome for the whole case.",
-    "ne": "८,८४६ मध्ये ३,०३८ अभियुक्त (३ मा १) को हकमा अदालतको सार्वजनिक पानाले पूरै मुद्दाको एउटै नतिजा देखाउँछ।"
-   },
-   "big": {
-    "value": {
-     "en": "3,038",
-     "ne": "३,०३८"
-    },
-    "unit": {
-     "en": "",
-     "ne": ""
-    },
-    "label": {
-     "en": "of 8,846 people prosecuted are in cases where the public page does not say who was convicted",
-     "ne": "जना (८,८४६ अभियुक्तमध्ये) यस्ता मुद्दामा छन् जहाँ सार्वजनिक पानाले को दोषी ठहरियो भन्दैन"
-    }
-   },
-   "viz": {
-    "type": "waffle",
-    "parts": [
-     {
-      "v": 3038,
-      "tone": "leak",
-      "en": "Outcome per person not shown",
-      "ne": "व्यक्तिगत फैसला नदेखिने"
-     },
-     {
-      "v": 5808,
-      "tone": "mute",
-      "en": "Outcome clear from the case",
-      "ne": "मुद्दाबाटै फैसला स्पष्ट"
-     }
-    ],
-    "total": 8846,
-    "check": [
-     "people",
-     "all"
-    ]
-   },
-   "explain": "The court's public case page gives one outcome for the whole case. When a case is \"partly upheld\", it does not say who was convicted. That is only in the full judgment, on a separate page, and some judgments are never uploaded. This affects 3,038 of the 8,846 defendant records (about 1 in 3).",
-   "caveat": "Counted as defendant entries in the court record, not identified people.",
-   "source": "synthesis/ENTRY2_REFRAMED.md (inventory entry 2); court pages checked 2026-11-07",
-   "href": "https://research.jawafdehi.org/report#trial",
-   "tag": {
-    "en": "Who was convicted is not shown",
-    "ne": "को दोषी ठहरियो, देखाइँदैन"
-   }
-  },
-  {
    "key": "whyAcquitted",
    "stage": "trial",
    "inst": "special",
@@ -508,6 +450,64 @@ window.JW = {
    "tag": {
     "en": "Evidence did not prove the charge",
     "ne": "प्रमाणले अभियोग पुष्टि गरेन"
+   }
+  },
+  {
+   "key": "whoConvicted",
+   "stage": "trial",
+   "inst": "special",
+   "gap": "A→B",
+   "headline": {
+    "en": "The public cannot see which defendants were convicted and which were cleared",
+    "ne": "कुन प्रतिवादी दोषी ठहरिए र कुन सफाइ पाए, जनताले हेर्न सक्दैनन्"
+   },
+   "short": {
+    "en": "For 3,038 of 8,846 people prosecuted (1 in 3), the court's public page gives one outcome for the whole case.",
+    "ne": "८,८४६ मध्ये ३,०३८ अभियुक्त (३ मा १) को हकमा अदालतको सार्वजनिक पानाले पूरै मुद्दाको एउटै नतिजा देखाउँछ।"
+   },
+   "big": {
+    "value": {
+     "en": "3,038",
+     "ne": "३,०३८"
+    },
+    "unit": {
+     "en": "",
+     "ne": ""
+    },
+    "label": {
+     "en": "of 8,846 people prosecuted are in cases where the public page does not say who was convicted",
+     "ne": "जना (८,८४६ अभियुक्तमध्ये) यस्ता मुद्दामा छन् जहाँ सार्वजनिक पानाले को दोषी ठहरियो भन्दैन"
+    }
+   },
+   "viz": {
+    "type": "waffle",
+    "parts": [
+     {
+      "v": 3038,
+      "tone": "leak",
+      "en": "Outcome per person not shown",
+      "ne": "व्यक्तिगत फैसला नदेखिने"
+     },
+     {
+      "v": 5808,
+      "tone": "mute",
+      "en": "Outcome clear from the case",
+      "ne": "मुद्दाबाटै फैसला स्पष्ट"
+     }
+    ],
+    "total": 8846,
+    "check": [
+     "people",
+     "all"
+    ]
+   },
+   "explain": "The court's public case page gives one outcome for the whole case. When a case is \"partly upheld\", it does not say who was convicted. That is only in the full judgment, on a separate page, and some judgments are never uploaded. This affects 3,038 of the 8,846 defendant records (about 1 in 3).",
+   "caveat": "Counted as defendant entries in the court record, not identified people.",
+   "source": "synthesis/ENTRY2_REFRAMED.md (inventory entry 2); court pages checked 2026-11-07",
+   "href": "https://research.jawafdehi.org/report#trial",
+   "tag": {
+    "en": "Who was convicted is not shown",
+    "ne": "को दोषी ठहरियो, देखाइँदैन"
    }
   },
   {
@@ -1178,13 +1178,13 @@ window.JW = {
     "est": true,
     "gaps": [
      "notAppealed",
-     "noLink",
      "oneWay",
      "whyLost",
      "duration",
      "hearings",
      "neverListed",
-     "arson"
+     "arson",
+     "noLink"
     ],
     "per10k": 19,
     "share": "0.19%",
