@@ -30,7 +30,7 @@ export default function Privacy() {
         <Body>
           {t(
             "research.corruption.privacy.stored",
-            "Three small settings, in your browser's own storage, never sent to us: your language (English or Nepali), the view you chose on the home page (funnel or pipeline), and whether you have already tapped a card, so that the hint is not shown again. Google Analytics also sets its own cookies (_ga) to tell repeat visits apart. Clearing your browser's data for this site removes them.",
+            "Three small settings, in your browser's own storage: your language (English or Nepali), the view you chose on the home page (funnel or pipeline), and whether you have already tapped a card, so that the hint is not shown again. The language, and sometimes the view, also appear in the page address (such as ?lang=en), so they are sent with it when you open a link. Google Analytics also sets its own cookies (_ga) to tell repeat visits apart. Clearing your browser's data for this site removes them.",
           )}
         </Body>
       </Block>

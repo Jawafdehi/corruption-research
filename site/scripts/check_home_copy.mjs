@@ -33,8 +33,12 @@ for (const f of JW.findings) {
 }
 
 // The no-JavaScript copy in index.html is written by hand: it must carry each finding's headline and evidence sentence.
-const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-const nojs = unesc(fs.readFileSync(path.join(SITE, "index.html"), "utf8").match(/<!--noscript-->[\s\S]*<!--\/noscript-->/)[0]);
+// Compare what a reader sees: no comments, no tags, character references decoded.
+// ponytail: only these named references; an unknown one fails the build, it never passes wrongly.
+const NAMED = { quot: '"', apos: "'", lt: "<", gt: ">", amp: "&", nbsp: "\u00a0", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", ndash: "–", mdash: "—" };
+const visible = (h) => h.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")
+  .replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (m, x, d, n) => (x || d ? String.fromCodePoint(x ? parseInt(x, 16) : Number(d)) : NAMED[n] ?? m));
+const nojs = visible(fs.readFileSync(path.join(SITE, "index.html"), "utf8").match(/<!--noscript-->[\s\S]*<!--\/noscript-->/)[0]);
 const stale = JW.findings.flatMap((f) => [f.headline, f.ev].flatMap((x) => [x.en, x.ne]).filter((s) => !nojs.includes(s)).map((s) => `${f.key}: ${s}`));
 if (stale.length) throw new Error(`index.html <noscript> is out of date. Missing:\n${stale.join("\n")}`);
 
