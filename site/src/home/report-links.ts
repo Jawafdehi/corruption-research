@@ -41,7 +41,7 @@ function render(nav: HTMLElement) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const items = SECTIONS.filter((s) => s.path !== "/").map((s) => {
     const [label, blurb] = l === "ne" ? (NE[s.key] ?? [s.label, ""]) : [s.label, s.blurb];
-    return `<li><a href="${base}${s.path}"${l === "ne" ? ' lang="ne"' : ""}><b>${esc(label)}</b>${blurb ? `<span>${esc(blurb)}</span>` : ""}</a></li>`;
+    return `<li><a href="${base}${s.path}?lang=${l}"${l === "ne" ? ' lang="ne"' : ""}><b>${esc(label)}</b>${blurb ? `<span>${esc(blurb)}</span>` : ""}</a></li>`;
   });
   nav.setAttribute("aria-label", COPY.aria[l]);
   nav.innerHTML = `<div class="in"><h2>${esc(COPY.heading[l])}</h2><ul>${items.join("")}</ul></div>`;

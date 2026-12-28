@@ -176,7 +176,7 @@
   const kindC = (k) => ` style="--gc:${KINDS.find((x) => x.keys.includes(k)).c}"`; // throws if a gap has no kind
   const rankOf = (k) => RANK[k] || 99;
   const byRank = (a, b) => rankOf(a) - rankOf(b) || JW.findings.findIndex((f) => f.key === a) - JW.findings.findIndex((f) => f.key === b);
-  // Gravity: 1 highest, 2 high, 3 medium. Our judgement, starting from the report's ranking (damo, 28 Dec: notAppealed is not a major one).
+  // Gravity: 1 highest, 2 high, 3 medium. Our judgement, starting from the report's ranking.
   const GRAVITY = { afterInvestigation: 1, oneWay: 1, duration: 1, shelved: 1,
     whyLost: 2, hearings: 2, neverListed: 2, recovery: 2, lossRate: 2, whyAcquitted: 2, whoConvicted: 2, arson: 2, decisionsFell: 2, fewerInvestigated: 2, referred: 2,
     notAppealed: 3, namesMissing: 3, tracking: 3, backlog: 3, defAppeals: 3, noLink: 3 };
@@ -237,7 +237,7 @@
     </div></section>`;
   }
 
-  /* ---------- the funnel board (damo, 27 December) ----------
+  /* ---------- the funnel board ----------
      One band per institution: the funnel on the left, what leaves at each step beside it,
      and that institution's gaps on the right. Counts come from F.board; ≈ ones are estimates. */
   const G = F.board;

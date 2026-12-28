@@ -88,8 +88,8 @@
   "fig_ne": "४.१ वर्षभन्दा बढी"
  },
  "hearings": {
-  "en": "Of the 27,855 times so far that a corruption appeal was put on the Supreme Court's hearing list, 77% ended without the bench taking it up.",
-  "ne": "अहिलेसम्म सर्वोच्च अदालतमा भ्रष्टाचार पुनरावेदनको पेशी तोकिएका २७,८५५ पटकमध्ये ७७% मा इजलासले पुनरावेदनको सुनुवाइ नै गरेन।",
+  "en": "Of the 27,855 times so far that a corruption appeal registered since 2070 BS (2013) was put on the Supreme Court's hearing list, 77% ended without the bench taking it up.",
+  "ne": "२०७० साल (सन् २०१३) यता दर्ता भएका भ्रष्टाचार पुनरावेदनको सर्वोच्च अदालतमा अहिलेसम्म पेशी तोकिएका २७,८५५ पटकमध्ये ७७% मा इजलासले पुनरावेदनको सुनुवाइ नै गरेन।",
   "fig_en": "77%",
   "fig_ne": "७७%"
  },
