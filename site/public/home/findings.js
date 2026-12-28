@@ -1858,8 +1858,8 @@ window.JW = {
      "ne": "विशेष अदालत: फैसला भएका अख्तियारका २,६४९ मुद्दामध्ये १,६१४ (६१%) मा कम्तीमा एक जना दोषी ठहरिए। सर्वोच्च अदालत: दोषीले पुनरावेदन गर्दा फैसला भएका ५६७ मध्ये ३३७ (५९%) मा ठहर कायम रह्यो। दुवै धेरै वर्षको अदालती अभिलेखबाट।"
     },
     {
-     "en": "So this shows the system's odds, not one group of complaints followed through: complaints and finished investigations in a year are different events, and the court rates come from earlier cases. Court stages count cases, not people. If every conviction that nobody appealed also stands (about 6 in 10 convictions have an appeal on record), the end figure is about 46%.",
-     "ne": "त्यसैले यसले प्रणालीको सम्भावना देखाउँछ, उजुरीको एउटै समूह अन्त्यसम्म पछ्याएको होइन: एक वर्षका उजुरी र सकिएका अनुसन्धान फरक घटना हुन्, र अदालतका दर पहिलेका मुद्दाबाट लिइएका हुन्। अदालतका चरणले मुद्दा गन्छन्, व्यक्ति होइन। पुनरावेदन नभएका सबै ठहर पनि कायम रहन्छन् भने (करिब १० मा ६ ठहरमा पुनरावेदन अभिलेखमा छ), अन्तिम अंक करिब ४६% हुन्छ।"
+     "en": "So this shows the system's odds, not one group of complaints followed through: the complaints received in a year and the cases filed that year are not the same group, and the court rates come from earlier cases. Court stages count cases, not people. If every conviction that nobody appealed also stands (about 6 in 10 convictions have an appeal on record), the end figure is about 46%.",
+     "ne": "त्यसैले यसले प्रणालीको सम्भावना देखाउँछ, उजुरीको एउटै समूह अन्त्यसम्म पछ्याएको होइन: एक वर्षका उजुरी र त्यही वर्ष दायर भएका मुद्दा एउटै समूह होइनन्, र अदालतका दर पहिलेका मुद्दाबाट लिइएका हुन्। अदालतका चरणले मुद्दा गन्छन्, व्यक्ति होइन। पुनरावेदन नभएका सबै ठहर पनि कायम रहन्छन् भने (करिब १० मा ६ ठहरमा पुनरावेदन अभिलेखमा छ), अन्तिम अंक करिब ४६% हुन्छ।"
     }
    ]
   }
