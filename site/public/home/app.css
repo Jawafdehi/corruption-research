@@ -679,3 +679,13 @@ body.tapped .card .hand { display: none !important; }
   .pfig { margin-top: 12px; } .pfig .bd-row:not(.bd-step) { grid-template-columns: minmax(0, 1fr); gap: 0; } .pfig .bd-box, .pfig .bd-box.bd-est { font-size: 19px; }
   .lk { display: grid; grid-template-columns: minmax(0, 1fr); } .lk select { width: 100%; min-height: 44px; font-size: 16px; } .lk span { padding-bottom: 0; }
 }
+/* Policy recommendations, after the list of gaps. */
+.recs { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 28px; scroll-margin-top: 90px; }
+.recs h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 12px; }
+.recs .rlede { color: var(--ink-2); max-width: 70ch; margin: 0 0 20px; font-size: 16px; }
+.recs .rmain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.recs .rc { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 18px 20px; color: var(--ink); }
+.recs .rc h3 { font-size: 20px; margin: 0 0 8px; } .recs .rc p { margin: 0 0 10px; }
+.recs .rc a { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.recs .rall { margin: 20px 0 0; }
+@media (max-width: 899px) { .recs .rmain { grid-template-columns: minmax(0, 1fr); } .recs .rc { padding: 16px; } }

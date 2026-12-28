@@ -32,6 +32,18 @@ for (const f of JW.findings) {
   if (bad.length) throw new Error(`details.js ${f.key}: not in the finding's data: ${bad.join(", ")}`);
 }
 
+// A recommendation's figures match in both languages, and come from the finding it names (or it names its source).
+for (const r of JSON.parse(fs.readFileSync(path.join(SITE, "src/data/recommendations.json"), "utf8")).flatMap((g) => g.items)) {
+  for (const x of [r.title, r.body, r.why, ...(r.points || [])].filter(Boolean)) {
+    if (nums(x.en).sort().join() !== nums(x.ne).sort().join()) throw new Error(`recommendations.json ${r.key}: figures differ between languages: ${x.en}`);
+  }
+  const f = r.gap && JW.findings.find((x) => x.key === r.gap);
+  if (r.gap && !f) throw new Error(`recommendations.json ${r.key}: no finding "${r.gap}"`);
+  const figs = nums([r.title.en, r.body?.en, r.why?.en, ...(r.points || []).map((p) => p.en)].filter(Boolean).join(" "));
+  const ok = new Set(f ? nums(f) : []), bad = r.source ? [] : figs.filter((n) => !ok.has(n));
+  if (bad.length) throw new Error(`recommendations.json ${r.key}: not in the finding's data: ${bad.join(", ")}`);
+}
+
 // The no-JavaScript copy in index.html is written by hand: it must carry each finding's headline and evidence sentence.
 // Compare what a reader sees: no comments, no tags, character references decoded.
 // ponytail: only these named references; an unknown one fails the build, it never passes wrongly.

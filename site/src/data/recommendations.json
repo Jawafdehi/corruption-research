@@ -1,0 +1,367 @@
+[
+ {
+  "key": "ciaa",
+  "title": {
+   "en": "CIAA",
+   "ne": "अख्तियार"
+  },
+  "items": [
+   {
+    "key": "tracker",
+    "home": true,
+    "gap": "tracking",
+    "title": {
+     "en": "Run an official public website that follows each case from complaint to recovery",
+     "ne": "उजुरीदेखि असुलीसम्म हरेक मुद्दा पछ्याउन मिल्ने सरकारी सार्वजनिक वेबसाइट चलाउने"
+    },
+    "body": {
+     "en": "Our demonstration site shows how this could look. It follows each case from the CIAA's press release to the Supreme Court's decision. An official site could add the complaint stage and the money recovered.",
+     "ne": "यस्तो वेबसाइट कस्तो हुन सक्छ भन्ने हाम्रो नमुना साइटमा हेर्न सकिन्छ। त्यसमा हरेक मुद्दा अख्तियारको प्रेस विज्ञप्तिदेखि सर्वोच्च अदालतको फैसलासम्म पछ्याउन मिल्छ। सरकारी वेबसाइटले उजुरीको चरण र असुल भएको रकम पनि थप्न सक्छ।"
+    },
+    "link": {
+     "href": "https://corruption-tracker.jawafdehi.org",
+     "en": "See the example: corruption-tracker.jawafdehi.org",
+     "ne": "नमुना हेर्नुहोस्: corruption-tracker.jawafdehi.org"
+    },
+    "why": {
+     "en": "The CIAA's website lets people file and look up a complaint. We found no way there to see its final outcome.",
+     "ne": "अख्तियारको वेबसाइटमा उजुरी दिन र खोज्न मिल्छ। तर उजुरीको अन्तिम नतिजा हेर्ने उपाय हामीले त्यहाँ भेटेनौँ।"
+    }
+   },
+   {
+    "key": "small",
+    "home": true,
+    "to": "/investigation",
+    "source": "decentralisation discussion draft, 18 November 2026, sections 6 and 7",
+    "title": {
+     "en": "Decentralise the CIAA's work",
+     "ne": "अख्तियारको काम विकेन्द्रीकरण गर्ने"
+    },
+    "body": {
+     "en": "Sort complaints into three levels by amount and type. The CIAA would still make the final decision to charge at every level.",
+     "ne": "रकम र प्रकृतिअनुसार उजुरी तीन तहमा बाँड्ने। मुद्दा चलाउने अन्तिम निर्णय भने सबै तहमा अख्तियारकै हुने।"
+    },
+    "points": [
+     {
+      "en": "District: simple cases up to Rs 10 lakh, handled by district teams.",
+      "ne": "जिल्ला: रू. १० लाखसम्मका सरल उजुरी। जिल्ला टोलीले हेर्ने।"
+     },
+     {
+      "en": "Province: the cases in between, handled by the CIAA's provincial offices.",
+      "ne": "प्रदेश: बीचका उजुरी। अख्तियारका प्रदेशस्थित कार्यालयले हेर्ने।"
+     },
+     {
+      "en": "Centre: Rs 1 crore and above, senior officials and complex cases.",
+      "ne": "केन्द्र: रू. १ करोड वा बढीका, उच्च पदाधिकारीका र जटिल उजुरी।"
+     },
+     {
+      "en": "Court: the Special Court could first travel to the provinces, with permanent provincial benches later.",
+      "ne": "अदालत: विशेष अदालतले पहिले प्रदेशमा घुम्ती इजलास चलाउन र पछि स्थायी प्रदेश इजलास राख्न सक्ने।"
+     }
+    ],
+    "why": {
+     "en": "Applied to 802 pending court cases, these rules put about 27% at district level and 38% at provincial level. The remaining 35% would stay at the centre. These shares are an estimate from a discussion draft by Jawafdehi's team and advisers, November 2026, not a final proposal.",
+     "ne": "विचाराधीन ८०२ मुद्दामा यो आधार लगाउँदा करिब २७% जिल्ला र ३८% प्रदेश तहमा परे। बाँकी ३५% केन्द्रमै रहने देखियो। यी अंक जवाफदेहीको टोली र सल्लाहकारले सन् २०२६ नोभेम्बरमा तयार पारेको छलफलको मस्यौदाका अनुमान हुन्, अन्तिम प्रस्ताव होइनन्।"
+    }
+   },
+   {
+    "key": "closed",
+    "home": true,
+    "gap": "shelved",
+    "title": {
+     "en": "Give a reason for every shelved complaint",
+     "ne": "तामेलीको कारण खुलाउने"
+    },
+    "body": {
+     "en": "A high number of shelved complaints does not prove wrong decisions. But without published reasons, nobody can tell.",
+     "ne": "धेरै उजुरी तामेलीमा जानुको अर्थ निर्णय गलत भयो भन्ने होइन। तर कारण प्रकाशित नभएसम्म त्यो छुट्याउन सकिँदैन।"
+    },
+    "points": [
+     {
+      "en": "Publish the number shelved for each reason every year: not enough evidence, outside the CIAA's mandate, duplicate, money already recovered.",
+      "ne": "प्रमाण नपुगेको, क्षेत्राधिकार नभएको, दोहोरिएको, रकम असुल भएको जस्ता कारणअनुसार तामेलीको संख्या हरेक वर्ष प्रकाशित गर्ने।"
+     },
+     {
+      "en": "Tell the person who complained the result and the reason.",
+      "ne": "उजुरीकर्तालाई नतिजा र कारण जानकारी दिने।"
+     },
+     {
+      "en": "Use one written standard for shelving in every CIAA office.",
+      "ne": "अख्तियारका सबै कार्यालयमा तामेलीको एउटै लिखित मापदण्ड लागू गर्ने।"
+     },
+     {
+      "en": "Publish how many shelved complaints are reopened.",
+      "ne": "तामेलीबाट फेरि खोलिएका उजुरीको संख्या प्रकाशित गर्ने।"
+     }
+    ],
+    "why": {
+     "en": "In 2082/83, 18,833 of the 32,823 complaints decided at screening (57.4%) were shelved, including those shelved with advice.",
+     "ne": "२०८२/८३ मा स्क्रिनिङमा फर्छ्यौट भएका ३२,८२३ उजुरीमध्ये १८,८३३ (५७.४%) तामेलीमा राखिए। यसमा सुझावसहितको तामेली पनि पर्छ।"
+    }
+   },
+   {
+    "key": "referred",
+    "gap": "referred",
+    "title": {
+     "en": "Say what happened to complaints sent to other bodies",
+     "ne": "अन्यत्र पठाइएका उजुरीमा के भयो भन्ने खुलाउने"
+    },
+    "body": {
+     "en": "Publish which bodies received them and what they did.",
+     "ne": "कुन निकायमा कति उजुरी गए र त्यहाँ के भयो भन्ने प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "In 2082/83 the CIAA sent 7,557 complaints to other bodies.",
+     "ne": "२०८२/८३ मा अख्तियारले ७,५५७ उजुरी अरू निकायमा पठायो।"
+    }
+   },
+   {
+    "key": "noappeal",
+    "gap": "notAppealed",
+    "title": {
+     "en": "Give a reason for not appealing",
+     "ne": "पुनरावेदन नगर्नुको कारण खुलाउने"
+    },
+    "body": {
+     "en": "When it decides not to appeal, publish the case number and a short reason.",
+     "ne": "पुनरावेदन नगर्ने निर्णय गर्दा मुद्दा नम्बर र छोटो कारण प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "For 219 of the 1,010 acquittals old enough to judge, we found no government appeal and no published reason.",
+     "ne": "पुनरावेदनको समय बितिसकेका १,०१० सफाइमध्ये २१९ मा सरकारी पुनरावेदन भेटिएन, र कारण पनि प्रकाशित छैन।"
+    }
+   },
+   {
+    "key": "charging",
+    "gap": "whyAcquitted",
+    "title": {
+     "en": "Give reasons when some people are charged and others are not",
+     "ne": "केहीलाई मात्र अभियोग लगाउँदा कारण खुलाउने"
+    },
+    "body": {
+     "en": "When people had similar roles in the same act, record in the charge sheet why some are charged and others are left out.",
+     "ne": "एउटै काममा उस्तै भूमिका भएका व्यक्तिमध्ये कसलाई किन अभियोग लगाइयो र कसलाई किन छाडियो भन्ने अभियोगपत्रमै लेख्ने।"
+    },
+    "why": {
+     "en": "In 12 judgments the Special Court cleared defendants partly because the CIAA had charged selectively.",
+     "ne": "१२ फैसलामा विशेष अदालतले प्रतिवादीलाई सफाइ दिनुको एउटा कारण अख्तियारले छानीछानी मुद्दा चलाउनु थियो।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "ag",
+  "title": {
+   "en": "Office of the Attorney General",
+   "ne": "महान्यायाधिवक्ताको कार्यालय"
+  },
+  "items": [
+   {
+    "key": "chargesheets",
+    "title": {
+     "en": "Publish corruption charge sheets in one place",
+     "ne": "भ्रष्टाचार मुद्दाका अभियोगपत्र एकै ठाउँमा प्रकाशित गर्ने"
+    },
+    "body": {
+     "en": "Put the court case number on each one, so that it can be matched to its case.",
+     "ne": "हरेकमा अदालतको मुद्दा नम्बर राख्ने, ताकि कुन मुद्दाको हो भन्ने थाहा होस्।"
+    }
+   },
+   {
+    "key": "redact",
+    "title": {
+     "en": "Remove private details before charge sheets go online",
+     "ne": "अभियोगपत्र अनलाइन राख्नुअघि निजी विवरण हटाउने"
+    },
+    "body": {
+     "en": "For example: citizenship numbers, home addresses, phone numbers and bank account numbers.",
+     "ne": "जस्तै: नागरिकता नम्बर, घरको ठेगाना, फोन नम्बर र बैंक खाता नम्बर।"
+    }
+   },
+   {
+    "key": "study",
+    "gap": "oneWay",
+    "title": {
+     "en": "Study why so few appeals against acquittals succeed",
+     "ne": "सफाइविरुद्धका पुनरावेदन किन कम सफल हुन्छन् भन्ने अध्ययन गर्ने"
+    },
+    "body": {
+     "en": "Do this together with the CIAA, and publish the result.",
+     "ne": "अख्तियारसँग मिलेर अध्ययन गर्ने र नतिजा प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "Of 420 such cases decided on appeal, the acquittal was fully overturned in 4.",
+     "ne": "पुनरावेदनमा फैसला भएका यस्ता ४२० मुद्दामध्ये ४ मा मात्र सफाइ पूरै उल्टियो।"
+    }
+   },
+   {
+    "key": "owner",
+    "gap": "lossRate",
+    "title": {
+     "en": "Make one office answer for the final result",
+     "ne": "अन्तिम नतिजाको जवाफ दिने एउटा निकाय तोक्ने"
+    },
+    "body": {
+     "en": "The CIAA and the Attorney General should publish a joint yearly review of why cases were lost. Parliament could also study whether the CIAA should have its own prosecutors.",
+     "ne": "मुद्दा किन हारियो भन्ने वार्षिक समीक्षा अख्तियार र महान्यायाधिवक्ताको कार्यालयले मिलेर प्रकाशित गर्ने। अख्तियारका आफ्नै अभियोजक हुनुपर्छ कि पर्दैन भन्ने विषय संसदले पनि अध्ययन गर्न सक्छ।"
+    },
+    "why": {
+     "en": "About 4 in 10 decided CIAA cases end with every defendant acquitted, and no review of the reasons is published.",
+     "ne": "अख्तियारका फैसला भएका १० मा करिब ४ मुद्दामा सबै प्रतिवादीले सफाइ पाउँछन्, र त्यसका कारणको समीक्षा प्रकाशित हुँदैन।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "pmo",
+  "title": {
+   "en": "Prime Minister's Office and ministries",
+   "ne": "प्रधानमन्त्री कार्यालय र मन्त्रालय"
+  },
+  "items": [
+   {
+    "key": "money",
+    "gap": "recovery",
+    "title": {
+     "en": "Publish how much money comes back",
+     "ne": "कति रकम असुल भयो भन्ने प्रकाशित गर्ने"
+    },
+    "body": {
+     "en": "Get the responsible bodies to report each year how much was ordered and how much was recovered in corruption cases, separately from other fines.",
+     "ne": "भ्रष्टाचारका मुद्दामा हरेक वर्ष कति रकम तिर्न आदेश भयो र कति असुल भयो भन्ने, अरू जरिवानाबाट छुट्याएर प्रकाशित गर्न सम्बन्धित निकायबीच समन्वय गर्ने।"
+    },
+    "why": {
+     "en": "Today we find only a partial summary from one court.",
+     "ne": "अहिले एउटा अदालतको आंशिक हिसाब मात्र भेटिन्छ।"
+    }
+   },
+   {
+    "key": "local",
+    "title": {
+     "en": "Follow up on complaints sent to local governments with advice",
+     "ne": "सुझावसहित स्थानीय तहमा पठाइएका उजुरीको अनुगमन गर्ने"
+    },
+    "body": {
+     "en": "The Ministry of Federal Affairs and General Administration should check what was done and report yearly.",
+     "ne": "के काम भयो भनेर सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालयले अनुगमन गर्ने र वार्षिक विवरण दिने।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "committee",
+  "title": {
+   "en": "State Affairs and Good Governance Committee",
+   "ne": "राज्य व्यवस्था तथा सुशासन समिति"
+  },
+  "items": [
+   {
+    "key": "agenda",
+    "title": {
+     "en": "Discuss shelved complaints as a separate item",
+     "ne": "तामेलीलाई छुट्टै विषय बनाएर छलफल गर्ने"
+    },
+    "body": {
+     "en": "Take up the number and the reasons when reviewing the CIAA's work.",
+     "ne": "अख्तियारको कामबारे छलफल गर्दा तामेलीको संख्या र कारण दुवै हेर्ने।"
+    }
+   },
+   {
+    "key": "figures",
+    "title": {
+     "en": "Ask for figures, not for individual files",
+     "ne": "व्यक्तिगत फाइल होइन, तथ्यांक माग्ने"
+    },
+    "body": {
+     "en": "Ask the CIAA for figures by reason, level and office. Leaving individual files alone keeps investigations independent.",
+     "ne": "अख्तियारसँग कारण, तह र कार्यालयअनुसारको तथ्यांक माग्ने। व्यक्तिगत फाइल नमागे अनुसन्धानमा हस्तक्षेप हुँदैन।"
+    }
+   },
+   {
+    "key": "progress",
+    "title": {
+     "en": "Review progress on these recommendations once a year",
+     "ne": "यी सुझावको प्रगति वर्षमा एक पटक समीक्षा गर्ने"
+    }
+   }
+  ]
+ },
+ {
+  "key": "courts",
+  "title": {
+   "en": "Supreme Court and Special Court",
+   "ne": "सर्वोच्च अदालत र विशेष अदालत"
+  },
+  "note": {
+   "en": "Courts are independent, so these are requests only.",
+   "ne": "अदालत स्वतन्त्र निकाय भएकाले यी अनुरोध मात्र हुन्।"
+  },
+  "items": [
+   {
+    "key": "person",
+    "gap": "whoConvicted",
+    "title": {
+     "en": "Show the result for each defendant",
+     "ne": "हरेक प्रतिवादीको नतिजा देखाउने"
+    },
+    "body": {
+     "en": "On the case page, show who was convicted and who was cleared, instead of one result for the whole case.",
+     "ne": "मुद्दाको पेजमा पूरै मुद्दाको एउटै नतिजाको सट्टा कसको कसुर ठहर भयो र कसले सफाइ पायो भन्ने देखाउने।"
+    },
+    "why": {
+     "en": "This is missing for 3,038 of 8,846 defendant records.",
+     "ne": "८,८४६ प्रतिवादी अभिलेखमध्ये ३,०३८ मा यो खुल्दैन।"
+    }
+   },
+   {
+    "key": "link",
+    "to": "/appeals",
+    "source": "src/pages/Appeals.tsx, research.corruption.gap.traceShows (1,567 appeals checked)",
+    "title": {
+     "en": "Put the trial number on every appeal, and list all appeals",
+     "ne": "हरेक पुनरावेदनमा सुरु मुद्दाको नम्बर राख्ने र सबै पुनरावेदनको सूची निकाल्ने"
+    },
+    "body": {
+     "en": "Print the Special Court case number on the Supreme Court's page. Publish one list with the state's appeals and those filed by convicted people.",
+     "ne": "सर्वोच्च अदालतको पेजमा विशेष अदालतको मुद्दा नम्बर राख्ने। सरकारका र कसुर ठहर भएका प्रतिवादीका पुनरावेदन एउटै सूचीमा प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "We checked 1,567 appeals by convicted people. None showed the trial's case number.",
+     "ne": "कसुर ठहर भएका प्रतिवादीका १,५६७ पुनरावेदन हामीले जाँच्यौँ। एउटामा पनि सुरु मुद्दाको नम्बर थिएन।"
+    }
+   },
+   {
+    "key": "supreme",
+    "gap": "arson",
+    "title": {
+     "en": "Rebuild the destroyed files",
+     "ne": "नष्ट भएका मिसिल फेरि बनाउने"
+    },
+    "body": {
+     "en": "Publish a list of files still missing, with a date for rebuilding each one.",
+     "ne": "फेरि बनाउन बाँकी मिसिलको सूची र हरेक मिसिल कहिलेसम्म बनाइने भन्ने मिति प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "865 pending corruption appeals were still marked “file destroyed” in November 2026.",
+     "ne": "सन् २०२६ नोभेम्बरमा विचाराधीन ८६५ भ्रष्टाचार पुनरावेदनमा अझै “मिसिल नष्ट भएको” लेखिएको थियो।"
+    }
+   },
+   {
+    "key": "time",
+    "gap": "neverListed",
+    "title": {
+     "en": "Make time to hear corruption appeals",
+     "ne": "भ्रष्टाचार पुनरावेदन सुन्ने समय जुटाउने"
+    },
+    "body": {
+     "en": "Set aside time for these appeals, fill any vacant judges' posts promptly, and publish yearly figures on listed appeals that were not heard.",
+     "ne": "यस्ता पुनरावेदनका लागि समय छुट्याउने, न्यायाधीशका पद रिक्त भए छिटो पूर्ति गर्ने, र पेशीमा चढेर पनि सुनुवाइ नभएका पुनरावेदनको वार्षिक तथ्यांक प्रकाशित गर्ने।"
+    },
+    "why": {
+     "en": "730 pending appeals had never been listed for a hearing.",
+     "ne": "७३० विचाराधीन पुनरावेदन कहिल्यै पेशीमा चढेका थिएनन्।"
+    }
+   }
+  ]
+ }
+]

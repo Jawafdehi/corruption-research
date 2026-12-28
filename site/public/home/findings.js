@@ -1863,5 +1863,100 @@ window.JW = {
     }
    ]
   }
- }
+ },
+ "recs": [
+  {
+   "key": "tracker",
+   "home": true,
+   "gap": "tracking",
+   "title": {
+    "en": "Run an official public website that follows each case from complaint to recovery",
+    "ne": "उजुरीदेखि असुलीसम्म हरेक मुद्दा पछ्याउन मिल्ने सरकारी सार्वजनिक वेबसाइट चलाउने"
+   },
+   "body": {
+    "en": "Our demonstration site shows how this could look. It follows each case from the CIAA's press release to the Supreme Court's decision. An official site could add the complaint stage and the money recovered.",
+    "ne": "यस्तो वेबसाइट कस्तो हुन सक्छ भन्ने हाम्रो नमुना साइटमा हेर्न सकिन्छ। त्यसमा हरेक मुद्दा अख्तियारको प्रेस विज्ञप्तिदेखि सर्वोच्च अदालतको फैसलासम्म पछ्याउन मिल्छ। सरकारी वेबसाइटले उजुरीको चरण र असुल भएको रकम पनि थप्न सक्छ।"
+   },
+   "link": {
+    "href": "https://corruption-tracker.jawafdehi.org",
+    "en": "See the example: corruption-tracker.jawafdehi.org",
+    "ne": "नमुना हेर्नुहोस्: corruption-tracker.jawafdehi.org"
+   },
+   "why": {
+    "en": "The CIAA's website lets people file and look up a complaint. We found no way there to see its final outcome.",
+    "ne": "अख्तियारको वेबसाइटमा उजुरी दिन र खोज्न मिल्छ। तर उजुरीको अन्तिम नतिजा हेर्ने उपाय हामीले त्यहाँ भेटेनौँ।"
+   }
+  },
+  {
+   "key": "small",
+   "home": true,
+   "to": "/investigation",
+   "source": "decentralisation discussion draft, 18 November 2026, sections 6 and 7",
+   "title": {
+    "en": "Decentralise the CIAA's work",
+    "ne": "अख्तियारको काम विकेन्द्रीकरण गर्ने"
+   },
+   "body": {
+    "en": "Sort complaints into three levels by amount and type. The CIAA would still make the final decision to charge at every level.",
+    "ne": "रकम र प्रकृतिअनुसार उजुरी तीन तहमा बाँड्ने। मुद्दा चलाउने अन्तिम निर्णय भने सबै तहमा अख्तियारकै हुने।"
+   },
+   "points": [
+    {
+     "en": "District: simple cases up to Rs 10 lakh, handled by district teams.",
+     "ne": "जिल्ला: रू. १० लाखसम्मका सरल उजुरी। जिल्ला टोलीले हेर्ने।"
+    },
+    {
+     "en": "Province: the cases in between, handled by the CIAA's provincial offices.",
+     "ne": "प्रदेश: बीचका उजुरी। अख्तियारका प्रदेशस्थित कार्यालयले हेर्ने।"
+    },
+    {
+     "en": "Centre: Rs 1 crore and above, senior officials and complex cases.",
+     "ne": "केन्द्र: रू. १ करोड वा बढीका, उच्च पदाधिकारीका र जटिल उजुरी।"
+    },
+    {
+     "en": "Court: the Special Court could first travel to the provinces, with permanent provincial benches later.",
+     "ne": "अदालत: विशेष अदालतले पहिले प्रदेशमा घुम्ती इजलास चलाउन र पछि स्थायी प्रदेश इजलास राख्न सक्ने।"
+    }
+   ],
+   "why": {
+    "en": "Applied to 802 pending court cases, these rules put about 27% at district level and 38% at provincial level. The remaining 35% would stay at the centre. These shares are an estimate from a discussion draft by Jawafdehi's team and advisers, November 2026, not a final proposal.",
+    "ne": "विचाराधीन ८०२ मुद्दामा यो आधार लगाउँदा करिब २७% जिल्ला र ३८% प्रदेश तहमा परे। बाँकी ३५% केन्द्रमै रहने देखियो। यी अंक जवाफदेहीको टोली र सल्लाहकारले सन् २०२६ नोभेम्बरमा तयार पारेको छलफलको मस्यौदाका अनुमान हुन्, अन्तिम प्रस्ताव होइनन्।"
+   }
+  },
+  {
+   "key": "closed",
+   "home": true,
+   "gap": "shelved",
+   "title": {
+    "en": "Give a reason for every shelved complaint",
+    "ne": "तामेलीको कारण खुलाउने"
+   },
+   "body": {
+    "en": "A high number of shelved complaints does not prove wrong decisions. But without published reasons, nobody can tell.",
+    "ne": "धेरै उजुरी तामेलीमा जानुको अर्थ निर्णय गलत भयो भन्ने होइन। तर कारण प्रकाशित नभएसम्म त्यो छुट्याउन सकिँदैन।"
+   },
+   "points": [
+    {
+     "en": "Publish the number shelved for each reason every year: not enough evidence, outside the CIAA's mandate, duplicate, money already recovered.",
+     "ne": "प्रमाण नपुगेको, क्षेत्राधिकार नभएको, दोहोरिएको, रकम असुल भएको जस्ता कारणअनुसार तामेलीको संख्या हरेक वर्ष प्रकाशित गर्ने।"
+    },
+    {
+     "en": "Tell the person who complained the result and the reason.",
+     "ne": "उजुरीकर्तालाई नतिजा र कारण जानकारी दिने।"
+    },
+    {
+     "en": "Use one written standard for shelving in every CIAA office.",
+     "ne": "अख्तियारका सबै कार्यालयमा तामेलीको एउटै लिखित मापदण्ड लागू गर्ने।"
+    },
+    {
+     "en": "Publish how many shelved complaints are reopened.",
+     "ne": "तामेलीबाट फेरि खोलिएका उजुरीको संख्या प्रकाशित गर्ने।"
+    }
+   ],
+   "why": {
+    "en": "In 2082/83, 18,833 of the 32,823 complaints decided at screening (57.4%) were shelved, including those shelved with advice.",
+    "ne": "२०८२/८३ मा स्क्रिनिङमा फर्छ्यौट भएका ३२,८२३ उजुरीमध्ये १८,८३३ (५७.४%) तामेलीमा राखिए। यसमा सुझावसहितको तामेली पनि पर्छ।"
+   }
+  }
+ ]
 };

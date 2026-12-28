@@ -72,6 +72,8 @@ so never copy from it. Two things to keep in step:
   for the home page and the report pages. Change both.
 - `public/home/findings.js` and `src/home/version.generated.ts` are generated. `npm run build`
   rewrites them.
+- Recommendations are written once, in `src/data/recommendations.json`. `/recommendations` shows
+  all of them, and the home page shows the ones marked `home`.
 - The `<noscript>` block in `index.html` is the page without JavaScript. Update it by hand
   when a headline or evidence sentence changes; the build fails if one is missing.
 
