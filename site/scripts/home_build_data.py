@@ -336,8 +336,8 @@ D = {
     ),
     "hearings": dict(
         stage="decided",
-        big={"value": "{{notPct}}", "en": "of {{listings}} scheduled hearings ended without the bench taking up the appeal",
-             "ne": "तोकिएका {{listings}} पेशीमध्ये इजलासले पुनरावेदन नहेरी सकिए"},
+        big={"value": "{{notPct}}", "en": "of {{listings}} scheduled hearings ended without the bench taking up the appeal (corruption appeals registered since 2070 BS, 2013)",
+             "ne": "तोकिएका {{listings}} पेशीमध्ये इजलासले पुनरावेदन नहेरी सकिए (२०७० साल, सन् २०१३ यता दर्ता भएका भ्रष्टाचार पुनरावेदन)"},
         viz={"type": "waffle", "parts": [
             {"v": 77, "tone": "leak", "en": "Not taken up", "ne": "नहेरिएका"},
             {"v": 23, "tone": "mute", "en": "Taken up", "ne": "हेरिएका"},

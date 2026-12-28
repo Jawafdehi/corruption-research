@@ -72,6 +72,8 @@ so never copy from it. Two things to keep in step:
   for the home page and the report pages. Change both.
 - `public/home/findings.js` and `src/home/version.generated.ts` are generated. `npm run build`
   rewrites them.
+- The `<noscript>` block in `index.html` is the page without JavaScript. Update it by hand
+  when a headline or evidence sentence changes; the build fails if one is missing.
 
 `public/home/findings.js` holds every figure on the home page. `scripts/home_build_data.py`
 builds it from this checkout's `src/data/headline-findings.json` and

@@ -32,5 +32,11 @@ for (const f of JW.findings) {
   if (bad.length) throw new Error(`details.js ${f.key}: not in the finding's data: ${bad.join(", ")}`);
 }
 
+// The no-JavaScript copy in index.html is written by hand: it must carry each finding's headline and evidence sentence.
+const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const nojs = unesc(fs.readFileSync(path.join(SITE, "index.html"), "utf8").match(/<!--noscript-->[\s\S]*<!--\/noscript-->/)[0]);
+const stale = JW.findings.flatMap((f) => [f.headline, f.ev].flatMap((x) => [x.en, x.ne]).filter((s) => !nojs.includes(s)).map((s) => `${f.key}: ${s}`));
+if (stale.length) throw new Error(`index.html <noscript> is out of date. Missing:\n${stale.join("\n")}`);
+
 for (const f of JW.findings) if (!f.explain_ne) throw new Error(`${f.key}: no Nepali explanation`);
 console.log(`check_home_copy: ${JW.findings.length} findings ok`);

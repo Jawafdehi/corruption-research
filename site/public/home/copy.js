@@ -85,8 +85,8 @@
   fix("neverListed", "short.en", "they have waited a median of 16 months.", "a typical one has waited about 16 months.");
   fix("neverListed", "short.ne", "औसत (मध्यिका) १६ महिनादेखि पर्खिरहेका।", "सामान्यतया करिब १६ महिनादेखि पर्खिरहेका छन्।");
   fix("neverListed", "explain", "They have waited a median of about 16 months", "A typical one has waited about 16 months");
-  fix("hearings", "short.en", "77% of 27,855 listings ended without a hearing", "77% of 27,855 scheduled hearings ended without the appeal being heard");
-  fix("hearings", "short.ne", "२७,८५५ पेशीमध्ये ७७% मा सुनुवाइ भएन", "तोकिएका २७,८५५ पेशीमध्ये ७७% मा पुनरावेदनको सुनुवाइ भएन");
+  fix("hearings", "short.en", "77% of 27,855 listings ended without a hearing", "For corruption appeals registered since 2070 BS (2013), 77% of 27,855 scheduled hearings ended without the appeal being heard");
+  fix("hearings", "short.ne", "२७,८५५ पेशीमध्ये ७७% मा सुनुवाइ भएन", "२०७० साल (सन् २०१३) यता दर्ता भएका भ्रष्टाचार पुनरावेदनका २७,८५५ पेशीमध्ये ७७% मा सुनुवाइ भएन");
   fix("hearings", "explain", "The next date was typically about two months later.", "The next hearing date was typically about two months later.");
 
   // Gregorian years are marked "सन्" in Nepali, so they can't be read as Bikram Sambat.
