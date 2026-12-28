@@ -15,11 +15,11 @@
  */
 export const SECTIONS = [
   { path: "/", key: "home", label: "Home", blurb: "Where accountability leaks, at a glance" },
-  { path: "/highlights", key: "highlights", label: "Highlights", blurb: "What the research found" },
   { path: "/report", key: "report", label: "Report", blurb: "Full report, stage by stage" },
   { path: "/investigation", key: "investigation", label: "Investigation", blurb: "Complaint to charge" },
   { path: "/prosecution", key: "prosecution", label: "Prosecution", blurb: "What gets charged" },
   { path: "/court-outcomes", key: "courtOutcomes", label: "Court outcomes", blurb: "What the court decides" },
   { path: "/appeals", key: "appeals", label: "Appeals", blurb: "What survives the Supreme Court" },
+  { path: "/recommendations", key: "recommendations", label: "Recommendations", blurb: "What could close the gaps" },
   { path: "/method", key: "method", label: "Method", blurb: "Sources, limits and provenance" },
 ] as const;

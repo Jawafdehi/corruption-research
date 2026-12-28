@@ -220,7 +220,7 @@ export function Layout() {
             {/* As in the home page's footer (site-header.js): this site's privacy note, the
                 organisation's terms. */}
             <small className="legal">
-              <Link to={language === "ne" ? "/privacy?lang=ne" : "/privacy"}>
+              <Link to={`/privacy?lang=${language}`}>
                 {t("research.corruption.privacy.eyebrow", "Privacy")}
               </Link>{" "}
               · <a href="https://jawafdehi.org/terms">{t("research.corruption.footer.terms", "Terms of use")}</a>

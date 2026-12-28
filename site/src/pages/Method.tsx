@@ -202,7 +202,7 @@ export default function Method() {
         <Body>
           {t(
             "research.corruption.method.limitsRecovery",
-            "No institution publishes what is recovered from corruption judgments, and the court record used here carries no amount, so the final stage of accountability is absent here rather than measured as zero. The Supreme Court's annual report does publish a fine ledger for all district courts every year ({{fy}}: {{pct}} of the ledger recorded as disposed of), but it does not separate corruption cases, and “disposed of” includes imprisonment served in lieu of payment and entries written off, not only money paid. Reasons for closing a complaint at intake are likewise unpublished case by case.",
+            "We found no full account of what is recovered from corruption judgments (the Special Court published a partial summary in July 2026), and the court record used here carries no amount, so the final stage of accountability is absent here rather than measured as zero. The Supreme Court's annual report does publish a fine ledger for all district courts every year ({{fy}}: {{pct}} of the ledger recorded as disposed of), but it does not separate corruption cases, and “disposed of” includes imprisonment served in lieu of payment and entries written off, not only money paid. Reasons for closing a complaint at intake are likewise unpublished case by case.",
             {
               fy: REPORT.fineLedger[REPORT.fineLedger.length - 1].fy,
               pct: pct1(REPORT.fineLedger[REPORT.fineLedger.length - 1].disposedPct),

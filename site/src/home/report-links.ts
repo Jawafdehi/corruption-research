@@ -17,12 +17,12 @@ import "./report-links.css";
 // this page needs eight strings. The rest have no entry there yet. Like ne.ts, these
 // are unreviewed.
 const NE: Record<string, [string, string]> = {
-  highlights: ["मुख्य निष्कर्ष", ""],
   report: ["प्रतिवेदन", "पूरा प्रतिवेदन, चरण-चरण"],
   investigation: ["अनुसन्धान", ""],
   prosecution: ["अभियोजन", ""],
   courtOutcomes: ["अदालतको फैसला", ""],
   appeals: ["पुनरावेदन", "सर्वोच्चमा के टिक्छ"],
+  recommendations: ["सुझाव", "यी कमी कसरी हटाउने"],
   method: ["विधि", "स्रोत, सीमा र प्रमाण"],
 };
 const COPY = {

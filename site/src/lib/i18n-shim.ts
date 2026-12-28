@@ -86,7 +86,7 @@ function translateWith(lng: Language): TFunction {
 const HOME_KEY = "jw-lang";
 
 function readStoredLanguage(): Language {
-  if (typeof window === "undefined") return "en";
+  if (typeof window === "undefined") return "ne";
   // `?lang=ne` / `?lang=en` first, so a shared link opens in the language it was shared in.
   const param = new URLSearchParams(window.location.search).get("lang");
   if (isLanguage(param)) return param;
@@ -99,7 +99,7 @@ function readStoredLanguage(): Language {
     // Private browsing and blocked third-party storage both throw here. The
     // toggle still works for the session; only the preference is lost.
   }
-  return "en";
+  return "ne";
 }
 
 let current: Language = readStoredLanguage();
@@ -114,7 +114,7 @@ function subscribe(listener: () => void) {
 
 const getSnapshot = () => current;
 /** The server/prerender snapshot. The stored preference is not readable there. */
-const getServerSnapshot = (): Language => "en";
+const getServerSnapshot = (): Language => "ne";
 
 /**
  * Keep the document in step with the active language. `lang` drives font

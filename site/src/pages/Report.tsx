@@ -52,7 +52,7 @@ export default function Report() {
         <Lede>
           {t(
             "research.corruption.report.lede",
-            "The full written findings, stage by stage, from a complaint to the CIAA to the money a court orders paid back. Each finding says what was measured, from which record, and what it cannot establish. Findings only: this report makes no recommendations.",
+            "The full written findings, stage by stage, from a complaint to the CIAA to the money a court orders paid back. Each finding says what was measured, from which record, and what it cannot establish. Findings only: recommendations are on a separate page.",
           )}
         </Lede>
         <nav aria-label={t("research.corruption.report.toc", "Contents")} className="mt-6">

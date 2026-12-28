@@ -34,7 +34,7 @@ html[lang="ne"] .jw-hd-a, html[lang="ne"] .jw-hd-menu { font-size: 15.5px; }
   .jw-hd-nav { display: block; }
   .jw-hd-menu { display: none; }
 }
-@media (min-width: 1200px) and (max-width: 1360px) { .jw-hd .jw-brand > span .rs { display: none; } .jw-hd-a { padding: 0 8px; font-size: 14px; } html[lang="ne"] .jw-hd-a { font-size: 15px; } }
+@media (min-width: 1200px) and (max-width: 1420px) { .jw-hd .jw-brand > span { display: none; } .jw-hd-a { padding: 0 8px; font-size: 14px; } html[lang="ne"] .jw-hd-a { font-size: 15px; } }
 /* Phones: the mark, the name once, the language toggle and the menu button. */
 @media (max-width: 599px) {
   .jw-hd-in { padding: 0 10px; gap: 8px; }

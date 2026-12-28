@@ -1,10 +1,10 @@
 # Stage 9: collecting what the court orders
 
-## Nobody publishes how much is recovered from corruption judgments
+## We found no full account of how much is recovered from corruption judgments
 
 When a court convicts someone of corruption, it can order a fine, repayment of the amount lost (बिगो) and prison. District courts are meant to collect it. The Supreme Court's annual report publishes one ledger of fines for all district courts every year, but it covers every kind of case together and never separates corruption. "Disposed of" in that ledger also counts prison served instead of payment, and entries written off. The CIAA's reports carry no figure for it either. So nobody can say how much of what courts order in corruption cases is ever paid.
 
-**Gap type: A→B, with evidence.** (A) No institution publishes a fine, बिगो or confiscation ledger for corruption judgments, or splits "disposed of" into cash, prison served and write-offs. We checked all seven Supreme Court annual reports (FY2075/76–2081/82), the CIAA's reports and the Judgment Execution Directorate's website. (B) As a result, this research cannot give a recovery rate for corruption judgments. The only figure for government बिगो recovered, 1.6%, comes from press reports, not from a published table.
+**Gap type: A→B, with evidence.** (A) In July 2026 the Special Court published totals (about Rs 1.57 crore recovered, about Rs 4.93 arba of government बिगो outstanding), but they mix in money laundering cases, give no period or case split, and do not cover district courts. We found no full fine, बिगो or confiscation ledger for corruption judgments, and none that splits "disposed of" into cash, prison served and write-offs. We checked all seven Supreme Court annual reports (FY2075/76–2081/82), the CIAA's reports and the Judgment Execution Directorate's website. (B) As a result, this research cannot give a recovery rate for corruption judgments. The only figure for government बिगो recovered, 1.6%, comes from press reports, not from a published table.
 
 **Key figures** (all case types, all 77 district courts; Supreme Court annual reports, Appendix 65(क); unit: rupees):
 

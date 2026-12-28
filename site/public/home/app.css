@@ -54,7 +54,7 @@ body[data-page="pipe"] .mid > .hero, .static-list { padding-top: 24px !important
 
 
 /* ---------- opening screen, on navy ---------- */
-.intro { background: var(--navy); color: var(--cream); min-height: 100svh; display: flex; align-items: center; padding: calc(var(--top) + 36px) 22px 56px; }
+.intro { background: var(--navy); color: var(--cream); padding: calc(var(--top) + 56px) 22px 48px; }
 .intro .in { max-width: 1120px; margin: 0 auto; width: 100%; }
 .intro .byname { font: 600 15px var(--sans); color: #d3d9e3; margin: 0 0 18px; letter-spacing: .01em; }
 .intro .gist { margin: 22px 0 0; font: 700 clamp(17px, 2vw, 21px)/1.4 var(--mono); color: var(--cream); border-left: 3px solid var(--leak-on-dark); padding-left: 12px; }
@@ -66,9 +66,6 @@ html[lang="ne"] .intro .gist { font-family: var(--sans); }
 .intro h1 .num { font-family: var(--mono); font-weight: 700; letter-spacing: -0.03em; }
 html[lang="ne"] .intro h1 .num { font-family: var(--sans); letter-spacing: 0; }
 .intro p.sub { font-size: clamp(17px, 2vw, 21px); line-height: 1.55; color: #d3d9e3; max-width: 44ch; margin: 0; }
-.intro .cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin: 40px 0 0; font: 600 12.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b4bdcc; }
-.intro .cue svg { animation: cue 2.4s ease-in-out infinite; }
-@keyframes cue { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(6px); opacity: 1; } }
 .intro .skip2 { display: block; margin-top: 18px; color: #d3d9e3; font-size: 15px; }
 html[lang="ne"] .intro h1 { line-height: 1.32; }
 html[lang="ne"] .intro .eyebrow, html[lang="ne"] .intro .cue { font-family: var(--sans); letter-spacing: 0; text-transform: none; font-size: 15px; }
@@ -124,20 +121,16 @@ html[lang="ne"] .per b { font-family: var(--sans); }
 html[lang="ne"] .grp h2 { font-family: var(--sans); letter-spacing: 0; text-transform: none; font-size: 14.5px; }
 .grp .hint { font-size: 13.5px; color: var(--ink-2); margin: 2px 0 10px; }
 .cards { display: grid; gap: 8px; }
-.card { position: relative; display: grid; grid-template-columns: 5.2em 1fr auto; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--leak);
+.card { position: relative; display: grid; grid-template-columns: 5.2em 1fr auto; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gc, var(--leak));
   border-radius: 8px; padding: 10px 12px; min-height: 52px; box-shadow: 0 1px 2px rgba(14, 31, 59, .06); transition: box-shadow .2s, border-color .2s; touch-action: manipulation; }
-.card:hover { box-shadow: 0 4px 14px rgba(14, 31, 59, .12); border-color: #c7ccd4; border-left-color: var(--leak); }
+.card:hover { box-shadow: 0 4px 14px rgba(14, 31, 59, .12); border-color: #c7ccd4; border-left-color: var(--gc, var(--leak)); }
 .card:active { background: #fbf6f6; }
-.card .v { font: 700 19px/1.1 var(--mono); letter-spacing: -0.03em; color: var(--leak); white-space: nowrap; }
+.card .v { font: 700 19px/1.1 var(--mono); letter-spacing: -0.03em; color: var(--gc, var(--leak)); white-space: nowrap; }
 .card .v small { font-size: .62em; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
 .card .v.long { font-size: 14.5px; }
 html[lang="ne"] .card .v { font-family: var(--sans); letter-spacing: 0; }
 .card .tg { font-size: 15px; line-height: 1.3; color: var(--ink); }
 /* The A / A→B / B label, in words. B (a limit of this research) would be grey, never red. */
-.card .kind { font-size: 12px; line-height: 1.3; color: var(--ink-2); font-style: normal; text-align: right; max-width: 15em; }
-.card .kind::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); margin-right: 5px; vertical-align: 0; }
-.card .kind[data-gap="A→B"]::before { background: linear-gradient(90deg, var(--navy) 50%, #8a93a1 50%); }
-.card .kind[data-gap="B"]::before { background: repeating-linear-gradient(135deg, #9ca3af 0 2px, #d1d5db 2px 4px); }
 
 /* The tap hint: a small hand on the first card, until the reader opens any evidence. */
 .hand { position: absolute; right: -8px; bottom: -14px; width: 26px; height: 26px; pointer-events: none; display: none; }
@@ -162,6 +155,11 @@ body.tapped .hand { display: none; }
 .fsvg .lvl { font: 700 17px var(--mono); fill: var(--ink-2); }
 html[lang="ne"] .fsvg .lvl { font-family: var(--sans); }
 .fsvg .lvl.in { font-size: 20px; }
+.fsvg .out { font: 700 17px var(--mono); fill: var(--leak); opacity: .25; }
+.fsvg .out.on { opacity: 1; }
+html[lang="ne"] .fsvg .out { font-family: var(--sans); }
+.screen { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 8px; }
+.screen p { margin: 0 0 4px; } .screen ul { list-style: none; margin: 0; padding: 0; } .screen b { color: var(--ink); }
 .fsvg .lvl.on { fill: var(--ink); }
 .fsvg .lvl.in.on { fill: #fff; }
 .fsvg .q { font: 700 34px var(--serif); fill: #c98a8e; }
@@ -182,7 +180,7 @@ html[lang="ne"] .end .bigp { font-family: var(--sans); letter-spacing: 0; }
 .end .endline { font-family: var(--serif); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.32; margin: 0 0 14px; }
 .end canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .end .legend { margin-top: 10px; font-size: 13.5px; }
-.end .money { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--leak); border-radius: 8px; background: #fff; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.end .money { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--gc, var(--leak)); border-radius: 8px; background: #fff; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
 .end .money p { margin: 0; font-weight: 600; color: var(--ink); }
 .method { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 22px; max-width: 780px; }
 .method h2, .allg h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 12px; }
@@ -216,7 +214,6 @@ html[lang="ne"] .end .bigp { font-family: var(--sans); letter-spacing: 0; }
   .card .v { grid-area: v; font-size: 16px; }
   .card .v.long { font-size: 14px; }
   .card .tg { grid-area: tg; font-size: 13.5px; line-height: 1.3; }
-  .card .kind { grid-area: kind; font-size: 11px; justify-self: start; text-align: left; max-width: none; padding-top: 3px; letter-spacing: -0.025em; }
   html[lang="ne"] .read .lab { font-size: 14.5px; line-height: 1.45; }
   html[lang="ne"] .card .tg { font-size: 13.5px; line-height: 1.4; }
   .fsvg .lvl { font-size: 24px; }
@@ -375,7 +372,6 @@ html[lang="ne"] .stop .who { text-transform: none; letter-spacing: 0; font-size:
 @media (max-width: 899px) and (max-height: 760px) {
   .grp h2 { font-size: 11.5px; }
   .card .tg { font-size: 13px; line-height: 1.28; }
-  .card .kind { font-size: 10.5px; }
   .lab { font-size: 14px; }
 }
 
@@ -388,12 +384,10 @@ html[lang="ne"] .stop .who { text-transform: none; letter-spacing: 0; font-size:
 .card .ev { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 .card .ev .v { font: 700 15.5px/1.2 var(--mono); color: var(--leak); letter-spacing: -0.01em; white-space: normal; }
 .card .ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin-top: 2px; }
-.card .ft .kind { font-size: 12.5px; max-width: none; text-align: left; padding: 0; letter-spacing: 0; }
 .card .go { font-size: 13.5px; font-weight: 600; color: var(--leak-dark); white-space: nowrap; }
 html[lang="ne"] .card .hl { font-size: 17.5px; line-height: 1.45; }
 html[lang="ne"] .card .ev { font-size: 16.5px; line-height: 1.5; }
 html[lang="ne"] .card .ev .v { font-family: var(--sans); font-size: 16.5px; }
-html[lang="ne"] .card .ft .kind { font-size: 13.5px; }
 /* the tap hint sits outside the card, at its left edge (desktop); none on phones */
 .hand { left: -34px; right: auto; top: 12px; bottom: auto; }
 @media (max-width: 899px) { .hand, .grp.on .card .hand { display: none !important; } }
@@ -483,7 +477,6 @@ html[lang="ne"] .top .jw-brand img { width: 26px; height: 30px; object-fit: cove
   .card .ev { font-size: 14px; line-height: 1.35; }
   html[lang="ne"] .card .hl { font-size: 16px; line-height: 1.38; }
   html[lang="ne"] .card .ev { font-size: 15px; line-height: 1.42; }
-  .card .ft .kind { font-size: 12px; } .card .go { font-size: 13px; }
 }
 @media (max-width: 599px) and (max-height: 780px) {
   .ladder li button { min-height: 17px; }
@@ -519,7 +512,7 @@ html[lang="ne"] .top .jw-brand img { width: 26px; height: 30px; object-fit: cove
 
 /* Intro: the question, one line on what we do, then the main message as a full sentence and
    the period of the court data behind it. */
-.intro h1 { max-width: 22ch; font-size: clamp(32px, 5.2vw, 66px); }
+.intro h1 { max-width: 26ch; font-size: clamp(30px, 4vw, 52px); }
 .intro .gist { font: 600 clamp(18px, 2vw, 22px)/1.5 var(--sans); max-width: 50ch; }
 .intro .gist b { font-family: var(--mono); font-weight: 700; color: #fff; }
 html[lang="ne"] .intro .gist { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.6; }
@@ -602,4 +595,87 @@ body.tapped .card .hand { display: none !important; }
   .intro .gist b, .intro .gist { color: var(--ink) !important; }
   .intro .period { color: var(--ink-2) !important; }
   .end .replay { display: none !important; }
+}
+
+/* The funnel board (app.js, boardHTML). */
+.board { max-width: 1240px; margin: 0 auto; padding: 24px 18px 48px; }
+.bd-key { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; } .bd-key p { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 4px; } .bd-key p > b { min-width: 62px; color: var(--ink); }
+.bd-key span { display: inline-flex; align-items: center; gap: 6px; } .bd-key i { width: 12px; height: 12px; border-radius: 3px; } .bd-key em { font-style: normal; font-weight: 700; }
+.intro .period a { color: inherit; text-decoration: underline; }
+.intro .gist, .intro .period { max-width: 900px; } .intro p.sub { max-width: none; margin: 26px 0 0; font-size: 17px; text-wrap: balance; }
+.bd-inst { display: grid; grid-template-columns: 34px minmax(0, 1fr) 380px; gap: 12px 20px; margin: 0 0 8px; }
+.bd-inst > h2 { margin: 0; color: #fff; background: var(--ciaa); font: 700 14px/1.2 var(--sans); display: flex; align-items: center; justify-content: center; }
+.bd-inst > h2 span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.bd-inst.sp > h2 { background: var(--court); } .bd-inst.su > h2 { background: #5b3f7a; } .bd-inst.re > h2 { background: var(--muted); } .bd-inst.re { min-height: 96px; }
+.bd-body { display: flex; flex-direction: column; min-width: 0; }
+.bd-row { display: grid; grid-template-columns: 45% minmax(0, 1fr); gap: 16px; align-items: center; }
+.bd-l { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+.bd-box { background: var(--ciaa); color: #fff; font-weight: 700; font-size: 26px; text-align: center; padding: 11px 0; white-space: nowrap; } .bd-box.bd-est { background: #5d7396; }
+.bd-t b, .bd-t > span, .bd-x span { display: block; } .bd-t > span, .bd-x span { color: var(--ink-2); font-size: 14px; }
+.bd-step { flex: 1; align-items: stretch; margin: 3px 0; }
+.bd-trap { position: absolute; inset: 0; background: #dfe5ee; }
+.bd-sn { position: relative; font-weight: 600; font-size: 15px; line-height: 1.35; text-align: center; max-width: 42%; padding: 22px 0; }
+.bd-ex { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 10px 0; }
+.bd-x { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: center; border-left: 5px solid; padding-left: 10px; line-height: 1.35; } .bd-x > b { font-size: 21px; }
+.bd-x.r { border-color: var(--leak); } .bd-x.r > b { color: var(--leak); } .bd-x.g { border-color: #8495ac; } .bd-x.g > b { color: #56677f; } .bd-x.n { border-color: var(--ciaa); } .bd-x.n > b { color: var(--ciaa); }
+.pkey { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+/* Pipeline: the funnel's figures as one plain list, without the funnel shapes. */
+.pfig { max-width: 720px; margin: 0 0 16px; gap: 8px; }
+.pfig .bd-row { display: block; margin: 0; }
+.pfig .bd-row:not(.bd-step) { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: center; border-left: 5px solid var(--ciaa); padding-left: 10px; line-height: 1.35; }
+.pfig .bd-l { display: block; height: auto; } .pfig .bd-step > .bd-l { display: none; }
+.pfig .bd-box, .pfig .bd-box.bd-est { width: auto !important; background: none; color: var(--ciaa); font-size: 21px; text-align: left; padding: 0; }
+.pfig .bd-ex { padding: 0; }
+.bd-calc table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; } .bd-calc th, .bd-calc td { border: 1px solid var(--line); padding: 6px 9px; text-align: right; font-weight: 400; }
+.bd-calc td { white-space: nowrap; } .bd-calc tbody th { text-align: left; } .bd-calc thead th { font-weight: 600; } .bd-calc .r > * { color: var(--leak); font-weight: 700; } .bd-calc p { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin: 6px 0 0; }
+.bd-gaps h3 { margin: 0 0 4px; color: var(--ink); font: 700 15px var(--sans); }
+.bd-gap { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-left: 4px solid var(--gc); border-radius: 6px; background: #fff; margin: 0 0 6px; padding: 7px 30px 7px 10px; line-height: 1.35; position: relative; }
+.bd-gap::after { content: "→"; position: absolute; right: 10px; top: 7px; color: var(--gc); } .bd-gap:hover { background: #f6f7f9; }
+.bd-gap b, .bd-gap span { display: block; } .bd-gap b { font-size: 15px; } .bd-gap span { font-size: 14px; color: var(--ink-2); }
+.bd-tip { display: inline-block; position: relative; vertical-align: middle; }
+.bd-tip summary { list-style: none; cursor: pointer; width: 22px; height: 22px; border: 1px solid #56677f; border-radius: 50%; color: #56677f; font-size: 13px; line-height: 20px; text-align: center; } .bd-tip summary::-webkit-details-marker { display: none; }
+.bd-tip span { position: absolute; z-index: 5; top: 28px; right: -60px; width: 240px; padding: 8px 10px; background: var(--navy); color: #fff; font: 400 14px/1.45 var(--sans); border-radius: 6px; }
+@media (max-width: 1050px) { .bd-inst { grid-template-columns: 34px minmax(0, 1fr); } .bd-inst > h2 { grid-row: 1 / 3; } .bd-gaps { grid-column: 2; } }
+@media (max-width: 600px) {
+  .board { padding: 16px 12px 32px; } .bd-inst { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; } .bd-inst > h2 { font-size: 12px; }
+  .bd-row { grid-template-columns: 38% minmax(0, 1fr); gap: 10px; } .bd-box { font-size: 19px; } .bd-box.bd-est { font-size: 16px; }
+  .bd-t { position: relative; } .bd-tip { position: static; } .bd-tip span { top: 100%; right: 0; width: min(240px, 60vw); }
+  .bd-sn { font-size: 12px; max-width: 62%; } .bd-x { grid-template-columns: 1fr; gap: 0; } .bd-x > b { font-size: 19px; }
+}
+@media print { .bd-inst { break-inside: avoid; } .bd-inst > h2, .bd-box, .bd-trap { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* "What we found" blocks in the evidence drawer (details.js). */
+.dtl p, .dtl ul, .dtl table { margin: 0 0 12px; }
+.dtl > p:first-child { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.dtl h4 { font: 700 16px/1.35 var(--sans); margin: 20px 0 6px; }
+.dtl ul { padding-left: 20px; list-style: disc; } .dtl li { margin: 0 0 6px; }
+.dtl table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.dtl th, .dtl td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.dtl thead th { color: var(--ink-2); font-size: 14px; } .dtl td { font-weight: 700; }
+
+/* Pipeline: each stage draws its own piece of pipe, so the colour changes exactly at a stage. */
+.stop { --seg: var(--ciaa); } .stop[data-inst="special"] { --seg: var(--court); } .stop[data-inst="supreme"] { --seg: #5b3f7a; }
+.stops::before { display: none !important; }
+.stop::before { content: ""; display: block !important; position: absolute; left: 22px; top: 8px; bottom: -8px; width: 14px; height: auto; background: var(--seg); }
+.stop:last-child::before { display: none !important; }
+
+/* Funnel gaps: closed until asked for. Opening widens the board, so the funnel slides left. */
+.gapbtn { margin-left: auto; min-height: 38px; padding: 6px 16px; border: 1px solid var(--navy); border-radius: 8px; background: var(--navy); color: #fff; font: 600 15px var(--sans); cursor: pointer; }
+.gapbtn[aria-expanded="true"] { background: #fff; color: var(--navy); }
+@media screen { .board:not(.open) .bd-gaps, .board:not(.open) .bd-key p:last-child { display: none; } }
+@media screen and (min-width: 1051px) {
+  .board { max-width: 860px; transition: max-width .45s ease; } .board.open { max-width: 1240px; }
+  .bd-inst { grid-template-columns: 34px minmax(0, 1fr) 0px; transition: grid-template-columns .45s ease; } .board.open .bd-inst { grid-template-columns: 34px minmax(0, 1fr) 380px; }
+  .bd-gaps { min-width: 0; overflow: hidden; animation: gapsin .45s ease; } .bd-gaps > * { width: 380px; }
+}
+.board { overflow-anchor: none; }
+@keyframes gapsin { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .board, .bd-inst { transition: none !important; } .bd-gaps { animation: none !important; } }
+.lk { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 18px; } .lk label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.lk select { min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: 400 15px var(--sans); } .lk span { font-size: 14px; color: var(--ink-2); padding-bottom: 11px; }
+@media (max-width: 599px) { .board .bd-calc { margin-left: -62%; position: relative; background: var(--paper); } .bd-calc table { font-size: 13.5px; } .bd-calc td { white-space: normal; } .bd-calc th, .bd-calc td { padding: 5px 6px; } }
+/* Phones: every pipeline figure stacks the same way (number, then label), and the list filters fill the width. */
+@media (max-width: 599px) {
+  .pfig { margin-top: 12px; } .pfig .bd-row:not(.bd-step) { grid-template-columns: minmax(0, 1fr); gap: 0; } .pfig .bd-box, .pfig .bd-box.bd-est { font-size: 19px; }
+  .lk { display: grid; grid-template-columns: minmax(0, 1fr); } .lk select { width: 100%; min-height: 44px; font-size: 16px; } .lk span { padding-bottom: 0; }
 }
