@@ -353,6 +353,14 @@
   document.addEventListener("change", (e) => { const id = e.target.dataset && e.target.dataset.lk; if (!id) return;
     LK[id] = e.target.value; document.getElementById("lk-out").innerHTML = leakList(); document.getElementById("lk-n").innerHTML = leakCount(); });
 
+  // Three main recommendations; the full list, from the same data, is /recommendations.
+  const recURL = (key) => `${window.JW_BASE || "/"}recommendations?lang=${U.lang}${key ? "#" + key : ""}`;
+  const recsHTML = () => `<section class="recs" id="policy"><h2>${esc(t(L2("Policy recommendations", "नीतिगत सुझाव")))}</h2>
+        <p class="rlede">${esc(t(L2("The gaps above are findings. These are Jawafdehi's proposals. The aim is not more court cases. It is that the reason for each decision, and its result, can be checked.", "माथिका कमी अनुसन्धानका निष्कर्ष हुन्। यी चाहिँ जवाफदेहीका प्रस्ताव हुन्। धेरै मुद्दा चलाउनुपर्छ भन्ने हाम्रो भनाइ होइन। हरेक निर्णयको कारण र नतिजा जाँच्न मिल्नुपर्छ भन्ने हो।")))}</p>
+        <div class="rmain">${JW.recs.map((r) => `<article class="rc"><h3>${esc(t(r.title))}</h3><p>${esc(t(r.body))}</p>${r.link ? `<p><a href="${esc(r.link.href)}" target="_blank" rel="noopener">${esc(t(r.link))}</a></p>` : ""}<p><a href="${recURL(r.key)}">${esc(t(L2("Read this recommendation", "यो सुझाव पढ्नुहोस्")))} →</a></p></article>`).join("")}</div>
+        <p class="rall"><a class="btn" href="${recURL()}">${esc(t(L2("All recommendations, by who would act", "कुन निकायले के गर्ने: सबै सुझाव")))} →</a></p>
+      </section>`;
+
   function endHTML() {
     return `<section class="end" id="end"><div class="in">
       <div class="grid2">
@@ -370,6 +378,7 @@
       </div>
       <div class="method" id="how"><h2>${esc(t(C.how))}</h2>${C.method.map((p) => `<p>${esc(T(p))}</p>`).join("")}<p class="src">${esc(T(C.src))}</p><p class="src">${esc(T(C.latest))}</p></div>
       <div class="allg" id="leaks"><h2>${esc(T(C.all))}</h2><p class="allnote">${esc(T(C.allNote))} ${U.reportLink("https://research.jawafdehi.org/report#ranked-leaks", esc(t(C.ranked))).replace('class="btn"', 'class="tl"')}</p>${leakPick()}<div id="lk-out">${leakList()}</div></div>
+      ${recsHTML()}
     </div></section>`;
   }
 
