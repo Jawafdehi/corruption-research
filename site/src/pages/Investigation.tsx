@@ -18,6 +18,7 @@ import { LegalNote, Statute } from "@/components/research/LegalNote";
 import { TameliTrend } from "@/components/research/TameliTrend";
 import { REPORT, tameliPct } from "@/data/research-corruption";
 import { useFormat } from "@/lib/format";
+import CIAA36 from "@/data/ciaa-2082-83.json";
 
 /** Jawafdehi's own analysis of the sting ruling and what followed it. */
 const STING_ANALYSIS = "https://jawafdehi.org/updates/sting-operation";
@@ -46,11 +47,15 @@ export default function Investigation() {
   // page's तामेली/referred/other-action breakdown are now the SAME fiscal
   // year, FY2082/83 (the 36th report's press release), not a 2082/83 headline
   // over a 2081/82 breakdown.
-  const cd = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
-  // (FY2082/83's press release does not give investigations-completed as a
-  // separate figure from complaints sent to investigation -- see the CSV
-  // note and the "Taken to court" tile below, which labels this gap instead
-  // of guessing at a completed-investigations count.)
+  const latest = REPORT.complaintDisposal[REPORT.complaintDisposal.length - 1];
+  // The press release behind the 2082/83 row has no completed-investigations count.
+  // The full 36th report does (787, table 2.18), so take it from there, as the home page does.
+  const cd = {
+    ...latest,
+    investigations_completed:
+      latest.investigations_completed ??
+      (latest.fy === CIAA36.fy ? CIAA36.investigations_completed : null),
+  };
 
   // Shares at the screening stage are over the complaints DISPOSED OF in the year
   // (तालिका २.१४), never over the year's whole workload: 7,323 of the 37,026 were

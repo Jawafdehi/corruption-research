@@ -14,7 +14,7 @@ import { mountReportLinks } from "./report-links";
 const asset = (name: string) => `${import.meta.env.BASE_URL}home/${name}?v=${HOME_VERSION}`;
 
 const STYLES = ["base.css", "header.css", "app.css"];
-const SCRIPTS = ["findings.js", "copy.js", "ne.js", "evidence.js", "header.js", "ui.js", "app.js"];
+const SCRIPTS = ["findings.js", "copy.js", "ne.js", "evidence.js", "details.js", "examples.js", "header.js", "ui.js", "app.js"];
 
 function addStyle(name: string) {
   return new Promise<void>((resolve) => {
@@ -38,11 +38,11 @@ function addScript(name: string) {
 }
 
 export async function mountHome() {
-  // Links into the old home page's Highlights cards (/#finding-…) now live on /highlights.
+  // Old links to the Highlights cards (/#finding-<key>) open that finding here.
   const h = window.location.hash;
   if (h === "#headline-findings" || h.startsWith("#finding-")) {
-    window.location.replace(`${import.meta.env.BASE_URL}highlights${window.location.search}${h}`);
-    return;
+    const key = h.startsWith("#finding-") ? `#f=${h.slice("#finding-".length)}` : "";
+    window.history.replaceState(null, "", window.location.pathname + window.location.search + key);
   }
 
   document.getElementById("root")?.remove();

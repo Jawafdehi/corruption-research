@@ -8,7 +8,7 @@
   const DEV = "०१२३४५६७८९";
   const params = new URLSearchParams(location.search);
   const pick = (v, ok, d) => (ok.includes(v) ? v : d);
-  let lang = pick(params.get("lang") || localStorage.getItem("jw-lang"), ["en", "ne"], "en");
+  let lang = pick(params.get("lang") || localStorage.getItem("jw-lang"), ["en", "ne"], "ne");
   // Each source is validated on its own: an invalid ?view= must not hide a saved choice.
   let view = pick(
     params.get("view"),
@@ -33,13 +33,13 @@
     research: { en: "Research", ne: "अनुसन्धान" },
     byline: { en: "A research report by Jawafdehi Initiative · jawafdehi.org", ne: "जवाफदेही इनिशिएटिभको अनुसन्धान प्रतिवेदन · jawafdehi.org" },
     draft: { en: "Draft for review, not yet published.", ne: "समीक्षाका लागि मस्यौदा, अहिलेसम्म प्रकाशित गरिएको छैन।" },
-    checked: { en: "Figures recalculated from the source data on {d}. Sources: court records collected 8 October to 3 November 2026, compiled from cases filed since FY {from}; the CIAA's 36th annual report summary (2082/83) and 35th annual report (2081/82).", ne: "अंक {d} मा स्रोत तथ्यांकबाट पुनः गणना गरी जाँचिएका। स्रोत: २०८३ असोज २२ देखि कार्तिक १७ सम्म सङ्कलित अदालतका अभिलेख, आ.व. {from} देखि दायर भएका मुद्दाबाट तयार गरिएको; अख्तियारको ३६औं वार्षिक प्रतिवेदनको सारांश (२०८२/८३) र ३५औं वार्षिक प्रतिवेदन (२०८१/८२)।" },
+    checked: { en: "Figures recalculated from the source data on {d}. Sources: court records collected 8 October to 3 November 2026, compiled from cases filed since FY {from}; the CIAA's 36th annual report (2082/83) and 35th annual report (2081/82).", ne: "अंक {d} मा स्रोत तथ्यांकबाट पुनः गणना गरी जाँचिएका। स्रोत: २०८३ असोज २२ देखि कार्तिक १७ सम्म सङ्कलित अदालतका अभिलेख, आ.व. {from} देखि दायर भएका मुद्दाबाट तयार गरिएको; अख्तियारको ३६औँ वार्षिक प्रतिवेदन (२०८२/८३) र ३५औँ वार्षिक प्रतिवेदन (२०८१/८२)।" },
     evidence: { en: "Learn more", ne: "थप जान्नुहोस्" },
     evSources: { en: "Evidence and sources", ne: "प्रमाण र स्रोत" },
     close: { en: "Close", ne: "बन्द गर्नुहोस्" },
-    whatWeFound: { en: "What we found", ne: "हामीले के भेट्यौं" },
-    howSure: { en: "How sure we are", ne: "हामी कत्तिको निश्चित छौं" },
-    howCounted: { en: "How we counted", ne: "हामीले कसरी गन्यौं" },
+    whatWeFound: { en: "What we found", ne: "हामीले के भेट्यौँ" },
+    howSure: { en: "How sure we are", ne: "हामी कत्तिको निश्चित छौँ" },
+    howCounted: { en: "How we counted", ne: "हामीले कसरी गन्यौँ" },
     source: { en: "Source", ne: "स्रोत" },
     cite: { en: "Cite or share this finding", ne: "यो निष्कर्ष उद्धृत वा सेयर गर्नुहोस्" },
     copyLink: { en: "Copy link", ne: "लिंक कपी गर्नुहोस्" },
@@ -71,7 +71,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const stageOf = (key) => JW.stages.find((s) => s.key === key);
   const byKey = (k) => JW.findings.find((f) => f.key === k);
-  // Analytics names stages the funnel's way in both views: 6 stages, step 1-6, with the
+  // Analytics names stages the funnel's way in both views: 7 stages, step 1-7, with the
   // pipe's two Supreme Court stops as one. Each pipe stop maps to the funnel stage that holds
   // its findings, so a GA funnel compares the two views step for step.
   const toFunnel = {};
@@ -80,9 +80,8 @@
     if (p in toFunnel && toFunnel[p] !== i) console.error(`pipe stop ${p} spans two funnel stages`);
     toFunnel[p] = i;
   }));
-  // Index (0-5) of the funnel stage for a funnel stage key or a pipe stop key.
+  // Index (0-6) of the funnel stage for a funnel stage key or a pipe stop key.
   const aStage = (k) => { const i = JW.funnel.stages.findIndex((s) => s.key === k); return i >= 0 ? i : toFunnel[k]; };
-  const gapCode = (g) => (g === "leak+A" ? "A" : g);
   // "230 of 567" / "५६७ मध्ये २३०": Nepali puts the whole first.
   const ofTxt = (part, whole) => (lang === "ne" ? `${N(whole)} मध्ये ${N(part)}` : `${N(part)} of ${N(whole)}`);
 
@@ -122,16 +121,13 @@
         return `<div class="hb"><div class="hl">${esc(t(r))}</div><div class="ht"><i style="width:${Math.max(p, 0.8)}%;background:${TONE[r.tone]}"></i></div><div class="hv"><b>${dev2(Math.round(p))}%</b> · ${ofTxt(r.v, r.of)}</div></div>`;
       }).join("") + "</div>";
     },
-    slope(v) {
-      const W = 380, H = 190, a = pctNum(v.from.v), b = pctNum(v.to.v), y = (p) => H - 30 - (p / 100) * (H - 60);
-      const L = lang === "ne" ? [v.from.label_ne, v.to.label_ne] : [v.from.label, v.to.label];
-      const out = `<line x1="0" x2="${W}" y1="${H - 30}" y2="${H - 30}" stroke="var(--line)"/>` +
-        `<line x1="60" y1="${y(a)}" x2="${W - 60}" y2="${y(b)}" stroke="var(--leak)" stroke-width="3"/>` +
-        `<circle cx="60" cy="${y(a)}" r="7" fill="var(--mute)" stroke="var(--paper)" stroke-width="2"/><circle cx="${W - 60}" cy="${y(b)}" r="8" fill="var(--leak)" stroke="var(--paper)" stroke-width="2"/>` +
-        `<text x="60" y="${y(a) - 16}" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--ink)">${dev2(v.from.v)}</text>` +
-        `<text x="${W - 60}" y="${y(b) - 16}" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--leak)">${dev2(v.to.v)}</text>` +
-        `<text x="60" y="${H - 8}" text-anchor="middle" font-size="15">${esc(L[0])}</text><text x="${W - 60}" y="${H - 8}" text-anchor="middle" font-size="15">${esc(L[1])}</text>`;
-      return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${L[0]}: ${dev2(v.from.v)}. ${L[1]}: ${dev2(v.to.v)}.`)}">${out}</svg>` + (v.sub ? `<p class="note">${esc(t(v.sub))}</p>` : "");
+    // One point per year: the share (closed / of), and the cases filed under each year.
+    years(v) {
+      const W = 420, H = 230, base = H - 58, n = v.rows.length, x = (i) => 21 + i * ((W - 42) / (n - 1)), p = (r) => (r.closed / r.of) * 100, y = (r) => base - (p(r) / (v.max || 100)) * (base - 10), P = (r) => dev2(p(r).toFixed(v.dec || 0));
+      const out = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/><polyline points="${v.rows.map((r, i) => `${x(i)},${y(r)}`).join(" ")}" fill="none" stroke="var(--leak)" stroke-width="3"/>` +
+        v.rows.map((r, i) => `<circle cx="${x(i)}" cy="${y(r)}" r="5" fill="var(--leak)" stroke="var(--paper)" stroke-width="2"/><text x="${x(i)}" y="${y(r) + (i && i < n - 1 && p(r) < p(v.rows[i - 1]) && p(r) < p(v.rows[i + 1]) ? 20 : -12)}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">${P(r)}%</text>` +
+          `<text x="${x(i)}" y="${base + 20}" text-anchor="middle" font-size="12.5">${dev2(r.fy.slice(2))}</text><text x="${x(i)}" y="${base + 44}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--on)">${N(r.filed)}</text>`).join("");
+      return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(v.rows.map((r) => `${dev2(r.fy)}: ${P(r)}%, ${N(r.filed)}`).join("; "))}">${out}</svg><p class="note">${esc(t(v.sub))}</p>`;
     },
     histo(v) {
       const W = 380, H = 190, max = Math.max(...v.bands.map((b) => b.v)), bw = W / v.bands.length;
@@ -164,7 +160,6 @@
   };
   const viz = (f, o = {}) => VIZ[f.viz.type](f.viz, o);
 
-  const chip = (gap) => `<span class="chip" data-gap="${esc(gap)}"><b aria-hidden="true">${esc(gapCode(gap))}</b>${esc(t(JW.gap[gap]))}</span>`;
   const bigHTML = (f) => `<div class="big num">${esc(t(f.big.value))}${f.big.unit.en ? ` <small>${esc(t(f.big.unit))}</small>` : ""}</div>`;
 
   /* ---------- brand ---------- */
@@ -210,24 +205,34 @@
   let openKey = null, openAt = 0; // the finding whose drawer is open, and since when
   const extra = {}; // other drawers (e.g. a funnel stage's own figure), by key
 
+  // Real cases for a finding, with the court's own words (examples.js).
+  const examplesHTML = (f) => !f.examples ? "" : `<section><h3>${esc(t({ en: "Real cases", ne: "वास्तविक मुद्दा" }))}</h3>${f.examples.map((x) => `<div class="ex">
+      <p><b>${x.page ? `<a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(t(x.title))}</a>` : esc(t(x.title))}</b></p>
+      ${x.quote ? `<blockquote lang="ne">“${esc(x.quote)}”</blockquote>${lang !== "ne" ? `<p class="note">${esc(x.en)} (Our translation)</p>` : ""}` : ""}
+      ${x.text ? `<p>${esc(t(x.text))}</p>` : ""}
+      <p>${x.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(t(l))}</a>`).join(" · ")}</p></div>`).join("")}</section>`;
+
+  // "What we found" as short blocks (details.js).
+  const detailsHTML = (f) => f.details.map((b) => b.p ? `<p>${(b.links || []).reduce((s, l) => s.replace(esc(t(l)), `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(t(l))}</a>`), esc(t(b.p)))}</p>` : b.h ? `<h4>${esc(t(b.h))}</h4>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${esc(t(x))}</li>`).join("")}</ul>`
+    : `<table><thead><tr>${b.tb[0].map((c) => t(c) ? `<th scope="col">${esc(t(c))}</th>` : "<td></td>").join("")}</tr></thead><tbody>${b.tb.slice(1).map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(t(c))}</td>` : `<th scope="row">${esc(t(c))}</th>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
+
   function findingBody(f) {
     const st = stageOf(f.stage), inst = JW.institutions[f.inst];
     return {
       // Where the leak is: the stage, and who holds the case unless the stage already says it.
       eyebrow: `<b>${esc(tx("evSources"))}</b> · ${esc(t(st).includes(t(inst)) || f.inst === "none" ? t(st) : `${t(st)} · ${t(inst)}`)}`,
       html: `
-        ${chip(f.gap)}
         <h2 id="jw-d-h">${esc(t(f.headline))}</h2>
         ${bigHTML(f)}
         <p class="lbl">${esc(t(f.big.label))}</p>
         <div class="dviz">${viz(f, { max: 300 })}</div>
         <section><h3>${tx("whatWeFound")}</h3>
-          ${lang !== "ne" ? `<p>${esc(f.explain)}</p>` : f.explain_ne ? `<p>${esc(f.explain_ne)}</p>` : `<p>${esc(f.short.ne)}</p><p class="note">${tx("neNote")}</p><p lang="en">${esc(f.explain)}</p>`}
+          <div class="dtl">${detailsHTML(f)}</div>
         </section>
-        <section><h3>${tx("howSure")}</h3>
-          <p>${chip(f.gap)}</p><p class="note">${esc(t({ en: JW.gap[f.gap].long_en, ne: JW.gap[f.gap].long_ne }))}</p>
-          ${f.caveat ? `<p class="note">${esc(t(f.caveat))}</p>` : ""}
-          <h3 class="h3b">${tx("source")}</h3><p class="src">${esc(t(f.src))}</p>
+        ${examplesHTML(f)}
+        ${f.caveat ? `<section><h3>${tx("howSure")}</h3><p class="note">${esc(t(f.caveat))}</p></section>` : ""}
+        <section>
+          <h3>${tx("source")}</h3><p class="src">${esc(t(f.src))}</p>
         </section>
         <section class="no-print"><h3>${tx("cite")}</h3>
           <div class="cite">${esc(citation(f))}</div>
@@ -402,6 +407,6 @@
     if (m) openFinding(m[1], { fromLoad: true });
   }
 
-  window.JWUI = { track, aStage,reportLink, LAUNCH, ofTxt, LOGO, TAGLINE, JW, t, tx, N, dev, dev2, esc, viz, chip, gapCode, bigHTML, stageOf, byKey, openFinding, closeFinding, extra, onRender, UI, TONE,
+  window.JWUI = { track, aStage,reportLink, LAUNCH, ofTxt, LOGO, TAGLINE, JW, t, tx, N, dev, dev2, esc, viz, bigHTML, stageOf, byKey, openFinding, closeFinding, extra, onRender, UI, TONE,
     get lang() { return lang; }, get view() { return view; } };
 })();

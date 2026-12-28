@@ -4,6 +4,7 @@ import { AccusedPerCase } from "@/components/research/AccusedPerCase";
 import { FiledByMonth } from "@/components/research/FiledByMonth";
 import { DataNote } from "@/components/research/DataNote";
 import { GapCallout } from "@/components/research/GapCallout";
+import { ProsecutionModels } from "@/components/research/ProsecutionModels";
 import { LegalNote, Statute } from "@/components/research/LegalNote";
 import { FigureTable } from "@/components/research/FigureTable";
 import {
@@ -44,6 +45,8 @@ const JALAHARI = {
   analysis:
     "https://jawafdehi.org/updates/pashupati-jalahari-selective-prosecution",
   case: "https://jawafdehi.org/case/jalahari",
+  record: "https://jawafdehi.org/courtcase/special/080-cr-0047",
+  judgment: "https://jawafdehi.org/material/court_order/special.080-cr-0047",
 };
 
 export default function Prosecution() {
@@ -465,7 +468,21 @@ export default function Prosecution() {
                   ", the Special Court raised concerns about selective prosecution, questioning why some individuals were prosecuted while others considered similarly responsible were left out. The court's observations put the consistency of the CIAA's prosecution decisions under scrutiny. The acquittal should not, however, be attributed to selective prosecution alone.",
                 )}
               </p>
+              <p>{t("research.corruption.gap.bQuoteLabel", "In the court's own words:")}</p>
+              {/* Verbatim from the judgment, para 28; the English is our translation. */}
+              <blockquote lang="ne" className="border-l-2 border-accent/50 pl-4">
+                “Selective prosecution जस्तो गरी उही प्रक्रियाका केही व्यक्ति उपर अभियोग लगाइएको देखिन्छ भने केहीको हकमा दाबी लिइएको पाइदैन जुन समानताको सिद्धान्त विपरित र स्वच्छ अनुसन्धानको मान्यताभन्दा विपरित देखिन्छ।”
+              </blockquote>
+              {language === "ne" ? null : (
+                <p className="text-sm">
+                  “In a manner like selective prosecution, some people in the same process appear to have been charged while no claim is found against others, which appears contrary to the principle of equality and to the norms of fair investigation.” (Our translation)
+                </p>
+              )}
               <p className="text-xs">
+                <Cite href={JALAHARI.record}>{t("research.corruption.gap.bRecord", "Court record")}</Cite>
+                {" · "}
+                <Cite href={JALAHARI.judgment}>{t("research.corruption.gap.bJudgment", "Full judgment")}</Cite>
+                {" · "}
                 <Cite href={JALAHARI.analysis}>
                   {t("research.corruption.gap.bCite", "Read the full analysis")}
                 </Cite>
@@ -498,6 +515,8 @@ export default function Prosecution() {
             )}
           </p>
         </GapCallout>
+
+        <ProsecutionModels />
 
         {/*
           The charge-calculation gap, in four steps: a worked example that makes the

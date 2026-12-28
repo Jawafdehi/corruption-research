@@ -56,7 +56,7 @@ export default function Privacy() {
         <Body>
           {t(
             "research.corruption.privacy.links",
-            "The sources link to public documents on other sites: the CIAA, the Supreme Court, Nepal Kanoon Patrika and jawafdehi.org. When you open one, that site's own privacy policy applies.",
+            "The sources link to public documents on other sites: the CIAA, the Supreme Court, Nepal Kanoon Patrika and jawafdehi.org. Court records on jawafdehi.org name the parties. When you open one, that site's own privacy policy applies.",
           )}
         </Body>
       </Block>

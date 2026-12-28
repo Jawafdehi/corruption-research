@@ -10,10 +10,22 @@
   "fig_ne": "१० मा ६"
  },
  "afterInvestigation": {
-  "en": "In 2081/82, 75% of the CIAA's decisions after a full investigation closed the case.",
-  "ne": "२०८१/८२ मा विस्तृत अनुसन्धानपछि अख्तियारले गरेका निर्णयमध्ये ७५% मा उजुरी तामेलीमा राखियो।",
-  "fig_en": "75%",
-  "fig_ne": "७५%"
+  "en": "In 2082/83, 67% of the CIAA's decisions after a full investigation closed the case.",
+  "ne": "२०८२/८३ मा विस्तृत अनुसन्धानपछि अख्तियारले गरेका निर्णयमध्ये ६७% मा उजुरी तामेलीमा राखियो।",
+  "fig_en": "67%",
+  "fig_ne": "६७%"
+ },
+ "referred": {
+  "en": "In 2082/83 the CIAA sent 7,557 complaints to other bodies for action. We found no figures in its annual report on what happened to them.",
+  "ne": "२०८२/८३ मा अख्तियारले ७,५५७ उजुरी कारबाहीका लागि अरू निकायमा पठायो। तिनको के भयो भन्ने तथ्यांक हामीले वार्षिक प्रतिवेदनमा भेटेनौँ।",
+  "fig_en": "7,557",
+  "fig_ne": "७,५५७"
+ },
+ "fewerInvestigated": {
+  "en": "In 2082/83 the CIAA sent 2.2% of the complaints it decided for detailed investigation, down from 6.0% in 2079/80.",
+  "ne": "२०८२/८३ मा अख्तियारले फर्छ्यौट गरेका उजुरीमध्ये २.२% मात्र विस्तृत अनुसन्धानमा पठायो; २०७९/८० मा ६.०% पठाएको थियो।",
+  "fig_en": "2.2%",
+  "fig_ne": "२.२%"
  },
  "backlog": {
   "en": "At the end of 2082/83, 8,019 of the complaints on the CIAA's books (about 1 in 5) were still waiting, and how long they have waited is not published.",
@@ -22,10 +34,10 @@
   "fig_ne": "८,०१९"
  },
  "tracking": {
-  "en": "There is no public way to look up a complaint's status on the CIAA website (checked 10 November 2026).",
-  "ne": "अख्तियारको वेबसाइटमा उजुरीको स्थिति सार्वजनिक रूपमा हेर्ने कुनै उपाय छैन (२०८३ कार्तिक २४ मा जाँच गरिएको)।",
-  "fig_en": "no",
-  "fig_ne": "छैन"
+  "en": "The CIAA website has an online complaint form and a reference-number lookup, but we found no page that shows a complaint's final decision (checked 3 December 2026).",
+  "ne": "अख्तियारको वेबसाइटमा अनलाइन उजुरी फारम र सन्दर्भ नम्बरबाट खोज्ने सुविधा छ, तर उजुरीको अन्तिम नतिजा देखाउने पेज हामीले भेटेनौँ (२०८३ मंसिर १७ मा जाँच गरिएको)।",
+  "fig_en": "no page",
+  "fig_ne": "भेटेनौँ"
  },
  "lossRate": {
   "en": "Of the 2,649 CIAA cases the Special Court has decided so far, 39% ended with every defendant acquitted.",
@@ -39,21 +51,27 @@
   "fig_en": "3,038",
   "fig_ne": "३,०३८"
  },
+ "namesMissing": {
+  "en": "In 24 of the 1,015 Special Court trials we checked, the court's own page leaves out at least one defendant.",
+  "ne": "हामीले जाँचेका विशेष अदालतका १,०१५ मुद्दामध्ये २४ मा अदालतकै पेजमा कम्तीमा एक प्रतिवादीको नाम छैन।",
+  "fig_en": "24",
+  "fig_ne": "२४"
+ },
  "whyAcquitted": {
-  "en": "In 13 of 31 judgments with acquittals that we read (from a random sample of 42), the Special Court said the evidence did not prove the charge.",
-  "ne": "नमुनाका रूपमा छानिएका ४२ फैसलामध्ये कारण खुलेका ३१ मा, १३ वटामा विशेष अदालतले प्रमाणले अभियोग पुष्टि नगरेको भन्यो।",
+  "en": "In 13 of 31 judgments with acquittals that we read (from a random sample of 42), the Special Court said the evidence did not prove the charge. In the Pashupatinath Jalahari gold case, the court also said the CIAA had charged some people in the same process and not others.",
+  "ne": "नमुनाका रूपमा छानिएका ४२ फैसलामध्ये कारण खुलेका ३१ मा, १३ वटामा विशेष अदालतले प्रमाणले अभियोग पुष्टि नगरेको भन्यो। पशुपतिनाथ जलहरी मुद्दामा अदालतले उही प्रक्रियाका केहीलाई अभियोग लगाई केहीलाई छाडिएको पनि भन्यो।",
   "fig_en": "13 of 31",
   "fig_ne": "१३ वटामा"
  },
  "oneWay": {
   "en": "When a convicted person appeals, the Supreme Court fully overturns the conviction in 41% of trials; when the government appeals an acquittal, the acquittal is overturned in only 1%.",
-  "ne": "कसुरदार ठहरिएका प्रतिवादीले पुनरावेदन गर्दा ४१% मुद्दामा कसुर ठहर पूरै उल्टियो; सरकारले सफाइविरुद्ध पुनरावेदन गर्दा १% मा मात्र सफाइ उल्टियो।",
+  "ne": "कसुर ठहर भएका प्रतिवादीले पुनरावेदन गर्दा ४१% मुद्दामा कसुर ठहर पूरै उल्टियो; सरकारले सफाइविरुद्ध पुनरावेदन गर्दा १% मा मात्र सफाइ उल्टियो।",
   "fig_en": "41%",
   "fig_ne": "४१%"
  },
  "whyLost": {
   "en": "In 7 of 16 overturned convictions that we read (a sample), the Supreme Court pointed to flaws in the CIAA's investigation.",
-  "ne": "नमुनाका रूपमा पढिएका १६ उल्टिएका कसुर ठहरमध्ये ७ वटामा सर्वोच्च अदालतले अनुसन्धानको कमजोरी औंल्यायो।",
+  "ne": "नमुनाका रूपमा पढिएका १६ उल्टिएका कसुर ठहरमध्ये ७ वटामा सर्वोच्च अदालतले अनुसन्धानको कमजोरी औँल्यायो।",
   "fig_en": "7 of 16",
   "fig_ne": "७ वटामा"
  },
@@ -87,6 +105,18 @@
   "fig_en": "865",
   "fig_ne": "८६५"
  },
+ "decisionsFell": {
+  "en": "From the fire of 9 September 2025 to November 2026, the Supreme Court decided 15% of the corruption appeals that were pending on the day of the fire, against 33% in the 14 months before it.",
+  "ne": "२०८२ भदौ २४ को आगजनीदेखि २०८३ कार्तिकसम्म सर्वोच्च अदालतले विचाराधीन भ्रष्टाचार पुनरावेदनमध्ये १५% को फैसला गर्‍यो। आगजनीअघिका १४ महिनामा यो ३३% थियो।",
+  "fig_en": "15%",
+  "fig_ne": "१५%"
+ },
+ "defAppeals": {
+  "en": "In 41% of the cases where convicted defendants' appeals were decided, the conviction was overturned. The CIAA's 2082/83 report does not show this.",
+  "ne": "प्रतिवादीको पुनरावेदनमा फैसला भएका मुद्दामध्ये ४१% मा कसुर ठहर उल्टियो। अख्तियारको २०८२/८३ को प्रतिवेदनमा यो देखिँदैन।",
+  "fig_en": "41%",
+  "fig_ne": "४१%"
+ },
  "noLink": {
   "en": "Even after linking by hand so far, 726 of the 4,430 corruption appeals could not be traced to any Special Court trial.",
   "ne": "अहिलेसम्म हातैले खोज्दा पनि ४,४३० भ्रष्टाचार पुनरावेदनमध्ये ७२६ विशेष अदालतको कुनै मुद्दासँग जोड्न सकिएन।",
@@ -94,8 +124,8 @@
   "fig_ne": "७२६"
  },
  "recovery": {
-  "en": "In 2080/81 and 2081/82, outside one or two courts, about 1 in 9 rupees of the courts' fine ledger (all kinds of case) was disposed of in a year; for corruption alone, no figure exists.",
-  "ne": "२०८०/८१ र २०८१/८२ मा, एक-दुई अदालत बाहेक, अदालतको दण्ड-जरिवाना लगतको (सबै प्रकारका मुद्दा) करिब ९ मा १ रुपैयाँ वर्षमा फर्छ्यौट भयो; भ्रष्टाचारको असुलीको छुट्टै तथ्यांक नै छैन।",
+  "en": "In 2080/81 and 2081/82, outside one or two courts, about 1 in 9 rupees of the courts' fine ledger (all kinds of case) was disposed of in a year; for corruption alone, we found no full figure.",
+  "ne": "२०८०/८१ र २०८१/८२ मा, एक-दुई अदालत बाहेक, अदालतको दण्ड-जरिवाना लगतको (सबै प्रकारका मुद्दा) करिब ९ मा १ रुपैयाँ वर्षमा फर्छ्यौट भयो; भ्रष्टाचारको असुलीको मात्र पूरा हिसाब भेटिँदैन।",
   "fig_en": "1 in 9",
   "fig_ne": "९ मा १"
  }

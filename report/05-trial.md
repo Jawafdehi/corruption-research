@@ -109,9 +109,9 @@ We read the court's own reasons in a random sample of 42 acquittal judgments, sp
 None of the 31 blames the trial itself.
 
 **Selective prosecution.** We read every judgment where the words for it appear: 57 leads in 1,424 judgments. In **12**, the court itself said the CIAA had charged some people and left out others who did the same thing, or had charged those who carried out a decision but not those who made it, and relied on that in clearing defendants. In 4 more it found this but decided on other grounds. The 12 include:
-- the wide-body aircraft purchase (080-CR-0145). The court wrote that charging "some and not others (pick and choose)" among the negotiating sub-committee "is discriminatory in itself and against the principle of equality";
-- the Pashupatinath Jalahari gold case (080-CR-0047): "something like selective prosecution … against the principle of equality and of fair investigation";
-- the Rs 10 polymer banknote case (075-CR-0134).
+- the wide-body aircraft purchase ([080-CR-0145](https://jawafdehi.org/courtcase/special/080-cr-0145)). The court wrote that charging "some and not others (pick and choose)" among the negotiating sub-committee "is discriminatory in itself and against the principle of equality";
+- the Pashupatinath Jalahari gold case ([080-CR-0047](https://jawafdehi.org/courtcase/special/080-cr-0047)): "something like selective prosecution … against the principle of equality and of fair investigation";
+- the Rs 10 polymer banknote case ([075-CR-0134](https://jawafdehi.org/courtcase/special/075-cr-0134)).
 
 **Gap type: A→B, with evidence.** (A) The CIAA publishes no review of why it loses at trial, and no reason when it leaves people out of a charge sheet. A citizen can find the court's reasons only by reading each judgment. (B) The shares come from a sample of 31 judgments read with AI software, not yet by a lawyer. The 12 selective-prosecution judgments are a minimum, because the search can miss other wordings.
 

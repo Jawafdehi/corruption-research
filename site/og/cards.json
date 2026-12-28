@@ -3,34 +3,26 @@
   "file": "home.png",
   "path": "/",
   "title": "Where accountability leaks · Jawafdehi Initiative",
-  "description": "Of the 33,519 complaints filed with the CIAA in 2082/83, we estimate that only about 63 (0.19%) will end in a conviction that stands after the Supreme Court.",
-  "alt": "Jawafdehi Initiative, “Where accountability leaks”: a funnel from 33,519 complaints to the CIAA in 2082/83 down to about 63 convictions that stand, 0.19%.",
-  "html": "cafa29224a8b"
+  "description": "In 2082/83 the CIAA filed 175 corruption cases in court. We estimate that only about 63 (36%) will end in a conviction that stands to the end.",
+  "alt": "Jawafdehi Initiative, “Where accountability leaks”: a funnel from 40,842 complaints to the CIAA in 2082/83 down to about 63 convictions that stand, 36% of the 175 cases filed.",
+  "html": "369ba077be0b"
  },
  {
   "file": "home-ne.png",
   "path": null,
   "lang": "ne",
   "title": "जवाफदेहिता कहाँ चुहिन्छ · जवाफदेही इनिशिएटिभ",
-  "description": "आ.व. २०८२/८३ मा अख्तियारमा दर्ता भएका ३३,५१९ उजुरीमध्ये करिब ६३ (०.१९%) मा मात्र सर्वोच्च अदालतपछि पनि कसुर ठहर कायम रहने हाम्रो अनुमान छ।",
-  "alt": "जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: २०८२/८३ मा अख्तियारमा परेका ३३,५१९ उजुरीदेखि सर्वोच्च अदालतमा कसुर ठहर कायम रहने करिब ६३ सम्मको फनेल, ०.१९%।",
-  "html": "cb7ead81c984"
- },
- {
-  "file": "highlights.png",
-  "path": "/highlights",
-  "title": "Highlights · Where accountability leaks · Jawafdehi Initiative",
-  "description": "16 gaps in accountability, from the first complaint to the money recovered, each with its evidence.",
-  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Highlights: What the research found. 16 gaps in accountability, from the first complaint to the money recovered, each with its evidence.",
-  "html": "c2a868e2d402"
+  "description": "आ.व. २०८२/८३ मा अख्तियारले १७५ भ्रष्टाचार मुद्दा अदालतमा दायर गर्‍यो। तीमध्ये करिब ६३ (३६%) मा मात्र अन्तिमसम्म कसुर ठहर कायम रहने हाम्रो अनुमान छ।",
+  "alt": "जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: २०८२/८३ मा अख्तियारमा परेका ४०,८४२ उजुरीदेखि सर्वोच्च अदालतमा कसुर ठहर कायम रहने करिब ६३ सम्मको फनेल, दायर १७५ मुद्दाको ३६%।",
+  "html": "52c1ff4e09c6"
  },
  {
   "file": "report.png",
   "path": "/report",
   "title": "Full report · Where accountability leaks · Jawafdehi Initiative",
-  "description": "Of the 33,519 complaints filed with the CIAA in 2082/83, we estimate that only about 63 (0.19%) will end in a conviction that stands after the Supreme Court.",
-  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Full report: The full report, stage by stage. Of the 33,519 complaints filed with the CIAA in 2082/83, we estimate that only about 63 (0.19%) will end in a conviction that stands after the Supreme Court.",
-  "html": "6a514bd419d8"
+  "description": "In 2082/83 the CIAA filed 175 corruption cases in court. We estimate that only about 63 (36%) will end in a conviction that stands to the end.",
+  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Full report: The full report, stage by stage. In 2082/83 the CIAA filed 175 corruption cases in court. We estimate that only about 63 (36%) will end in a conviction that stands to the end.",
+  "html": "8ec8f70aba7e"
  },
  {
   "file": "investigation.png",
@@ -44,9 +36,9 @@
   "file": "prosecution.png",
   "path": "/prosecution",
   "title": "Prosecution · Where accountability leaks · Jawafdehi Initiative",
-  "description": "In 2081/82, 75% of the CIAA's decisions after a full investigation closed the case.",
-  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Prosecution: After a full investigation, the CIAA now shelves most cases instead of charging them. In 2081/82, 75% of the CIAA's decisions after a full investigation closed the case.",
-  "html": "d7e288782fc7"
+  "description": "In 2082/83, 67% of the CIAA's decisions after a full investigation closed the case.",
+  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Prosecution: After a full investigation, the CIAA now shelves most cases instead of charging them. In 2082/83, 67% of the CIAA's decisions after a full investigation closed the case.",
+  "html": "33379d4ebc2c"
  },
  {
   "file": "court-outcomes.png",
@@ -68,9 +60,9 @@
   "file": "method.png",
   "path": "/method",
   "title": "Method · Where accountability leaks · Jawafdehi Initiative",
-  "description": "The estimate is based on court records of every CIAA case filed since 2069/70, 14 years: the 2,649 the Special Court has decided, and the 567 convictions from cases filed in those years whose Supreme Court appeal has been decided.",
-  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Method: Sources, limits and how we counted. The estimate is based on court records of every CIAA case filed since 2069/70, 14 years: the 2,649 the Special Court has decided, and the 567 convictions from cases filed in those years whose Supreme Court appeal has been decided.",
-  "html": "9a4a3d4db147"
+  "description": "A case takes years to finish, so this is an estimate based on 14 years of past court results.",
+  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Method: Sources, limits and how we counted. A case takes years to finish, so this is an estimate based on 14 years of past court results.",
+  "html": "86829aa3a9ce"
  },
  {
   "file": "privacy.png",
@@ -79,5 +71,13 @@
   "description": "This site counts cases, not people. It does not name any defendant, complainant, witness or judge.",
   "alt": "Jawafdehi Initiative, “Where accountability leaks”, Privacy: Privacy.",
   "html": "ce5bc37d4726"
+ },
+ {
+  "file": "recommendations.png",
+  "path": "/recommendations",
+  "title": "Recommendations · Where accountability leaks · Jawafdehi Initiative",
+  "description": "What Jawafdehi proposes, kept apart from the report's findings, with the evidence behind each step.",
+  "alt": "Jawafdehi Initiative, “Where accountability leaks”, Recommendations: What could close the gaps.",
+  "html": "daf295a26ba5"
  }
 ]

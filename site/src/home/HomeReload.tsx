@@ -8,7 +8,7 @@ import { useEffect } from "react";
  */
 export function HomeReload() {
   useEffect(() => {
-    window.location.replace(window.location.href);
+    window.location.reload(); // replace() with a #hash would not load the page
   }, []);
   return null;
 }

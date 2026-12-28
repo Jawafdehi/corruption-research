@@ -22,16 +22,40 @@
           "href": "/report#complaints"
         },
         {
+          "key": "fewerInvestigated",
+          "headline": "A shrinking share of complaints is sent for detailed investigation",
+          "explain": "In {{fyThen}} the CIAA sent {{sentThen}} of the {{ofThen}} complaints it decided for detailed investigation ({{pctThen}}). In {{fyNow}} it sent {{sentNow}} of {{ofNow}} ({{pctNow}}). The Gen Z protests may explain part of the {{fyNow}} figure: the CIAA's offices were vandalised and set on fire on 9 September 2025. But the share had already fallen to {{pctPrev}} in {{fyPrev}}, before the protests.",
+          "figures": {
+            "fyThen": "2079/80",
+            "sentThen": "1,133",
+            "ofThen": "18,799",
+            "pctThen": "6.0%",
+            "fyPrev": "2081/82",
+            "sentPrev": "927",
+            "ofPrev": "29,703",
+            "pctPrev": "3.1%",
+            "fyNow": "2082/83",
+            "sentNow": "722",
+            "ofNow": "32,823",
+            "pctNow": "2.2%",
+            "fyLow": "2073/74",
+            "pctLow": "2.6%"
+          },
+          "gap": "A",
+          "source": "work/2026-12-04-ciaa-tameli-series/series.csv; CIAA 36th report p. 34 and p. 329 (protest damage)",
+          "href": "/report#complaints"
+        },
+        {
           "key": "afterInvestigation",
           "headline": "After a full investigation, the CIAA now shelves most cases instead of charging them",
-          "explain": "In {{fyThen}} it took {{filedThen}} investigated cases to court and shelved {{shelvedThenPct}} of its decisions. By {{fyNow}} it took {{filedNow}} to court and shelved {{shelvedNowPct}}. The change came within two years and has not reversed. No case-by-case reason is published for these closures.",
+          "explain": "The share shelved fell from 38% in 2073/74 to its lowest point, {{shelvedThenPct}}, in {{fyThen}}, then rose sharply. In {{fyThen}} the CIAA took {{filedThen}} investigated cases to court and shelved {{shelvedThenPct}} of its decisions. By {{fyNow}} it took {{filedNow}} to court and shelved {{shelvedNowPct}}. The change came within two years and has not reversed. No case-by-case reason is published for these closures.",
           "figures": {
             "fyThen": "2076/77",
             "filedThen": "441",
             "shelvedThenPct": "16%",
-            "fyNow": "2081/82",
-            "filedNow": "137",
-            "shelvedNowPct": "75%"
+            "fyNow": "2082/83",
+            "filedNow": "175",
+            "shelvedNowPct": "67%"
           },
           "gap": "A",
           "source": "RESEARCH-INVENTORY entry 1; CIAA annual reports 2073/74–2081/82",
@@ -39,8 +63,8 @@
         },
         {
           "key": "backlog",
-          "headline": "Thousands of complaints wait, and nobody says for how long",
-          "explain": "At the end of {{fy}}, {{carried}} complaints (about {{share}} of those on the books) were carried into the next year. The CIAA's report for that year says how many are waiting and promises to clear \"old complaints\" first, but does not say how long any of them has waited.",
+          "headline": "The CIAA does not say how long undecided complaints have been waiting",
+          "explain": "At the end of {{fy}}, {{carried}} complaints (about {{share}} of those on the books) were still undecided. The CIAA does work through older ones: of the {{decided}} complaints it decided that year, {{oldDecided}} had been carried over from earlier years. But {{oldWaiting}} of the {{oldIn}} carried over were still undecided when the year ended. The CIAA publishes how many are waiting, but not how long any of them has waited.",
           "figures": {
             "fy": "2081/82",
             "carried": "7,323",
@@ -51,9 +75,23 @@
           "href": "/report#complaints"
         },
         {
+          "key": "referred",
+          "headline": "7,557 complaints were sent to other bodies. The report doesn't say what happened next.",
+          "explain": "In {{fy}} the CIAA closed {{sent}} of the {{of}} complaints it decided ({{pct}}) by writing to another body for action. We found no figures in its annual report on which bodies received them, how many replied, or what was done.",
+          "figures": {
+            "fy": "2082/83",
+            "sent": "7,557",
+            "of": "32,823",
+            "pct": "23.0%"
+          },
+          "gap": "A",
+          "source": "CIAA 36th annual report, annex 3(क), p. 428; work/2026-12-28-ciaa-referred-complaints/README.md",
+          "href": "/report#complaints"
+        },
+        {
           "key": "tracking",
-          "headline": "The portal lets you file and look up a complaint, but not see its outcome",
-          "explain": "Checked live on {{checked}}: ciaa.gov.np/complaint is a full online form (name, accused party, sector, narrative, file upload), and a separate page, ciaa.gov.np/complaint/track, looks up a complaint by reference number — tested with a dummy number, which returned \"this reference number was not found.\" That response alone does not prove the lookup queries a real backend record rather than returning a generic not-found message for any unrecognised input; what a valid, existing reference number's status page actually shows (pending, under investigation, disposed, filed in court) could not be tested without filing a live complaint. No separate outcome page was found anywhere on the site during this check — but since that valid-reference result was never tested, and the tracking page itself may display a disposition, this does not rule out the tracking page showing a final outcome for a real complaint. The 17 Kartik 2083 notice that the portal was under upgrade has since been removed; the portal is live.",
+          "headline": "The CIAA's portal lets you file and look up a complaint, but not see its outcome",
+          "explain": "You can file a complaint on the CIAA website and look it up later by its reference number. But we found no page that shows how a complaint ended. We could not check what the lookup shows for a real complaint, because that would have meant filing one. We tried a made-up number, and it said “not found”. Checked on {{checked}}.",
           "figures": {
             "checked": "3 December 2026"
           },
@@ -118,6 +156,22 @@
           },
           "gap": "A→B",
           "source": "synthesis/ENTRY2_REFRAMED.md (inventory entry 2); court pages checked 2026-11-07",
+          "href": "/report#trial"
+        },
+        {
+          "key": "namesMissing",
+          "headline": "The court sometimes does not list all the defendants",
+          "explain": "We counted the defendants in {{trials}} Special Court judgments and compared them with the court's own case pages, read on 7 November 2026. In {{omit}} trials the page leaves out at least one defendant, {{missing}} people in all. {{early}} of the {{omit}} were filed in 2069–2072. In {{first}} of them the page names only the first defendant. Separately, in {{cut}} trials with very long lists, the page stops after 40 to 52 names.",
+          "figures": {
+            "trials": "1,015",
+            "omit": "24",
+            "missing": "147",
+            "early": "23",
+            "first": "21",
+            "cut": "11"
+          },
+          "gap": "A",
+          "source": "stages/CARD_6.3.md; partylists_source.csv; rosters_check.csv (court pages 2026-11-07)",
           "href": "/report#trial"
         }
       ]
@@ -214,23 +268,52 @@
         },
         {
           "key": "arson",
-          "headline": "After the September 2025 arson, 865 open appeals still have no file, and decisions have fallen by more than half",
-          "explain": "The Supreme Court was set on fire on 9 September 2025. Fourteen months later, {{lost}} pending corruption appeals are still marked \"file destroyed, not recovered\", and {{notListedPct}} of them have not been listed since. In the 14 months after the fire the court decided {{after}} of the appeals pending; in the 14 months before, during a drive to clear old cases, {{before}}.",
+          "headline": "Of the corruption appeals whose files were destroyed in the September 2025 arson, 865 still have no rebuilt file",
+          "explain": "The Supreme Court was set on fire on 9 September 2025. When we read the court's pages on 1–2 November 2026, almost 14 months later, {{lost}} pending corruption appeals were still marked \"file destroyed, not recovered\", and {{notListedPct}} of them had not been listed since. Of the {{destroyed}} appeals still pending whose files were destroyed, {{rebuilt}} had their files back.",
           "figures": {
             "lost": "865",
             "notListedPct": "85%",
-            "after": "15%",
-            "before": "33%",
-            "yearBefore": "17%"
+            "destroyed": "1,490",
+            "rebuilt": "625"
           },
           "gap": "A",
           "source": "work/2026-11-02-destroyed-files/ARTICLE.md (court case pages, 1–2 Nov 2026)",
           "href": "/report#appeal-decided"
         },
         {
+          "key": "decisionsFell",
+          "headline": "Since the arson, the Supreme Court has been deciding corruption appeals at less than half the earlier rate",
+          "explain": "From the fire on 9 September 2025 to 2 November 2026, the Supreme Court decided {{after}} (267 of 1,782) of the corruption appeals pending on the day of the fire. In the 14 months before the fire (from 9 July 2024), it decided {{before}} (531 of 1,631). In the 14 months before that (from 9 May 2023), it decided {{earlier}} (301 of 1,407). The court's plan to clear old cases took effect on 17 July 2022. Its five-year plan of 17 July 2024 set a target of clearing every case older than five years by mid-July 2026.",
+          "figures": {
+            "after": "15%",
+            "before": "33%",
+            "earlier": "21%"
+          },
+          "gap": "A",
+          "source": "work/2026-11-02-destroyed-files/ARTICLE.md; counts recomputed 2026-12-27 from src/supreme_universe.csv and fire_cohort.csv",
+          "href": "/report#appeal-decided"
+        },
+        {
+          "key": "defAppeals",
+          "headline": "The CIAA does not report appeals filed by defendants",
+          "explain": "The CIAA's {{fy}} annual report lists the {{own}} appeals the CIAA itself filed. We found nothing in it on how many convicted defendants appealed, or how those appeals ended. It reports convictions in {{conv}} of {{verdicts}} Special Court verdicts, but not how many convictions were later overturned. In the court records, the Supreme Court fully overturned the conviction of at least one defendant in {{rev}} of the {{dec}} cases where convicted defendants' appeals have been decided ({{pct}}).",
+          "figures": {
+            "fy": "2082/83",
+            "own": "104",
+            "conv": "81",
+            "verdicts": "156",
+            "rev": "230",
+            "dec": "567",
+            "pct": "41%"
+          },
+          "gap": "A",
+          "source": "CIAA 36th annual report, sections 2.10 and 3.10 (pp. 150-172, 303-304), read 2026-12-27; headline/FINDINGS.md H1",
+          "href": "/report#appeal-lodged"
+        },
+        {
           "key": "noLink",
           "headline": "The public cannot follow a corruption case from the Special Court to appeal",
-          "explain": "No public court record says which Special Court trial an appeal comes from. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial. Ordinary cases are different: since FY 2078 a Supreme Court appeal from a district or High Court carries the earlier court's registration number (र.नं.), so it can be traced. A Special Court appeal always gets a new number.",
+          "explain": "No public court record says which Special Court trial an appeal comes from. The CIAA publishes its own appeals, but nobody lists the appeals filed by convicted people. We rebuilt the links by hand from judgments, the CIAA's register and names; {{unlinked}} of {{all}} appeals still could not be linked to any trial. Ordinary cases are different: since FY 2078 a Supreme Court appeal from a district or High Court carries the earlier court's registration number (र.नं.), so it can be traced. A Special Court appeal always gets a new number.",
           "figures": {
             "unlinked": "726",
             "all": "4,430"
@@ -247,13 +330,15 @@
       "findings": [
         {
           "key": "recovery",
-          "headline": "No one publishes how much is recovered from corruption judgments",
-          "explain": "The courts publish one fine ledger for every kind of case, and \"disposed of\" includes prison served instead of payment. Outside one or two courts, about {{share}} of that ledger is disposed of in a year. No institution publishes the figure for corruption.",
+          "headline": "We found no full account of how much is recovered from corruption judgments",
+          "explain": "In July 2026 the Special Court published some figures: about Rs {{got}} crore recovered and about Rs {{due}} arba in government losses still to collect. That is one court's summary, and it includes money laundering cases. The courts also publish one fine ledger for every kind of case, and \"disposed of\" includes prison served instead of payment. Outside one or two courts, about {{share}} of that ledger is disposed of in a year.",
           "figures": {
-            "share": "1 in 9"
+            "share": "1 in 9",
+            "got": "1.57",
+            "due": "4.93"
           },
           "gap": "A",
-          "source": "RESEARCH-INVENTORY entry 10 (11–12%); Supreme Court annual reports 2075/76–2081/82",
+          "source": "RESEARCH-INVENTORY entry 10 (11–12%); Supreme Court annual reports 2075/76–2081/82; Special Court press release 2083-04-01, section 8 (work/2026-12-27-corruption-recovery-figures)",
           "href": "/appeals#recovery-gap"
         }
       ]

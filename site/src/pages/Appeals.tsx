@@ -737,6 +737,14 @@ export default function Appeals() {
               "Every appeal page should show the original case number.",
             )}
           </p>
+          <p className="mt-2 text-sm">
+            {t("research.corruption.gap.traceRecords", "Court records:")}{" "}
+            <Cite href="https://jawafdehi.org/courtcase/special/069-cr-0025">069-CR-0025</Cite>
+            {" · "}
+            <Cite href="https://jawafdehi.org/courtcase/special/077-cr-0078">077-CR-0078</Cite>
+            {" · "}
+            <Cite href="https://jawafdehi.org/courtcase/supreme/079-cr-0158">079-CR-0158</Cite>
+          </p>
         </GapCallout>
 
         <div id="recovery-gap" className="scroll-mt-6">
@@ -763,7 +771,7 @@ export default function Appeals() {
             )}
             shows={t(
               "research.corruption.gap.eEstablishes2",
-              "The Commission publishes what it demands — Rs {{bn}} billion in FY2081/82. The Supreme Court's annual report publishes the district courts' fine ledger for all case types every year — in {{fy}}, Rs {{disposed}} billion of a Rs {{ledger}} billion ledger recorded as disposed of ({{pct}}) — but nothing for corruption cases on their own. No institution publishes what is recovered from corruption judgments, and the court record used here carries no amount.",
+              "The Commission publishes what it demands — Rs {{bn}} billion in FY2081/82. The Supreme Court's annual report publishes the district courts' fine ledger for all case types every year — in {{fy}}, Rs {{disposed}} billion of a Rs {{ledger}} billion ledger recorded as disposed of ({{pct}}) — but nothing for corruption cases on their own. The Special Court published a partial summary in July 2026, but we found no full account of what is recovered from corruption judgments, and the court record used here carries no amount.",
               {
                 bn: ciaa.damagesClaimedYearBn,
                 fy: fineLast.fy,

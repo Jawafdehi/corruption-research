@@ -5,10 +5,17 @@
   "disposed": 32823,
   "shelved": 18833,
   "to_investigation": 722,
-  "investigations_completed": null,
+  "investigations_completed": 787,
   "inv_filed": 175,
-  "after_inv_decisions": null,
-  "after_inv_closed": null,
+  "after_inv_decisions": 874,
+  "after_inv_closed": 585,
   "backlog_end": 8019,
-  "ciaa_success_pct": 51.92
+  "ciaa_success_pct": 51.92,
+  "other_referred": 7557,
+  "other_merged": 5711,
+  "after_inv_closed_with_advice": 70,
+  "after_inv_hold": 17,
+  "after_inv_advice_only": 10,
+  "disposed_carried": 4128,
+  "disposed_new": 28695
 }

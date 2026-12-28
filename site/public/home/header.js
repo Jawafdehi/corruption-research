@@ -11,18 +11,18 @@
      el      the <header> element; its contents are replaced, except a child .bar (the
              home page's progress line), which is kept.
      lang    "en" | "ne"
-     path    the current route ("/", "/highlights", …), marked aria-current
+     path    the current route ("/", "/report", …), marked aria-current
      base    the site's base URL ("/"); outside the site the links go to research.jawafdehi.org
      onLang  called with "en" | "ne" when a language button is pressed (the home page
              handles its own buttons through [data-lang], so it passes nothing) */
 (function () {
   const SECTIONS = [
-    { path: "/highlights", en: "Highlights", ne: "मुख्य निष्कर्ष" },
     { path: "/report", en: "Full report", ne: "पूरा प्रतिवेदन" },
     { path: "/investigation", en: "Investigation", ne: "अनुसन्धान" },
     { path: "/prosecution", en: "Prosecution", ne: "अभियोजन" },
     { path: "/court-outcomes", en: "Court outcomes", ne: "अदालतको फैसला" },
     { path: "/appeals", en: "Appeals", ne: "पुनरावेदन" },
+    { path: "/recommendations", en: "Recommendations", ne: "सुझाव" },
     { path: "/method", en: "Method", ne: "विधि" },
   ];
   const T = {
@@ -42,7 +42,7 @@
 
   function href(o, p) {
     const root = o.inSite ? o.base.replace(/\/$/, "") : "https://research.jawafdehi.org";
-    return `${root}${p}${o.lang === "ne" ? "?lang=ne" : ""}`;
+    return `${root}${p}?lang=${o.lang === "ne" ? "ne" : "en"}`;
   }
   const isCur = (o, p) => (p === "/" ? o.path === "/" : o.path.startsWith(p));
 
@@ -140,7 +140,7 @@
   }
   // The page's own title, without the trailing " · Jawafdehi Initiative" (the header names it).
   const pageTitle = () => document.title.split(" · ").filter((x) => !/^(Jawafdehi Initiative|जवाफदेही इनिशिएटिभ)$/.test(x.trim())).join(" · ") || document.title;
-  const publicUrl = (o) => `${PUBLIC.replace(/^https:\/\//, "")}${o.path === "/" ? "/" : o.path}${o.lang === "ne" ? "?lang=ne" : ""}`;
+  const publicUrl = (o) => `${PUBLIC.replace(/^https:\/\//, "")}${o.path === "/" ? "/" : o.path}?lang=${o.lang === "ne" ? "ne" : "en"}`;
   let printO = null;
   function fillPrint() {
     const o = printO, ph = document.getElementById("jw-print-hd"); if (!o || !ph) return;

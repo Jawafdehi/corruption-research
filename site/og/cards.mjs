@@ -32,7 +32,7 @@ const by = (k) => { const f = JW.findings.find((x) => x.key === k); if (!f || !f
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const N = (x, ne) => (ne ? dev(Number(x).toLocaleString("en-IN")) : Number(x).toLocaleString("en-US"));
 
-const S = F.stages.filter((s) => s.count != null); // complaint → … → convictions that stand
+const S = F.stages.filter((s) => s.count != null && s.key !== "screening"); // the card has room for five; // complaint → … → convictions that stand
 const stands = F.split[F.split.length - 1];
 if (stands.count !== S[S.length - 1].count) throw new Error("end count and last stage differ");
 
@@ -48,7 +48,7 @@ const L = {
     supreme: { en: "convictions that stand", ne: "अन्तिम फैसलामा कसुर ठहर कायम" },
   },
   // The end figure sits alone in the centre, so it still reads when a feed crops the card to a square.
-  end: { en: "of complaints end in a conviction that stands after the Supreme Court", ne: "उजुरीमा मात्र सर्वोच्च अदालतपछि पनि कसुर ठहर कायम रहन्छ।" },
+  end: { en: "of cases filed in court end in a conviction that stands after the Supreme Court", ne: "दायर मुद्दामा मात्र सर्वोच्च अदालतपछि पनि कसुर ठहर कायम रहन्छ।" },
   note: {
     en: `CIAA figures for ${V.fy}. ≈ estimated from court records of cases filed since ${V.courtFrom}.`,
     ne: `अख्तियारका अंक आ.व. ${dev(V.fy)} का। ≈ भएका अंक ${dev(V.courtFrom)} देखि दायर मुद्दाका अदालती अभिलेखबाट निकालिएको अनुमान।`,
@@ -140,10 +140,8 @@ function homeCard(ne) {
 // --- one card per report page: section, a headline, one figure with its sentence ----------------
 const hl = (s, fig) => esc(s).replace(esc(fig), `<b>${esc(fig)}</b>`);
 const finding = (k) => { const f = by(k); return { title: f.headline.en, fig: f.ev.fig_en, line: f.ev.en }; };
-const endLine = tpl("Of the {complaints} complaints");
+const endLine = tpl("In {fy} the CIAA filed");
 const PAGES = [
-  { path: "/highlights", section: ["Highlights", "मुख्य निष्कर्ष"], title: "What the research found",
-    fig: String(JW.findings.length), line: `${JW.findings.length} gaps in accountability, from the first complaint to the money recovered, each with its evidence.` },
   { path: "/report", section: ["Full report", "पूरा प्रतिवेदन"], title: "The full report, stage by stage",
     fig: F.end.pct.en, line: fill(endLine) },
   { path: "/investigation", section: ["Investigation", "अनुसन्धान"], ...finding("shelved") },
@@ -151,12 +149,14 @@ const PAGES = [
   { path: "/court-outcomes", section: ["Court outcomes", "अदालतको फैसला"], ...finding("lossRate") },
   { path: "/appeals", section: ["Appeals", "पुनरावेदन"], ...finding("oneWay") },
   { path: "/method", section: ["Method", "विधि"], title: "Sources, limits and how we counted",
-    fig: V.courtYears, unit: "years", line: fill(tpl("The estimate is based on court records of every CIAA case")) },
+    fig: V.courtYears, unit: "years", line: fill(tpl("A case takes years to finish")) },
   { path: "/privacy", section: ["Privacy", "गोपनीयता"], title: "Privacy",
     fig: null, line: "This site counts cases, not people. It does not name any defendant, complainant, witness or judge." },
+  { path: "/recommendations", section: ["Recommendations", "सुझाव"], title: "What could close the gaps",
+    fig: null, line: "What Jawafdehi proposes, kept apart from the report's findings, with the evidence behind each step." },
 ];
 // The privacy line is the /privacy page's own sentence; fail the build if that page changes it.
-if (!readFileSync(join(SITE, "src/pages/Privacy.tsx"), "utf8").includes(PAGES[7].line)) throw new Error("privacy line no longer on /privacy");
+if (!readFileSync(join(SITE, "src/pages/Privacy.tsx"), "utf8").includes(PAGES.find((p) => p.path === "/privacy").line)) throw new Error("privacy line no longer on /privacy");
 for (const p of PAGES) if (p.fig && !p.line.includes(p.fig)) throw new Error(`${p.path}: figure ${p.fig} not in its sentence`);
 
 function pageCard(p) {
@@ -184,9 +184,9 @@ function pageCard(p) {
 const homeDesc = fill(endLine);
 const cards = [
   { file: "home.png", html: homeCard(false), path: "/", title: `${L.title.en} · Jawafdehi Initiative`, description: homeDesc,
-    alt: `Jawafdehi Initiative, “Where accountability leaks”: a funnel from ${N(S[0].count)} complaints to the CIAA in ${V.fy} down to about ${N(stands.count)} convictions that stand, ${F.end.pct.en}.` },
-  { file: "home-ne.png", html: homeCard(true), path: null, lang: "ne", title: `${L.title.ne} · जवाफदेही इनिशिएटिभ`, description: fill(tpl("आ.व. {fy} मा अख्तियारमा दर्ता भएका {complaints} उजुरीमध्ये"), true),
-    alt: `जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: ${dev(V.fy)} मा अख्तियारमा परेका ${N(S[0].count, 1)} उजुरीदेखि सर्वोच्च अदालतमा कसुर ठहर कायम रहने करिब ${N(stands.count, 1)} सम्मको फनेल, ${dev(F.end.pct.en)}।` },
+    alt: `Jawafdehi Initiative, “Where accountability leaks”: a funnel from ${N(S[0].count)} complaints to the CIAA in ${V.fy} down to about ${N(stands.count)} convictions that stand, ${F.end.pct.en} of the ${V.filed} cases filed.` },
+  { file: "home-ne.png", html: homeCard(true), path: null, lang: "ne", title: `${L.title.ne} · जवाफदेही इनिशिएटिभ`, description: fill(tpl("आ.व. {fy} मा अख्तियारले {filed}"), true),
+    alt: `जवाफदेही इनिशिएटिभ, “जवाफदेहिता कहाँ चुहिन्छ”: ${dev(V.fy)} मा अख्तियारमा परेका ${N(S[0].count, 1)} उजुरीदेखि सर्वोच्च अदालतमा कसुर ठहर कायम रहने करिब ${N(stands.count, 1)} सम्मको फनेल, दायर ${dev(V.filed)} मुद्दाको ${dev(F.end.pct.en)}।` },
   ...PAGES.map((p) => ({ file: p.path.slice(1) + ".png", html: pageCard(p), path: p.path,
     title: `${p.section[0]} · ${L.title.en} · Jawafdehi Initiative`, description: p.line,
     alt: `Jawafdehi Initiative, “${L.title.en}”, ${p.section[0]}: ${p.title}.${p.fig ? " " + p.line : ""}` })),
