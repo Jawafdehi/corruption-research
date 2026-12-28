@@ -125,7 +125,7 @@ function areaOf(el: Element) {
   if (el.closest("main")) return "report";
   return "page";
 }
-const REPORT_PATHS = /^\/(report|investigation|prosecution|court-outcomes|appeals|method|privacy)(\/|$)/;
+const REPORT_PATHS = /^\/(report|investigation|prosecution|court-outcomes|appeals|recommendations|method|privacy)(\/|$)/;
 const viewName = (v?: string) => (v === "pipe" ? "pipeline" : v === "live" ? "funnel" : v);
 const findingInHash = () => location.hash.match(/^#f=(\w+)/)?.[1];
 

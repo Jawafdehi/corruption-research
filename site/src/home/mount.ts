@@ -5,8 +5,8 @@ import { mountReportLinks } from "./report-links";
 /**
  * Boot the launch home page on "/".
  *
- * The page is the design mockup's own files, served as-is from public/home/ (copied
- * there by scripts/sync-home.sh, never edited here). Those scripts are classic IIFEs
+ * The page is the design mockup's own files, served as-is from public/home/ (first
+ * copied from the mockup, now edited there). Those scripts are classic IIFEs
  * that read window.JW, find their elements by id, and install document-level
  * listeners, so they run exactly once per page load, in order, as plain <script>
  * tags, after their stylesheets have applied (app.js measures the layout on load).

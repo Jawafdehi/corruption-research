@@ -1,5 +1,5 @@
-# Copied from options/shared/build_data.py by scripts/sync-home.sh and patched. Do not edit.
 #!/usr/bin/env python3
+# Started as a copy of the design mockup's build_data.py; this file is now the source. Edit it here.
 """Build shared/findings.js for the home-page mockups.
 
 Every figure comes from the research branch at a fixed commit, read with `git show`, so
@@ -17,6 +17,7 @@ chart spec (built from the same data), and the Nepali headline and short line.
 Run:  python3 build_data.py      (writes findings.js next to this file)
 """
 
+import hashlib
 import json
 import re
 import subprocess
@@ -28,7 +29,6 @@ HERE = Path(__file__).resolve().parent
 
 
 def show(path):
-    # Patched by sync-home.sh: read the checked-out file, not `git show`.
     return json.loads((REPO / path).read_text(encoding="utf-8"))
 
 
@@ -327,7 +327,7 @@ D = {
         # whole: Special Court registration to last appeal decision, 677 finished appealed trials (work/2026-12-28-trial-to-appeal-duration); the board line and panel quote it
         viz={"type": "histo", "whole": ["2069/70", "2074/75", "677", "5.2", "1.25", "4.6", "3.24", "2.8", "7.3", "12.7", "5.6", "38"],
              # load: Supreme Court statement for 2082/83 (all cases) and stages/8.3-HEARINGS.md result 1 (all corruption-appeal listings)
-             "load": ["2082/83", "38,936", "11,469", "27,467", "29,838", "11,912", "40%"], "unit_en": "years to decide", "unit_ne": "फैसला हुन लागेको वर्ष",
+             "load": ["2082/83", "38,936", "11,469", "27,467", "29,838", "11,912", "40%", "2081/82", "16,634", "31%", "2025", "2070", "2013"], "unit_en": "years to decide", "unit_ne": "फैसला हुन लागेको वर्ष",
              "bands": [{"label": ("8+" if b["to"] >= 99 else f'{b["from"]}–{b["to"]}'), "v": b["cases"], "tone": ("leak" if b["from"] >= 6 else "mute")} for b in sd["bands"]],
              "en": "Decided appeals by years taken; red: over six", "ne": "फैसला भएका पुनरावेदन, लागेको वर्षअनुसार; रातो: छ वर्षभन्दा बढी"},
         ne="पुनरावेदनमा करिब चार वर्ष लाग्छ, र चारमा एकभन्दा बढीमा छ वर्षभन्दा बढी",
@@ -341,7 +341,7 @@ D = {
         viz={"type": "waffle", "parts": [
             {"v": 77, "tone": "leak", "en": "Not taken up", "ne": "नहेरिएका"},
             {"v": 23, "tone": "mute", "en": "Taken up", "ne": "हेरिएका"},
-        ], "total": 100, "check": ["notPct"]},
+        ], "total": 100, "check": ["notPct"], "scope": ["2070", "2013"]},
         ne="तोकिएका ४ मध्ये करिब ३ पेशी हुँदैनन्, प्रायः अदालतकै कारणले",
         short_en="{{notPct}} of {{listings}} listings ended without a hearing; in {{courtShare}} of those the reason was on the court's side.",
         short_ne="{{listings}} पेशीमध्ये {{notPct}} मा सुनुवाइ भएन; तीमध्ये {{courtShare}} मा कारण अदालतकै तर्फबाट थियो।",
@@ -520,7 +520,7 @@ def build_funnel():
          "{{waiting}} were still waiting at the end of the year.", "वर्षको अन्त्यमा {{waiting}} उजुरी बाँकी थिए।"),
         ("investigated", "ciaa", c1, False, [],
          "Full investigation", "विस्तृत अनुसन्धान",
-         "full investigations the CIAA finished that year", "सो वर्ष अख्तियारले सकेको विस्तृत अनुसन्धान",
+         "complaints the CIAA sent for full investigation that year", "सो वर्ष अख्तियारले विस्तृत अनुसन्धानमा पठाएका उजुरी",
          "The rest were closed at screening, sent elsewhere, or are still waiting.", "बाँकी छानबिनमै तामेली भए, अन्यत्र पठाइए, वा अझै पर्खिरहेका छन्।"),
         ("charged", "ciaa", c2, False, ["afterInvestigation"],
          "Decision to charge", "मुद्दा चलाउने निर्णय",
@@ -571,8 +571,8 @@ def build_funnel():
             "method": [
                 T("No public record lets anyone follow one complaint all the way to the Supreme Court. That is one of the gaps. So we take one year's complaints and apply each stage's measured rate.",
                   "कुनै एक उजुरीलाई सर्वोच्च अदालतसम्म पछ्याउन मिल्ने सार्वजनिक अभिलेख छैन। यो आफैँमा एउटा कमी हो। त्यसैले हामीले एक वर्षका उजुरी लिएर हरेक चरणको नापिएको दर लागू गरेका छौँ।"),
-                T("{{complaints}} total complaints, {{investigated}} full investigations finished and {{filed}} cases taken to court are the CIAA's own figures for {{fy}} (36th annual report / press release).",
-                  "{{complaints}} जम्मा उजुरी, {{investigated}} सकिएका विस्तृत अनुसन्धान र अदालत लगिएका {{filed}} मुद्दा अख्तियारकै {{fy}} का तथ्यांक हुन् (३६औँ वार्षिक प्रतिवेदन/प्रेस विज्ञप्ति)।"),
+                T("{{complaints}} total complaints, {{investigated}} complaints sent for full investigation and {{filed}} cases taken to court are the CIAA's own figures for {{fy}} (36th annual report / press release).",
+                  "{{complaints}} जम्मा उजुरी, विस्तृत अनुसन्धानमा पठाइएका {{investigated}} उजुरी र अदालत लगिएका {{filed}} मुद्दा अख्तियारकै {{fy}} का तथ्यांक हुन् (३६औँ वार्षिक प्रतिवेदन/प्रेस विज्ञप्ति)।"),
                 T("Special Court: {{lrConv}} of {{lrDec}} decided CIAA cases ({{convRate}}) ended with at least one person convicted. Supreme Court: when a convicted person appealed, the conviction stood in {{apStand}} of {{apDec}} decided appeals ({{standRate}}). Both come from the court record over many years.",
                   "विशेष अदालत: फैसला भएका अख्तियारका {{lrDec}} मुद्दामध्ये {{lrConv}} ({{convRate}}) मा कम्तीमा एक जना दोषी ठहरिए। सर्वोच्च अदालत: दोषीले पुनरावेदन गर्दा फैसला भएका {{apDec}} मध्ये {{apStand}} ({{standRate}}) मा ठहर कायम रह्यो। दुवै धेरै वर्षको अदालती अभिलेखबाट।"),
                 T("So this shows the system's odds, not one group of complaints followed through: complaints and finished investigations in a year are different events, and the court rates come from earlier cases. Court stages count cases, not people. If every conviction that nobody appealed also stands (about {{appealedShare}} convictions have an appeal on record), the end figure is about {{endHiPct}}.",
@@ -701,6 +701,13 @@ def main():
     js = "/* Generated by build_data.py from %s@%s. Do not edit by hand. */\nwindow.JW = %s;\n" % (
         out["source"]["branch"], COMMIT, json.dumps(out, ensure_ascii=False, indent=1))
     (REPO / "site/public/home/findings.js").write_text(js, encoding="utf-8")
+    # Cache stamp for /home/*?v=. The data goes in without "source", whose commit hash changes on its own.
+    h = hashlib.sha256(json.dumps({k: v for k, v in out.items() if k != "source"}, ensure_ascii=False).encode())
+    for p in sorted((REPO / "site/public/home").rglob("*")):
+        if p.is_file() and p.name != "findings.js":
+            h.update(p.read_bytes())
+    (REPO / "site/src/home/version.generated.ts").write_text(
+        f'// Generated by scripts/home_build_data.py. Do not edit.\nexport const HOME_VERSION = "{h.hexdigest()[:10]}";\n', encoding="utf-8")
     print(f"wrote findings.js: {len(findings)} findings, {len(STAGES)} stages")
 
 

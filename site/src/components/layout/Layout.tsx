@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { SECTIONS } from "@/sections";
 import { UnreviewedBadge } from "@/components/layout/LanguageToggle";
 import { Skeleton } from "@/components/ui/skeleton";
-// The site header and footer: the same component as on the home page (copied in from the
-// design mockup by scripts/sync-home.sh). It sets window.JWHeader.
+// The site header and footer: the same component as on the home page (a copy of
+// public/home/header.js and header.css: change both). It sets window.JWHeader.
 import "@/home/site-header.js";
 import "@/home/site-header.css";
 import { CITATIONS, REPORT } from "@/data/research-corruption";

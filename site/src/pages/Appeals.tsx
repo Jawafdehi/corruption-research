@@ -784,7 +784,7 @@ export default function Appeals() {
             <>
               {t(
                 "research.corruption.gap.eBody2",
-                "Every other stage has an institution that publishes something about corruption cases in particular. This one has only the all-case ledger, which does not separate corruption from other cases, and whose “disposed of” column counts imprisonment served in lieu of payment and entries written off as well as money paid. A finding on बिगो is a legal determination; no published source says whether a rupee followed it in a corruption case. Read the blank as missing, not as zero.",
+                "Every other stage has an institution that publishes something about corruption cases in particular. This one has no ledger for corruption cases alone. The Special Court's July 2026 summary is partial and mixes in money-laundering cases. The district courts' ledger covers every kind of case, and its “disposed of” column counts imprisonment served in lieu of payment and entries written off as well as money paid. A finding on बिगो is a legal determination; no published source says whether a rupee followed it in a corruption case. Read the blank as missing, not as zero.",
               )}{" "}
               <Cite href={CITATIONS.ciaaReports}>
                 {t("research.corruption.gap.eCite", "CIAA annual reports")}

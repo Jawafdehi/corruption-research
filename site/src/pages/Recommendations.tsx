@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 
 import { Block, Body, Eyebrow, Lede, Ref, SectionHeading } from "@/components/layout/Prose";
 
-/** Proposals, kept apart from the report so that the report stays findings only
- *  (damo, 27 December 2026). Every figure here is one already shown on the linked page,
+/** Proposals, kept apart from the report so that the report stays findings only.
+ *  Every figure here is one already shown on the linked page,
  *  except the 802-case trial run, which is from the decentralisation draft. */
 const RECS = [
   {"key": "small", "title": "Let small cases be handled closer to where they happen", "body": "Send complaints to one of three levels by amount and type: district teams for simple cases up to Rs 10 lakh, the CIAA's provincial offices for the middle, and its central office for Rs 1 crore and above, senior officials and complex cases. The CIAA keeps the final decision to charge. The Special Court could start by travelling to the provinces, with permanent provincial benches later.", "why": "A trial run on 802 pending cases put about 27% at district level and 38% at provincial level. The remaining 35% held about 99% of the amount claimed.", "source": "From a discussion draft prepared by Jawafdehi's team and advisers, November 2026.", "to": "/investigation"},
